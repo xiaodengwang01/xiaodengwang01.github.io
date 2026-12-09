@@ -5,7 +5,7 @@
 ## 日常修改
 
 - 首页：修改 `index.html`
-- 文章列表：修改 `archives/index.html`
+- 文章列表：修改 `post/index.html`
 - 网页合集文章：修改 `posts/web-pages/index.html`
 - 浏览器收藏夹文章：修改 `posts/browser-bookmarks/index.html`
 - 小网页：放在 `html/` 下，并在网页合集文章中添加链接
