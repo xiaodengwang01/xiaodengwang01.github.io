@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="铄钰工作室是我做嵌入式实验和动手制作的地方。这里有元器件、拆解后的电子设备，也有 3D 打印机和一些桌面模型。">
+    <title>铄钰工作室 | Xiaodengwang&#39;s Blog</title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/home.css?v=8">
+    <script src="/js/script.js"></script>
+    <script src="/js/project-images.js" defer></script>
+</head>
+<body>
+    <script>
+        // this function is used to check current theme before page loaded.
+        (() => {
+            const pagebody = document.getElementsByTagName('body')[0]
+
+            function setTheme(status) {
+
+                if (status === 'dark') {
+                    window.sessionStorage.theme = 'dark'
+                    pagebody.classList.add('dark-theme');
+
+                } else if (status === 'light') {
+                    window.sessionStorage.theme = 'light'
+                    pagebody.classList.remove('dark-theme');
+                }
+            };
+
+            setTheme(window.sessionStorage.theme)
+        })();
+    </script>
+    <div class="wrapper">
+        <header>
+            <nav class="navbar">
+                <div class="container">
+                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a></div>
+                    <div class="menu navbar-right">
+                        <input id="switch_default" type="checkbox" class="switch_default">
+                        <label for="switch_default" class="toggleBtn" aria-label="切换深色模式"></label>
+                    </div>
+                </div>
+            </nav>
+            <nav class="navbar-mobile" id="nav-mobile">
+                <div class="container">
+                    <div class="navbar-header">
+                        <div>
+                            <a href="/">Xiaodengwang&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <main class="main">
+            <article class="post-wrap project-detail">
+                <a href="/#studio">← 返回首页</a>
+                <h1>铄钰工作室</h1>
+                <p>铄钰工作室是我做嵌入式实验和动手制作的地方。这里有元器件、拆解后的电子设备，也有 3D 打印机和一些桌面模型。</p>
+                <div class="project-detail-gallery">
+                    <figure>
+                        <button class="project-image-button" type="button" aria-label="查看大图：工作台全景">
+                            <img src="/image/studio/1.webp" alt="工作台全景" width="2200" height="1580" decoding="async">
+                        </button>
+                        <figcaption>工作台全景</figcaption>
+                    </figure>
+                    <figure>
+                        <button class="project-image-button" type="button" aria-label="查看大图：元器件收纳与展示墙">
+                            <img src="/image/studio/2.webp" alt="元器件收纳与展示墙" width="1690" height="2200" loading="lazy" decoding="async">
+                        </button>
+                        <figcaption>元器件收纳与展示墙</figcaption>
+                    </figure>
+                    <figure>
+                        <button class="project-image-button" type="button" aria-label="查看大图：手机和笔记本拆解展示">
+                            <img src="/image/studio/4.webp" alt="手机和笔记本拆解展示" width="1906" height="2200" loading="lazy" decoding="async">
+                        </button>
+                        <figcaption>手机和笔记本拆解展示</figcaption>
+                    </figure>
+                    <figure>
+                        <button class="project-image-button" type="button" aria-label="查看大图：3D 打印设备">
+                            <img src="/image/studio/5.webp" alt="3D 打印设备" width="2133" height="1600" loading="lazy" decoding="async">
+                        </button>
+                        <figcaption>3D 打印设备</figcaption>
+                    </figure>
+                    <figure>
+                        <button class="project-image-button" type="button" aria-label="查看大图：芯片知识图与桌面模型">
+                            <img src="/image/studio/3.webp" alt="芯片知识图与桌面模型" width="2200" height="1650" loading="lazy" decoding="async">
+                        </button>
+                        <figcaption>芯片知识图与桌面模型</figcaption>
+                    </figure>
+                </div>
+            </article>
+        </main>
+        <footer id="footer" class="footer">
+            <div class="copyright">
+                <span>© XIAODENGWANG</span>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
