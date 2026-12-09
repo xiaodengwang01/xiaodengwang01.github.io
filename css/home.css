@@ -298,8 +298,7 @@ html {
   object-fit: contain;
 }
 
-.portfolio-card img,
-.project-detail-gallery img {
+.portfolio-card img {
   aspect-ratio: 16 / 10;
 }
 
@@ -314,27 +313,14 @@ html {
   line-height: 1.35;
 }
 
-.project-detail h2 {
-  margin: 0 0 0.6rem;
-  font-size: 1.2rem;
-}
-
 .project-detail p {
   margin: 0 0 1rem;
   font-size: 1rem;
   line-height: 1.85;
 }
 
-.project-detail section {
-  margin-top: 2.3rem;
-}
-
 .project-detail figure {
   margin: 0;
-}
-
-.project-detail .project-detail-cover {
-  margin-top: 1.4rem;
 }
 
 .project-detail .project-image-button {
@@ -389,10 +375,6 @@ html {
   color: #f0f0f2;
 }
 
-.project-detail img {
-  max-height: min(70vh, 36rem);
-}
-
 .project-detail figcaption {
   margin: 0.65rem 0 0;
   color: #626670;
@@ -405,6 +387,7 @@ html {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.1rem;
+  margin-top: 1.4rem;
 }
 
 .dark-theme .portfolio-card img,

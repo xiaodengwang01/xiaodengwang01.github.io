@@ -7,7 +7,7 @@
     <title>华运智联｜云边端协同智能运输系统 | Xiaodengwang&#39;s Blog</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/home.css?v=7">
+    <link rel="stylesheet" href="/css/home.css?v=8">
     <script src="/js/script.js"></script>
     <script src="/js/project-images.js" defer></script>
 </head>
@@ -58,31 +58,20 @@
                 <a href="/#portfolio">← 本科作品集</a>
                 <h1>华运智联｜云边端协同智能运输系统</h1>
                 <p>华运智联面向需要自主规划路线的物流运输任务。小车通过激光雷达建图，结合自主导航与避障完成行驶。车端负责感知和运动控制，云端与手机端用于查看运行状态和远程交互。</p>
-                <figure class="project-detail-cover">
-                    <button class="project-image-button" type="button" aria-label="查看大图：运输小车现场演示">
-                        <img src="/image/portfolio/huayun/1.webp" alt="运输小车现场演示" width="2200" height="1613" decoding="async">
-                    </button>
-                    <figcaption>运输小车现场演示</figcaption>
-                </figure>
-                <section>
-                    <h2>车端感知与导航</h2>
-                    <p>车端以香橙派 AI Pro 为处理平台，接入双目摄像头和激光雷达，结合 SLAM 建图与 Nav2 导航。本地界面用于显示数据并控制小车。</p>
-                </section>
-                <section>
-                    <h2>云端与手机端</h2>
-                    <p>车端通过 Wi-Fi 和 MQTT 接入华为云。网站提供注册和小车授权入口，手机端与作业平台交互。</p>
-                </section>
-                <section>
-                    <h2>项目配图</h2>
-                    <div class="project-detail-gallery">
-                        <figure>
-                            <button class="project-image-button" type="button" aria-label="查看大图：感知、控制与云端交互架构">
-                                <img src="/image/portfolio/huayun/2.webp" alt="感知、控制与云端交互架构" width="1388" height="885" loading="lazy" decoding="async">
-                            </button>
-                            <figcaption>感知、控制与云端交互架构</figcaption>
-                        </figure>
-                    </div>
-                </section>
+                <div class="project-detail-gallery">
+                    <figure>
+                        <button class="project-image-button" type="button" aria-label="查看大图：运输小车现场演示">
+                            <img src="/image/portfolio/huayun/1.webp" alt="运输小车现场演示" width="2200" height="1613" decoding="async">
+                        </button>
+                        <figcaption>运输小车现场演示</figcaption>
+                    </figure>
+                    <figure>
+                        <button class="project-image-button" type="button" aria-label="查看大图：感知、控制与云端交互架构">
+                            <img src="/image/portfolio/huayun/2.webp" alt="感知、控制与云端交互架构" width="1388" height="885" loading="lazy" decoding="async">
+                        </button>
+                        <figcaption>感知、控制与云端交互架构</figcaption>
+                    </figure>
+                </div>
             </article>
         </main>
         <footer id="footer" class="footer">
