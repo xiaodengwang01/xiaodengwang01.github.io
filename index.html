@@ -24,7 +24,7 @@
     <!-- stylesheets list from _config.yml -->
 
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/home.css?v=7">
 
 
 
@@ -258,52 +258,54 @@
                             </ul>
                         </section>
 
-                        <section class="academic-section">
-                            <h2>本科项目经历</h2>
-                            <div class="project-grid">
-                                <article>
-                                    <h3>Asayn</h3>
-                                    <p>轻量化本地 AI Agent 工具，即下即用，支持工具调用、会话管理、技能系统与自动化工作流。</p>
-                                    <time>2026.05 – 至今</time>
-                                </article>
-                                <article>
-                                    <h3>AskMap</h3>
-                                    <p>本地知识卡片管理工具，将 AI 对话和课程笔记转化为极简问答卡片。</p>
-
-                                </article>
-                                <article>
-                                    <h3><a href="https://memoloop.xyz" target="_blank"
-                                            rel="noopener noreferrer">MemoLoop <span aria-hidden="true">↗</span></a>
-                                    </h3>
-                                    <p>面向保研、考研复试、夏令营和预推免的专业课知识卡片复习与模拟面试工具。</p>
-
-                                </article>
-                                <article>
-                                    <h3><a href="https://chuanyumeet.com" target="_blank"
-                                            rel="noopener noreferrer">ChuanyuMeet <span aria-hidden="true">↗</span></a>
-                                    </h3>
-                                    <p>独立上线的 Web 项目，点击项目名称可直接访问网站。</p>
-
-                                </article>
-                                <article>
-                                    <h3><a href="https://github.com/xiaodengwang01/LearnDock" target="_blank"
-                                            rel="noopener noreferrer">LearnDock <span aria-hidden="true">↗</span></a>
-                                    </h3>
-                                    <p>面向来华国际学生的英文攻略站，采用 Python、SQLite 与结构化内容发布流程。</p>
-
-                                </article>
-                                <article>
-                                    <h3><a href="https://github.com/xiaodengwang01/Velora" target="_blank"
-                                            rel="noopener noreferrer">Velora <span aria-hidden="true">↗</span></a></h3>
-                                    <p>本地数字人对话项目，支持实时视频对话、按键讲话和可编辑的本地记忆。</p>
-                                </article>
-                                <article>
-                                    <h3><a href="https://github.com/xiaodengwang01/WebDesignWorkbench" target="_blank"
-                                            rel="noopener noreferrer">WebDesignWorkbench <span
-                                                aria-hidden="true">↗</span></a></h3>
-                                    <p>面向 AI 编程助手的网页设计工作台与可复用设计技能。</p>
-                                </article>
-
+                        <section class="academic-section portfolio" id="portfolio" aria-labelledby="portfolio-title">
+                            <h2 id="portfolio-title">本科作品集</h2>
+                            <div class="portfolio-grid">
+                                <a class="portfolio-card" href="/portfolio/soft-gripper/" aria-labelledby="portfolio-soft-gripper-title">
+                                    <h3 id="portfolio-soft-gripper-title">仿生柔性触手抓取平台</h3>
+                                    <img src="/image/portfolio/soft-gripper/1.webp" alt="" width="1213" height="739" loading="lazy" decoding="async">
+                                    <p>结合目标检测、柔性触手和麦轮底盘，完成异形与易损物品的识别、抓取和转运。</p>
+                                </a>
+                                <a class="portfolio-card" href="/portfolio/huayun/" aria-labelledby="portfolio-huayun-title">
+                                    <h3 id="portfolio-huayun-title">华运智联｜云边端协同智能运输系统</h3>
+                                    <img src="/image/portfolio/huayun/1.webp" alt="" width="2200" height="1613" loading="lazy" decoding="async">
+                                    <p>以激光雷达建图为基础，结合自主导航、避障和远程监控的物流运输小车。</p>
+                                </a>
+                                <a class="portfolio-card" href="/portfolio/dual-arm-exoskeleton/" aria-labelledby="portfolio-dual-arm-exoskeleton-title">
+                                    <h3 id="portfolio-dual-arm-exoskeleton-title">双臂力反馈外骨骼</h3>
+                                    <img src="/image/portfolio/dual-arm-exoskeleton/1.webp" alt="" width="1243" height="699" loading="lazy" decoding="async">
+                                    <p>通过双臂关节模块输出反馈力矩，让玩家在体感游戏中感受到虚拟交互的力。</p>
+                                </a>
+                                <a class="portfolio-card" href="/portfolio/palm-companion/" aria-labelledby="portfolio-palm-companion-title">
+                                    <h3 id="portfolio-palm-companion-title">掌心云伴｜端云协同多模态桌面陪伴机器人</h3>
+                                    <img src="/image/portfolio/palm-companion/1.webp" alt="" width="1146" height="571" loading="lazy" decoding="async">
+                                    <p>结合语音、视觉和端云协作，为桌面机器人提供日常陪伴、学习问答与提醒。</p>
+                                </a>
+                                <a class="portfolio-card" href="/portfolio/chuanyu-meet/" aria-labelledby="portfolio-chuanyu-meet-title">
+                                    <h3 id="portfolio-chuanyu-meet-title">川遇 Meet｜川渝高校社交匹配平台</h3>
+                                    <img src="/image/portfolio/chuanyu-meet/1.webp" alt="" width="1080" height="546" loading="lazy" decoding="async">
+                                    <p>面向川渝高校学生的社交匹配平台，衔接校园身份认证、问卷匹配和线下活动。</p>
+                                </a>
+                                <a class="portfolio-card" href="/portfolio/memoloop/" aria-labelledby="portfolio-memoloop-title">
+                                    <h3 id="portfolio-memoloop-title">MemoLoop｜面试与专业课复习平台</h3>
+                                    <img src="/image/portfolio/memoloop/1.webp" alt="" width="1285" height="832" loading="lazy" decoding="async">
+                                    <p>把专业课知识点整理成问答卡片，供保研、考研复试和夏令营面试前练习。</p>
+                                </a>
+                                <a class="portfolio-card" href="/portfolio/learndock/" aria-labelledby="portfolio-learndock-title">
+                                    <h3 id="portfolio-learndock-title">LearnDock｜来华国际学生英文攻略站</h3>
+                                    <img src="/image/portfolio/learndock/1.webp" alt="" width="1376" height="1711" loading="lazy" decoding="async">
+                                    <p>按来华前准备、到校注册和在华生活等阶段，整理面向国际学生的英文指南。</p>
+                                </a>
+                                <a class="portfolio-card" href="/portfolio/velora/" aria-labelledby="portfolio-velora-title">
+                                    <h3 id="portfolio-velora-title">Velora｜本地数字人对话</h3>
+                                    <img src="/image/portfolio/velora/1.webp" alt="" width="1885" height="898" loading="lazy" decoding="async">
+                                    <p>以数字人为界面的 AI 虚拟伴侣，支持角色动画、文字聊天和本地聊天记录。</p>
+                                </a>
+                                <a class="portfolio-card" href="/portfolio/small-works/" aria-labelledby="portfolio-small-works-title">
+                                    <h3 id="portfolio-small-works-title">本科阶段其他小作品</h3>
+                                    <img src="/image/portfolio/small-works/1.webp" alt="" width="1440" height="1080" loading="lazy" decoding="async">
+                                    <p>记录四轮小车、微型四旋翼、3D 打印和图案卡片等本科阶段的动手制作。</p>
+                                </a>
                             </div>
                         </section>
                     </div>

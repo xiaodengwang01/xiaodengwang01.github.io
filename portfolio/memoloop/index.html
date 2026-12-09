@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="把专业课知识点整理成问答卡片，供保研、考研复试和夏令营面试前练习。">
+    <title>MemoLoop｜面试与专业课复习平台 | Xiaodengwang&#39;s Blog</title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/home.css?v=7">
+    <script src="/js/script.js"></script>
+    <script src="/js/project-images.js" defer></script>
+</head>
+<body>
+    <script>
+        // this function is used to check current theme before page loaded.
+        (() => {
+            const pagebody = document.getElementsByTagName('body')[0]
+
+            function setTheme(status) {
+
+                if (status === 'dark') {
+                    window.sessionStorage.theme = 'dark'
+                    pagebody.classList.add('dark-theme');
+
+                } else if (status === 'light') {
+                    window.sessionStorage.theme = 'light'
+                    pagebody.classList.remove('dark-theme');
+                }
+            };
+
+            setTheme(window.sessionStorage.theme)
+        })();
+    </script>
+    <div class="wrapper">
+        <header>
+            <nav class="navbar">
+                <div class="container">
+                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a></div>
+                    <div class="menu navbar-right">
+                        <input id="switch_default" type="checkbox" class="switch_default">
+                        <label for="switch_default" class="toggleBtn" aria-label="切换深色模式"></label>
+                    </div>
+                </div>
+            </nav>
+            <nav class="navbar-mobile" id="nav-mobile">
+                <div class="container">
+                    <div class="navbar-header">
+                        <div>
+                            <a href="/">Xiaodengwang&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <main class="main">
+            <article class="post-wrap project-detail">
+                <a href="/#portfolio">← 本科作品集</a>
+                <h1>MemoLoop｜面试与专业课复习平台</h1>
+                <p>MemoLoop 面向准备保研、考研复试和夏令营面试的学生。平台把专业课知识点整理成问答卡片，支持按课程复习和共建共享，帮助学生练习如何把知识点说成一段完整的面试回答。据项目记录，注册用户已超过 200 人。</p>
+                <p><a href="https://memoloop.xyz" target="_blank" rel="noopener noreferrer">访问项目网站 <span aria-hidden="true">↗</span></a></p>
+                <figure class="project-detail-cover">
+                    <button class="project-image-button" type="button" aria-label="查看大图：平台首页">
+                        <img src="/image/portfolio/memoloop/1.webp" alt="平台首页" width="1285" height="832" decoding="async">
+                    </button>
+                    <figcaption>平台首页</figcaption>
+                </figure>
+                <section>
+                    <h2>复习流程</h2>
+                    <p>用户先选课程，再选章节，界面会显示待复习卡片数。截图中的课程包括电路原理、电磁场与电磁波、数据结构与算法等。平台也整理了保研、考研复试和夏令营的面试经验。</p>
+                </section>
+                <section>
+                    <h2>项目配图</h2>
+                    <div class="project-detail-gallery">
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：课程选择与复习界面">
+                                <img src="/image/portfolio/memoloop/2.webp" alt="课程选择与复习界面" width="1261" height="907" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>课程选择与复习界面</figcaption>
+                        </figure>
+                    </div>
+                </section>
+            </article>
+        </main>
+        <footer id="footer" class="footer">
+            <div class="copyright">
+                <span>© XIAODENGWANG</span>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

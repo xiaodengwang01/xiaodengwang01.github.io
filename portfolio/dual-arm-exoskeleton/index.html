@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="通过双臂关节模块输出反馈力矩，让玩家在体感游戏中感受到虚拟交互的力。">
+    <title>双臂力反馈外骨骼 | Xiaodengwang&#39;s Blog</title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/home.css?v=7">
+    <script src="/js/script.js"></script>
+    <script src="/js/project-images.js" defer></script>
+</head>
+<body>
+    <script>
+        // this function is used to check current theme before page loaded.
+        (() => {
+            const pagebody = document.getElementsByTagName('body')[0]
+
+            function setTheme(status) {
+
+                if (status === 'dark') {
+                    window.sessionStorage.theme = 'dark'
+                    pagebody.classList.add('dark-theme');
+
+                } else if (status === 'light') {
+                    window.sessionStorage.theme = 'light'
+                    pagebody.classList.remove('dark-theme');
+                }
+            };
+
+            setTheme(window.sessionStorage.theme)
+        })();
+    </script>
+    <div class="wrapper">
+        <header>
+            <nav class="navbar">
+                <div class="container">
+                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a></div>
+                    <div class="menu navbar-right">
+                        <input id="switch_default" type="checkbox" class="switch_default">
+                        <label for="switch_default" class="toggleBtn" aria-label="切换深色模式"></label>
+                    </div>
+                </div>
+            </nav>
+            <nav class="navbar-mobile" id="nav-mobile">
+                <div class="container">
+                    <div class="navbar-header">
+                        <div>
+                            <a href="/">Xiaodengwang&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <main class="main">
+            <article class="post-wrap project-detail">
+                <a href="/#portfolio">← 本科作品集</a>
+                <h1>双臂力反馈外骨骼</h1>
+                <p>这套双臂外骨骼面向格斗、驾驶等体感游戏场景，让玩家在手臂上感受到虚拟交互中的力。设备通过关节处的模块施加反馈力矩，减少贯穿全身的刚性连接。</p>
+                <figure class="project-detail-cover">
+                    <button class="project-image-button" type="button" aria-label="查看大图：穿戴原型与虚拟场景演示">
+                        <img src="/image/portfolio/dual-arm-exoskeleton/1.webp" alt="穿戴原型与虚拟场景演示" width="1243" height="699" decoding="async">
+                    </button>
+                    <figcaption>穿戴原型与虚拟场景演示</figcaption>
+                </figure>
+                <section>
+                    <h2>原型演示</h2>
+                    <p>配图展示了穿戴式原型和屏幕中的虚拟场景。反馈模块布置在双臂关节附近，面向格斗中的碰撞感、驾驶中的转向阻力等交互。</p>
+                </section>
+            </article>
+        </main>
+        <footer id="footer" class="footer">
+            <div class="copyright">
+                <span>© XIAODENGWANG</span>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="记录四轮小车、微型四旋翼、3D 打印和图案卡片等本科阶段的动手制作。">
+    <title>本科阶段其他小作品 | Xiaodengwang&#39;s Blog</title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/home.css?v=7">
+    <script src="/js/script.js"></script>
+    <script src="/js/project-images.js" defer></script>
+</head>
+<body>
+    <script>
+        // this function is used to check current theme before page loaded.
+        (() => {
+            const pagebody = document.getElementsByTagName('body')[0]
+
+            function setTheme(status) {
+
+                if (status === 'dark') {
+                    window.sessionStorage.theme = 'dark'
+                    pagebody.classList.add('dark-theme');
+
+                } else if (status === 'light') {
+                    window.sessionStorage.theme = 'light'
+                    pagebody.classList.remove('dark-theme');
+                }
+            };
+
+            setTheme(window.sessionStorage.theme)
+        })();
+    </script>
+    <div class="wrapper">
+        <header>
+            <nav class="navbar">
+                <div class="container">
+                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a></div>
+                    <div class="menu navbar-right">
+                        <input id="switch_default" type="checkbox" class="switch_default">
+                        <label for="switch_default" class="toggleBtn" aria-label="切换深色模式"></label>
+                    </div>
+                </div>
+            </nav>
+            <nav class="navbar-mobile" id="nav-mobile">
+                <div class="container">
+                    <div class="navbar-header">
+                        <div>
+                            <a href="/">Xiaodengwang&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <main class="main">
+            <article class="post-wrap project-detail">
+                <a href="/#portfolio">← 本科作品集</a>
+                <h1>本科阶段其他小作品</h1>
+                <p>这里汇总了本科阶段的一些小型制作，涵盖四轮小车、遥控微型四旋翼、3D 打印和图案卡片。配图记录了设备原型、制作过程和部分成品。</p>
+                <figure class="project-detail-cover">
+                    <button class="project-image-button" type="button" aria-label="查看大图：四轮小车原型">
+                        <img src="/image/portfolio/small-works/1.webp" alt="四轮小车原型" width="1440" height="1080" decoding="async">
+                    </button>
+                    <figcaption>四轮小车原型</figcaption>
+                </figure>
+                <section>
+                    <h2>原型与制作</h2>
+                    <p>移动设备部分展示了四轮小车、微型四旋翼与遥控器。制作类照片记录了 3D 打印过程、模型成品，以及透明卡片和电路板图案样品。</p>
+                </section>
+                <section>
+                    <h2>项目配图</h2>
+                    <div class="project-detail-gallery">
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：微型四旋翼与遥控器">
+                                <img src="/image/portfolio/small-works/2.webp" alt="微型四旋翼与遥控器" width="1416" height="1080" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>微型四旋翼与遥控器</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：3D 打印制作过程">
+                                <img src="/image/portfolio/small-works/3.webp" alt="3D 打印制作过程" width="1650" height="2200" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>3D 打印制作过程</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：模型与打印小件">
+                                <img src="/image/portfolio/small-works/4.webp" alt="模型与打印小件" width="2200" height="1650" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>模型与打印小件</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：透明图案卡片">
+                                <img src="/image/portfolio/small-works/5.webp" alt="透明图案卡片" width="2200" height="1650" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>透明图案卡片</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：电路板与图案样品">
+                                <img src="/image/portfolio/small-works/6.webp" alt="电路板与图案样品" width="2133" height="1600" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>电路板与图案样品</figcaption>
+                        </figure>
+                    </div>
+                </section>
+            </article>
+        </main>
+        <footer id="footer" class="footer">
+            <div class="copyright">
+                <span>© XIAODENGWANG</span>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

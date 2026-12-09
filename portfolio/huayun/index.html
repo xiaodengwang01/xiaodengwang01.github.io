@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="以激光雷达建图为基础，结合自主导航、避障和远程监控的物流运输小车。">
+    <title>华运智联｜云边端协同智能运输系统 | Xiaodengwang&#39;s Blog</title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/home.css?v=7">
+    <script src="/js/script.js"></script>
+    <script src="/js/project-images.js" defer></script>
+</head>
+<body>
+    <script>
+        // this function is used to check current theme before page loaded.
+        (() => {
+            const pagebody = document.getElementsByTagName('body')[0]
+
+            function setTheme(status) {
+
+                if (status === 'dark') {
+                    window.sessionStorage.theme = 'dark'
+                    pagebody.classList.add('dark-theme');
+
+                } else if (status === 'light') {
+                    window.sessionStorage.theme = 'light'
+                    pagebody.classList.remove('dark-theme');
+                }
+            };
+
+            setTheme(window.sessionStorage.theme)
+        })();
+    </script>
+    <div class="wrapper">
+        <header>
+            <nav class="navbar">
+                <div class="container">
+                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a></div>
+                    <div class="menu navbar-right">
+                        <input id="switch_default" type="checkbox" class="switch_default">
+                        <label for="switch_default" class="toggleBtn" aria-label="切换深色模式"></label>
+                    </div>
+                </div>
+            </nav>
+            <nav class="navbar-mobile" id="nav-mobile">
+                <div class="container">
+                    <div class="navbar-header">
+                        <div>
+                            <a href="/">Xiaodengwang&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <main class="main">
+            <article class="post-wrap project-detail">
+                <a href="/#portfolio">← 本科作品集</a>
+                <h1>华运智联｜云边端协同智能运输系统</h1>
+                <p>华运智联面向需要自主规划路线的物流运输任务。小车通过激光雷达建图，结合自主导航与避障完成行驶。车端负责感知和运动控制，云端与手机端用于查看运行状态和远程交互。</p>
+                <figure class="project-detail-cover">
+                    <button class="project-image-button" type="button" aria-label="查看大图：运输小车现场演示">
+                        <img src="/image/portfolio/huayun/1.webp" alt="运输小车现场演示" width="2200" height="1613" decoding="async">
+                    </button>
+                    <figcaption>运输小车现场演示</figcaption>
+                </figure>
+                <section>
+                    <h2>车端感知与导航</h2>
+                    <p>车端以香橙派 AI Pro 为处理平台，接入双目摄像头和激光雷达，结合 SLAM 建图与 Nav2 导航。本地界面用于显示数据并控制小车。</p>
+                </section>
+                <section>
+                    <h2>云端与手机端</h2>
+                    <p>车端通过 Wi-Fi 和 MQTT 接入华为云。网站提供注册和小车授权入口，手机端与作业平台交互。</p>
+                </section>
+                <section>
+                    <h2>项目配图</h2>
+                    <div class="project-detail-gallery">
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：感知、控制与云端交互架构">
+                                <img src="/image/portfolio/huayun/2.webp" alt="感知、控制与云端交互架构" width="1388" height="885" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>感知、控制与云端交互架构</figcaption>
+                        </figure>
+                    </div>
+                </section>
+            </article>
+        </main>
+        <footer id="footer" class="footer">
+            <div class="copyright">
+                <span>© XIAODENGWANG</span>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

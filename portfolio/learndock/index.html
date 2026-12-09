@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="按来华前准备、到校注册和在华生活等阶段，整理面向国际学生的英文指南。">
+    <title>LearnDock｜来华国际学生英文攻略站 | Xiaodengwang&#39;s Blog</title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/home.css?v=7">
+    <script src="/js/script.js"></script>
+    <script src="/js/project-images.js" defer></script>
+</head>
+<body>
+    <script>
+        // this function is used to check current theme before page loaded.
+        (() => {
+            const pagebody = document.getElementsByTagName('body')[0]
+
+            function setTheme(status) {
+
+                if (status === 'dark') {
+                    window.sessionStorage.theme = 'dark'
+                    pagebody.classList.add('dark-theme');
+
+                } else if (status === 'light') {
+                    window.sessionStorage.theme = 'light'
+                    pagebody.classList.remove('dark-theme');
+                }
+            };
+
+            setTheme(window.sessionStorage.theme)
+        })();
+    </script>
+    <div class="wrapper">
+        <header>
+            <nav class="navbar">
+                <div class="container">
+                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a></div>
+                    <div class="menu navbar-right">
+                        <input id="switch_default" type="checkbox" class="switch_default">
+                        <label for="switch_default" class="toggleBtn" aria-label="切换深色模式"></label>
+                    </div>
+                </div>
+            </nav>
+            <nav class="navbar-mobile" id="nav-mobile">
+                <div class="container">
+                    <div class="navbar-header">
+                        <div>
+                            <a href="/">Xiaodengwang&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <main class="main">
+            <article class="post-wrap project-detail">
+                <a href="/#portfolio">← 本科作品集</a>
+                <h1>LearnDock｜来华国际学生英文攻略站</h1>
+                <p>LearnDock 为准备来华留学的国际学生提供英文指南，按行前准备、到校、入学注册和在华生活等阶段整理常见事项。学生可以按当前阶段查找要办理的手续和所需材料。网站使用 Python 和 SQLite，文章通过结构化内容统一维护。</p>
+                <p><a href="https://github.com/xiaodengwang01/LearnDock" target="_blank" rel="noopener noreferrer">查看项目代码 <span aria-hidden="true">↗</span></a></p>
+                <figure class="project-detail-cover">
+                    <button class="project-image-button" type="button" aria-label="查看大图：桌面端首页">
+                        <img src="/image/portfolio/learndock/1.webp" alt="桌面端首页" width="1376" height="1711" decoding="async">
+                    </button>
+                    <figcaption>桌面端首页</figcaption>
+                </figure>
+                <section>
+                    <h2>内容组织</h2>
+                    <p>桌面端和移动端使用同一套内容。学生可以按办理阶段浏览指南，从准备文件、到校报到等具体事项进入相应文章。文章通过 Markdown 与 TOML 管理。</p>
+                </section>
+                <section>
+                    <h2>项目配图</h2>
+                    <div class="project-detail-gallery">
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：移动端首页">
+                                <img src="/image/portfolio/learndock/2.webp" alt="移动端首页" width="403" height="863" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>移动端首页</figcaption>
+                        </figure>
+                    </div>
+                </section>
+            </article>
+        </main>
+        <footer id="footer" class="footer">
+            <div class="copyright">
+                <span>© XIAODENGWANG</span>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

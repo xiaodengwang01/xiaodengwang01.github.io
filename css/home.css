@@ -189,7 +189,6 @@ html {
 }
 
 .timeline-head time,
-.project-grid time,
 .project-kind {
   flex: none;
   color: #858891;
@@ -242,44 +241,179 @@ html {
   font-weight: 500;
 }
 
-.project-grid {
+.academic-section.portfolio {
+  scroll-margin-top: 2rem;
+}
+
+.portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  grid-auto-rows: 1fr;
   gap: 1.2rem;
 }
 
-.project-grid article {
-  padding: 1.35rem 1.45rem;
+.academic-content .portfolio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.2rem 1.35rem;
   background: #fff;
   border: 1px solid #e0e3e8;
   border-radius: 3px;
-}
-
-.project-grid h3 {
-  margin: 0;
-  color: #30323a;
-  font-size: 1.05rem;
-}
-
-.project-grid h3 a {
-  display: inline-flex;
-  gap: 0.35rem;
-  align-items: baseline;
   color: inherit;
 }
 
-.project-grid h3 a span {
-  color: #2d96bd;
-  font-size: 0.88em;
+.academic-content .portfolio-card:hover {
+  border-color: #2d96bd;
+  color: inherit;
 }
 
-.project-grid h3 a:hover {
-  color: #2d96bd;
+.portfolio-card:focus-visible,
+.project-detail a:focus-visible,
+.project-image-button:focus-visible,
+.project-image-dialog button:focus-visible {
+  outline: 2px solid #2d96bd;
+  outline-offset: 3px;
+}
+
+.portfolio-card h3 {
+  min-height: 2.7em;
+  margin: 0;
+  color: #30323a;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.portfolio-card p {
+  margin: 0;
+}
+
+.portfolio-card img,
+.project-detail img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  background: #f0f2f5;
+  object-fit: contain;
+}
+
+.portfolio-card img,
+.project-detail-gallery img {
+  aspect-ratio: 16 / 10;
+}
+
+.post-wrap.project-detail {
+  box-sizing: border-box;
+  padding: 2rem 1rem 3.5rem;
+}
+
+.project-detail h1 {
+  margin: 0.85rem 0 0.9rem;
+  font-size: clamp(1.65rem, 4vw, 2.35rem);
+  line-height: 1.35;
+}
+
+.project-detail h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.2rem;
+}
+
+.project-detail p {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.project-detail section {
+  margin-top: 2.3rem;
+}
+
+.project-detail figure {
+  margin: 0;
+}
+
+.project-detail .project-detail-cover {
+  margin-top: 1.4rem;
+}
+
+.project-detail .project-image-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
   background: transparent;
+  cursor: zoom-in;
 }
 
-.project-grid p {
-  margin: 0.55rem 0 1rem;
+.project-image-dialog {
+  box-sizing: border-box;
+  max-width: min(72rem, calc(100% - 1.5rem));
+  max-height: calc(100% - 1.5rem);
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+  color: #30323a;
+}
+
+.project-image-dialog::backdrop {
+  background: rgba(20, 22, 28, 0.82);
+}
+
+.project-image-dialog button {
+  display: block;
+  margin: 0 0 0.5rem auto;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid #d9dce2;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.project-image-dialog img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 5rem);
+  max-height: calc(100dvh - 5rem);
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.dark-theme .project-image-dialog {
+  background: #2c2d32;
+  color: #f0f0f2;
+}
+
+.project-detail img {
+  max-height: min(70vh, 36rem);
+}
+
+.project-detail figcaption {
+  margin: 0.65rem 0 0;
+  color: #626670;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.project-detail-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+}
+
+.dark-theme .portfolio-card img,
+.dark-theme .project-detail img {
+  background: #222328;
+}
+
+.dark-theme .project-detail figcaption {
+  color: #aaaeb6;
 }
 
 .campus-list {
@@ -317,7 +451,7 @@ html {
 .dark-theme .timeline-head h3,
 .dark-theme .achievement-list strong,
 .dark-theme .campus-list strong,
-.dark-theme .project-grid h3 {
+.dark-theme .portfolio-card h3 {
   color: #f0f0f2;
 }
 
@@ -339,7 +473,7 @@ html {
   border-left-color: #4a4c53;
 }
 
-.dark-theme .project-grid article {
+.dark-theme .portfolio-card {
   background: #2c2d32;
   border-color: #44464d;
 }
@@ -396,6 +530,10 @@ html {
     width: min(72vw, 250px);
   }
 
+  .academic-section.portfolio {
+    scroll-margin-top: 5.75rem;
+  }
+
   .timeline-head {
     display: block;
   }
@@ -403,10 +541,6 @@ html {
   .timeline-head time {
     display: block;
     margin-top: 0.35rem;
-  }
-
-  .project-grid {
-    grid-template-columns: 1fr;
   }
 
   .campus-list li {

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="结合目标检测、柔性触手和麦轮底盘，完成异形与易损物品的识别、抓取和转运。">
+    <title>仿生柔性触手抓取平台 | Xiaodengwang&#39;s Blog</title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/home.css?v=7">
+    <script src="/js/script.js"></script>
+    <script src="/js/project-images.js" defer></script>
+</head>
+<body>
+    <script>
+        // this function is used to check current theme before page loaded.
+        (() => {
+            const pagebody = document.getElementsByTagName('body')[0]
+
+            function setTheme(status) {
+
+                if (status === 'dark') {
+                    window.sessionStorage.theme = 'dark'
+                    pagebody.classList.add('dark-theme');
+
+                } else if (status === 'light') {
+                    window.sessionStorage.theme = 'light'
+                    pagebody.classList.remove('dark-theme');
+                }
+            };
+
+            setTheme(window.sessionStorage.theme)
+        })();
+    </script>
+    <div class="wrapper">
+        <header>
+            <nav class="navbar">
+                <div class="container">
+                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a></div>
+                    <div class="menu navbar-right">
+                        <input id="switch_default" type="checkbox" class="switch_default">
+                        <label for="switch_default" class="toggleBtn" aria-label="切换深色模式"></label>
+                    </div>
+                </div>
+            </nav>
+            <nav class="navbar-mobile" id="nav-mobile">
+                <div class="container">
+                    <div class="navbar-header">
+                        <div>
+                            <a href="/">Xiaodengwang&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <main class="main">
+            <article class="post-wrap project-detail">
+                <a href="/#portfolio">← 本科作品集</a>
+                <h1>仿生柔性触手抓取平台</h1>
+                <p>这套平台面向异形和易损物品的分拣。系统用轻量化目标检测识别待分拣物品，根据识别结果做抓取决策，再由麦轮底盘和柔性触手配合完成取放。触手可贴合不同形状的物体，适应传统刚性夹爪较难处理的物品。</p>
+                <figure class="project-detail-cover">
+                    <button class="project-image-button" type="button" aria-label="查看大图：抓取平台实物">
+                        <img src="/image/portfolio/soft-gripper/1.webp" alt="抓取平台实物" width="1213" height="739" decoding="async">
+                    </button>
+                    <figcaption>抓取平台实物</figcaption>
+                </figure>
+                <section>
+                    <h2>系统分工</h2>
+                    <p>OpenMV 负责目标感知，底盘和触手分别由各自的 STM32 控制模块执行。底盘移动到目标位置后，触手机构完成取放。下方的系统图展示了这些模块之间的分工。</p>
+                </section>
+                <section>
+                    <h2>项目配图</h2>
+                    <div class="project-detail-gallery">
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：感知、控制与执行模块">
+                                <img src="/image/portfolio/soft-gripper/2.webp" alt="感知、控制与执行模块" width="2200" height="1156" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>感知、控制与执行模块</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：项目展示海报">
+                                <img src="/image/portfolio/soft-gripper/3.webp" alt="项目展示海报" width="976" height="1382" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>项目展示海报</figcaption>
+                        </figure>
+                    </div>
+                </section>
+            </article>
+        </main>
+        <footer id="footer" class="footer">
+            <div class="copyright">
+                <span>© XIAODENGWANG</span>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
