@@ -59,9 +59,10 @@
             <article class="post-wrap project-detail">
                 <a href="/#portfolio">← 本科作品集</a>
                 <h1>MemoLoop｜面试与专业课复习平台</h1>
-                <p>MemoLoop 面向准备保研、考研复试和夏令营面试的学生。用户可以按课程和章节练问答卡片，先回忆再翻开答案，随后标记掌握程度。模拟面试从课程题库抽题，支持录音转文字和 AI
-                    追问，帮助把记住的知识点说成一段完整的回答。</p>
-                <p class="project-credit">据项目此前记录，注册用户超过 200 人。<br>
+                <p>准备保研夏令营或考研复试时，学生既要记牢专业课考点，也要练习口头作答和应对追问。MemoLoop 用 JSONL
+                    按课程组织问答卡片，参考<strong>艾宾浩斯遗忘曲线</strong>安排间隔复习，并根据掌握程度调整下次复习时间。模拟面试时，FastAPI 对接录音转写服务，AI 考官通过
+                    <strong>RAG</strong> 检索专业课知识库，围绕所选课程出题，再根据学生的作答继续追问。上线一周平台注册用户超过 200 人。</p>
+                <p class="project-credit">
                     <a href="https://memoloop.xyz" target="_blank" rel="noopener noreferrer">项目网站 <span
                             aria-hidden="true">↗</span></a>
                 </p>
@@ -111,7 +112,7 @@
                 </section>
 
                 <section class="project-section" id="screens" aria-labelledby="screens-title">
-                    <h2 id="screens-title">复习入口</h2>
+                    <h2 id="screens-title">界面示例</h2>
                     <figure>
                         <button class="project-image-button" type="button" aria-label="查看大图：课程选择与复习界面">
                             <img src="/image/portfolio/memoloop/2.webp" alt="MemoLoop 的课程和章节选择界面，上方有面试经验和模拟面试入口"
@@ -119,6 +120,36 @@
                         </button>
                         <figcaption>课程与章节选择，页面上方提供面试经验和模拟面试入口</figcaption>
                     </figure>
+                    <div class="project-detail-gallery">
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：卡片复习流程">
+                                <img src="/image/portfolio/memoloop/review-flow.png" alt="MemoLoop 首页的选课、刷卡片和标记掌握流程，以及题库共建说明"
+                                    width="621" height="673" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>卡片复习流程与功能介绍</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：专业大类课程查询">
+                                <img src="/image/portfolio/memoloop/course-catalog.png" alt="选择理学和数学类后，显示开放课程数、可复习卡片总数与课程列表"
+                                    width="985" height="898" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>按专业大类查询课程</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：模拟面试">
+                                <img src="/image/portfolio/memoloop/mock-interview.png" alt="模拟面试的课程、章节和模式设置，以及语音和文字作答入口"
+                                    width="1054" height="898" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>模拟面试</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：面试经验库">
+                                <img src="/image/portfolio/memoloop/interview-experiences.png" alt="面试经验库中的投稿表单、搜索框和已发布经验列表"
+                                    width="1147" height="900" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>面试经验库</figcaption>
+                        </figure>
+                    </div>
                 </section>
 
                 <section class="project-section" id="review" aria-labelledby="review-title">
