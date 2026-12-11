@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="结合目标检测、柔性触手和麦轮底盘，完成异形与易损物品的识别、抓取和转运。">
+    <meta name="description" content="面向仓储异形件分拣的竞赛原型，结合 OpenMV 目标检测、STM32 麦轮底盘和双路 FOC 柔性触手，获 2025 年全国大学生嵌入式芯片与系统设计竞赛全国一等奖。">
     <title>仿生柔性触手抓取平台 | Xiaodengwang&#39;s Blog</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/home.css?v=8">
+    <link rel="stylesheet" href="/css/home.css?v=9">
     <script src="/js/script.js"></script>
     <script src="/js/project-images.js" defer></script>
 </head>
@@ -57,27 +57,99 @@
             <article class="post-wrap project-detail">
                 <a href="/#portfolio">← 本科作品集</a>
                 <h1>仿生柔性触手抓取平台</h1>
-                <p>这套平台面向异形和易损物品的分拣。系统用轻量化目标检测识别待分拣物品，根据识别结果做抓取决策，再由麦轮底盘和柔性触手配合完成取放。触手可贴合不同形状的物体，适应传统刚性夹爪较难处理的物品。</p>
-                <div class="project-detail-gallery">
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：抓取平台实物">
-                            <img src="/image/portfolio/soft-gripper/1.webp" alt="抓取平台实物" width="1213" height="739" decoding="async">
-                        </button>
-                        <figcaption>抓取平台实物</figcaption>
-                    </figure>
+                <p>这是一台面向仓储异形件分拣的竞赛原型。小车在货架前识别目标、调整位置，再用能弯曲的触手包住物品，由承托结构辅助搬运。</p>
+                <p class="project-credit"><strong>全国一等奖</strong> · 2025 年全国大学生嵌入式芯片与系统设计竞赛（应用赛道）<br>
+                    我和陈锐、霍泽伟共同完成。<a href="https://news.uestc.edu.cn/info/1004/34014.htm">校方获奖报道</a></p>
+                <nav class="project-section-links" aria-label="本页目录">
+                    <a href="#stack">技术栈</a>
+                    <a href="#design">关键设计</a>
+                    <a href="#demo">赛道演示</a>
+                    <a href="#review">面试复盘</a>
+                </nav>
+                <figure>
+                    <button class="project-image-button" type="button" aria-label="查看大图：抓取平台实物">
+                        <img src="/image/portfolio/soft-gripper/1.webp" alt="带有白色柔性触手和麦克纳姆轮的分拣小车，旁边是手机操控界面" width="1213" height="739" decoding="async">
+                    </button>
+                    <figcaption>整机原型与手机操控界面</figcaption>
+                </figure>
+
+                <section class="project-section" id="stack" aria-labelledby="stack-title">
+                    <h2 id="stack-title">技术栈与系统流程</h2>
+                    <p>相机识别目标后，主控结合检测结果和底盘里程计判断何时抓取。小车先对准目标，随后由抓取单元执行取物动作。</p>
+                    <dl class="project-stack">
+                        <div>
+                            <dt>视觉识别 · OpenMV + YOLO</dt>
+                            <dd>OpenMV Cam H7 Plus 负责图像采集和板端推理。轻量 YOLO 模型输出物体类别与检测框，为对准目标提供信息。</dd>
+                        </div>
+                        <div>
+                            <dt>底盘运动 · STM32H743</dt>
+                            <dd>自制驱动板控制四个麦克纳姆轮，实现前后移动、横移和原地转向。编码器提供轮速，惯性测量单元（IMU）辅助估计姿态，LVGL 在触屏上展示车体状态。</dd>
+                        </div>
+                        <div>
+                            <dt>触手执行 · STM32F103 + FOC</dt>
+                            <dd>双路驱动板用磁场定向控制（FOC）调节两台电机。电机分别牵引两侧的鱼线，让 3D 打印的 TPU 触手弯曲和伸展。</dd>
+                        </div>
+                        <div>
+                            <dt>远程交互 · NNoM + ESP8266</dt>
+                            <dd>手持控制器用 NNoM 在 STM32 上运行手势识别模型，也能接收语音指令。手机通过 ESP8266 提供的 Wi-Fi 链路发送指令、查看状态。</dd>
+                        </div>
+                    </dl>
                     <figure>
                         <button class="project-image-button" type="button" aria-label="查看大图：感知、控制与执行模块">
                             <img src="/image/portfolio/soft-gripper/2.webp" alt="感知、控制与执行模块" width="2200" height="1156" loading="lazy" decoding="async">
                         </button>
-                        <figcaption>感知、控制与执行模块</figcaption>
+                        <figcaption>竞赛演示稿中的系统架构</figcaption>
                     </figure>
+                </section>
+
+                <section class="project-section" id="design" aria-labelledby="design-title">
+                    <h2 id="design-title">触手怎么抓，物体怎么托</h2>
+                    <h3>用柔性触手包裹，用托架承担重量</h3>
+                    <p>异形件可接触的位置会随外形变化。我们用 TPU 打印出能连续弯曲的「象鼻」，让它收紧时贴合物体轮廓，再用下方的「象牙」托住物体，减少转运时滑落的机会。</p>
+                    <h3>用转角和电流反馈调节拉线电机</h3>
+                    <p>驱动板通过两颗 AS5600 磁编码器读取电机转角，同时采样相电流。程序用这两组数据算出与力矩相关的电流分量，再根据它与目标值的差调节输出。两侧拉线配合，让触手完成收拢与伸展。</p>
+                </section>
+
+                <section class="project-section" id="demo" aria-labelledby="demo-title">
+                    <h2 id="demo-title">赛道演示</h2>
+                    <p>在模拟货架的赛道上，演示选中蓝色镂空件作为目标。左上角画面给出检测框，主画面可以看到小车接近货架、对准物体并卷起触手。</p>
                     <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：项目展示海报">
-                            <img src="/image/portfolio/soft-gripper/3.webp" alt="项目展示海报" width="976" height="1382" loading="lazy" decoding="async">
-                        </button>
-                        <figcaption>项目展示海报</figcaption>
+                        <video controls playsinline preload="none" width="960" height="540"
+                            poster="/image/portfolio/soft-gripper/grasp-demo.webp" aria-label="蓝色异形件识别与抓取演示">
+                            <source src="/image/portfolio/soft-gripper/grasp-demo.mp4" type="video/mp4">
+                        </video>
+                        <figcaption>竞赛演示稿中的抓取录像（无声）</figcaption>
                     </figure>
-                </div>
+                    <details class="project-disclosure">
+                        <summary>查看昇腾 AI 创新大赛展示海报</summary>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：昇腾 AI 创新大赛展示海报">
+                                <img src="/image/portfolio/soft-gripper/3.webp" alt="昇腾 AI 创新大赛展示海报，画面主体为装在小车上的柔性触手" width="976" height="1382" loading="lazy" decoding="async">
+                            </button>
+                        </figure>
+                    </details>
+                </section>
+
+                <section class="project-section" id="review" aria-labelledby="review-title">
+                    <h2 id="review-title">面试复盘</h2>
+                    <p>先用一分钟讲清项目要解决什么、各块板怎样接力，以及演示做到了哪一步。再展开下面的问题核对要点。</p>
+                    <details class="project-disclosure">
+                        <summary>从相机发现目标，到触手收拢，中间发生了什么？</summary>
+                        <p>YOLO 给出类别和画面位置。主控用检测信息和底盘反馈判断抓取时机。底盘负责对位，加上升降机构将触手送到抓取位置，双路驱动板再控制两侧拉线。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>为什么底盘同时用编码器和 IMU？</summary>
+                        <p>编码器记录轮子转了多少，可换算车体的移动量。IMU 测量惯性数据，帮助估计车身姿态。麦轮打滑时，单用轮速推算的位移会出现偏差。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>为什么 FOC 驱动要同时测转角和电流？</summary>
+                        <p>转角告诉驱动程序转子朝向。结合采到的相电流，可以算出影响力矩的电流分量。电流环比较它与目标值，再调整电机输出，形成闭环。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>怎样验证不同形状的物品能稳定转运？</summary>
+                        <p>按物体的形状和重量安排多次取放，分别记录识别、对位、抓起、搬运与放下是否成功。出现失败时，按发生的环节排查，比如目标框偏移或搬运中滑落。</p>
+                    </details>
+                </section>
             </article>
         </main>
         <footer id="footer" class="footer">

@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="以数字人为界面的 AI 虚拟伴侣，支持角色动画、文字聊天和本地聊天记录。">
+    <meta name="description" content="Velora 是一款本地运行的数字人陪伴应用，支持角色视频、流式聊天、语音转文字、信箱和浏览器本地记忆。">
     <title>Velora｜本地数字人对话 | Xiaodengwang&#39;s Blog</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/home.css?v=8">
+    <link rel="stylesheet" href="/css/home.css?v=9">
     <script src="/js/script.js"></script>
     <script src="/js/project-images.js" defer></script>
 </head>
@@ -57,28 +57,90 @@
             <article class="post-wrap project-detail">
                 <a href="/#portfolio">← 本科作品集</a>
                 <h1>Velora｜本地数字人对话</h1>
-                <p>Velora 是一款以数字人为界面的 AI 虚拟伴侣应用。当前版本支持角色状态动画和文字聊天，聊天记录保存在当前浏览器，方便回看。</p>
-                <p><a href="https://github.com/xiaodengwang01/Velora" target="_blank" rel="noopener noreferrer">查看项目代码 <span aria-hidden="true">↗</span></a></p>
-                <div class="project-detail-gallery">
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：数字人与对话面板">
-                            <img src="/image/portfolio/velora/1.webp" alt="数字人与对话面板" width="1885" height="898" decoding="async">
-                        </button>
-                        <figcaption>数字人与对话面板</figcaption>
-                    </figure>
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：角色介绍界面">
-                            <img src="/image/portfolio/velora/2.webp" alt="角色介绍界面" width="1857" height="883" loading="lazy" decoding="async">
-                        </button>
-                        <figcaption>角色介绍界面</figcaption>
-                    </figure>
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：角色日常场景">
-                            <img src="/image/portfolio/velora/3.webp" alt="角色日常场景" width="1881" height="886" loading="lazy" decoding="async">
-                        </button>
-                        <figcaption>角色日常场景</figcaption>
-                    </figure>
-                </div>
+                <p>Velora 是一款本地运行的数字人陪伴应用。可以选择日常、工作、安静或夜晚场景，也可以打开聊天或信箱。角色会随对话进度切换画面，聊天记录、回信和用户维护的记忆保存在当前浏览器。</p>
+                <nav class="project-section-links" aria-label="本页目录">
+                    <a href="#stack">技术栈</a>
+                    <a href="#workflow">对话流程</a>
+                    <a href="#screens">界面示例</a>
+                    <a href="#review">面试复盘</a>
+                </nav>
+                <figure>
+                    <button class="project-image-button" type="button" aria-label="查看大图：数字人与对话面板">
+                        <img src="/image/portfolio/velora/1.webp" alt="Velora 对话模式截图，左边是角色画面，右边是文字输入与历史会话入口" width="1885" height="898" decoding="async">
+                    </button>
+                    <figcaption>对话模式下的角色画面与聊天面板</figcaption>
+                </figure>
+
+                <section class="project-section" id="stack" aria-labelledby="stack-title">
+                    <h2 id="stack-title">技术栈与功能分工</h2>
+                    <dl class="project-stack">
+                        <div>
+                            <dt>应用界面 · Vue 3 + TypeScript</dt>
+                            <dd>Vue Router 管理陪伴、信箱、资料与设置页面。聊天、记忆和角色状态由独立的 Vue 组合式函数管理，页面组件根据状态更新。</dd>
+                        </div>
+                        <div>
+                            <dt>角色呈现 · HTML 视频与状态切换</dt>
+                            <dd>陪伴场景和思考、回应等状态使用预制视频。两个视频元素交替播放，等下一段可以播放后再切换画面。</dd>
+                        </div>
+                        <div>
+                            <dt>模型接入 · Vite 本地代理</dt>
+                            <dd>开发和预览时，同源 Node.js 中间件负责转发聊天、信箱回信和录音转写请求。模型地址与密钥由本地服务读取。</dd>
+                        </div>
+                        <div>
+                            <dt>资料与记忆 · localStorage</dt>
+                            <dd>浏览器保存用户资料、历史会话、信件和记忆。用户可以在资料页添加、编辑或删除记忆，也可以维护一段近期摘要。</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="project-section" id="workflow" aria-labelledby="workflow-title">
+                    <h2 id="workflow-title">一条消息怎样变成回复和表情</h2>
+                    <ol>
+                        <li><strong>准备输入。</strong>用户可以直接打字。配置语音服务并允许麦克风访问后，也可用 MediaRecorder 录音，转写结果会填入草稿，确认后再发送。</li>
+                        <li><strong>组织请求。</strong>发送时，角色进入思考状态。页面把当前会话最近 12 条消息、用户资料和选取的记忆一并交给本地代理，再由代理请求配置的模型服务。</li>
+                        <li><strong>更新文字与表情。</strong>本地代理解析上游的 SSE 流，将文字、表情和结束状态转成逐行 JSON 事件。首段文字到达时切入回应状态，后续分段追加。回复结束后，符合表情标记时播放短暂的笑意动画。</li>
+                    </ol>
+                    <p>信箱使用独立的回信接口，一次生成完整回信，并保留待回复、失败和未读等状态。生成失败时可以从原信重试。</p>
+                </section>
+
+                <section class="project-section" id="screens" aria-labelledby="screens-title">
+                    <h2 id="screens-title">界面示例</h2>
+                    <div class="project-detail-gallery">
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：首次进入时的资料引导">
+                                <img src="/image/portfolio/velora/2.webp" alt="Velora 首次进入时的欢迎页，用户可以开始填写资料或暂时跳过" width="1857" height="883" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>首次进入时的资料引导，可暂时跳过</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：工作陪伴与环境音设置">
+                                <img src="/image/portfolio/velora/3.webp" alt="工作陪伴模式截图，画面中有场景切换、背景音乐与音量控件" width="1881" height="886" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>工作陪伴场景与背景音控制</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <section class="project-section" id="review" aria-labelledby="review-title">
+                    <h2 id="review-title">面试复盘</h2>
+                    <p>先用一分钟讲清浏览器、本地代理和模型服务之间传了什么，再展开问题核对。</p>
+                    <details class="project-disclosure">
+                        <summary>本地代理为什么要重新组织模型的流式回复？</summary>
+                        <p>上游用 SSE 分段发送内容。代理把它解析成统一的文字、表情和结束事件，再按行发给浏览器。前端可以追加文字并单独更新角色状态。网络分段不一定落在换行处，两端都要暂存未读完的一行。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>浏览器保存的历史和模型实际看到的上下文有什么区别？</summary>
+                        <p>浏览器按会话保存历史，便于回看。聊天请求取当前会话最近 12 条消息，再加上用户资料、近期摘要和最多 20 条记忆。选入上下文的数据会通过本地代理发送给配置的模型服务。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>为什么在同一舞台放两个视频元素？</summary>
+                        <p>一个显示当前画面，另一个负责加载下一段。新片段具备播放条件后，才把它切为可见画面。加载或播放失败时，系统可以回到可播放的场景片段。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>为什么把文字和表情做成两个事件？</summary>
+                        <p>文字片段到达后就能显示。代理先识别回复中的表情标记，再把它作为单独事件交给角色状态管理。回复正常结束时才决定是否播放笑意动画，出错后则返回等待输入的状态。</p>
+                    </details>
+                </section>
             </article>
         </main>
         <footer id="footer" class="footer">

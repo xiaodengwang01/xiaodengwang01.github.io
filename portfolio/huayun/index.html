@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="以激光雷达建图为基础，结合自主导航、避障和远程监控的物流运输小车。">
+    <meta name="description" content="基于香橙派与 ROS 2 的智能运输原型，结合激光雷达建图、Nav2 导航、柔性抓取和华为云 IoTDA，获 2025 年全国大学生物联网设计竞赛全国一等奖。">
     <title>华运智联｜云边端协同智能运输系统 | Xiaodengwang&#39;s Blog</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/home.css?v=8">
+    <link rel="stylesheet" href="/css/home.css?v=9">
     <script src="/js/script.js"></script>
     <script src="/js/project-images.js" defer></script>
 </head>
@@ -57,21 +57,94 @@
             <article class="post-wrap project-detail">
                 <a href="/#portfolio">← 本科作品集</a>
                 <h1>华运智联｜云边端协同智能运输系统</h1>
-                <p>华运智联面向需要自主规划路线的物流运输任务。小车通过激光雷达建图，结合自主导航与避障完成行驶。车端负责感知和运动控制，云端与手机端用于查看运行状态和远程交互。</p>
-                <div class="project-detail-gallery">
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：运输小车现场演示">
-                            <img src="/image/portfolio/huayun/1.webp" alt="运输小车现场演示" width="2200" height="1613" decoding="async">
-                        </button>
-                        <figcaption>运输小车现场演示</figcaption>
-                    </figure>
+                <p>华运智联是一套面向仓储分拣的智能运输原型。小车用激光雷达扫描场地并建立地图，在车上完成定位、路径规划和避障，到达作业位置后可用柔性触手取放物品。系统还配有云端设备监控和手机控制入口。</p>
+                <p class="project-credit"><strong>全国一等奖</strong> · 2025 年全国大学生物联网设计竞赛<br>
+                    我担任「一只汪汪队」队长，与陈锐、张晋源、刘颐宁共同完成。
+                    <a href="https://iot.sjtu.edu.cn/ueditor/net/upload/file/20250830/6389218419206253019208008.pdf#page=2">全国总决赛获奖名单</a></p>
+                <nav class="project-section-links" aria-label="本页目录">
+                    <a href="#stack">技术栈</a>
+                    <a href="#workflow">任务流程</a>
+                    <a href="#demo">建图演示</a>
+                    <a href="#review">面试复盘</a>
+                </nav>
+                <figure>
+                    <button class="project-image-button" type="button" aria-label="查看大图：运输小车现场演示">
+                        <img src="/image/portfolio/huayun/1.webp" alt="团队在围挡组成的模拟赛道内展示运输小车与抓取装置" width="2200" height="1613" decoding="async">
+                    </button>
+                    <figcaption>运输小车的竞赛现场演示</figcaption>
+                </figure>
+
+                <section class="project-section" id="stack" aria-labelledby="stack-title">
+                    <h2 id="stack-title">技术栈与系统分工</h2>
+                    <p>香橙派 AI Pro 在车上运行 ROS 2，把传感器、导航和底盘控制接起来。STM32 负责执行运动指令，华为云 IoTDA 与 Android 应用提供远程交互入口。</p>
+                    <dl class="project-stack">
+                        <div>
+                            <dt>建图与定位 · MS200 + Cartographer</dt>
+                            <dd>MS200 二维激光雷达扫描通道和障碍物，Cartographer 生成场地地图。轮速里程计与惯性测量单元（IMU）的数据通过扩展卡尔曼滤波（EKF）融合，提供连续的运动估计。</dd>
+                        </div>
+                        <div>
+                            <dt>路径规划与运动 · Nav2 + STM32H743</dt>
+                            <dd>Nav2 根据目标点规划路径，并用雷达扫描更新标记障碍的代价地图。ROS 2 底盘节点通过串口把速度指令发给 STM32H743，再由它驱动麦克纳姆轮前进、横移和转向。</dd>
+                        </div>
+                        <div>
+                            <dt>视觉与抓取 · CANN + YOLOv11</dt>
+                            <dd>香橙派用昇腾 CANN 工具链部署 YOLOv11，识别待抓取物体。抓取单元用双路 FOC 电机牵引柔性触手，触手包住物体后由下方托架辅助承载。</dd>
+                        </div>
+                        <div>
+                            <dt>远程交互 · MQTT + IoTDA + Android</dt>
+                            <dd>设备通过 MQTT 接入华为云 IoTDA，竞赛资料中的上报脚本使用模拟数据验证属性上报。Android 客户端实现了局域网 TCP 通信和 IoTDA 命令调用。</dd>
+                        </div>
+                    </dl>
                     <figure>
                         <button class="project-image-button" type="button" aria-label="查看大图：感知、控制与云端交互架构">
-                            <img src="/image/portfolio/huayun/2.webp" alt="感知、控制与云端交互架构" width="1388" height="885" loading="lazy" decoding="async">
+                            <img src="/image/portfolio/huayun/2.webp" alt="系统架构图，展示香橙派如何连接传感器、导航模块、华为云与手机应用" width="1388" height="885" loading="lazy" decoding="async">
                         </button>
                         <figcaption>感知、控制与云端交互架构</figcaption>
                     </figure>
-                </div>
+                </section>
+
+                <section class="project-section" id="workflow" aria-labelledby="workflow-title">
+                    <h2 id="workflow-title">一次运输任务怎么完成</h2>
+                    <ol>
+                        <li><strong>先建立场地地图。</strong>小车移动时持续采集雷达扫描，Cartographer 把不同位置的观测拼成二维地图，供后续任务使用。</li>
+                        <li><strong>在已保存的地图上定位与导航。</strong>AMCL 根据雷达扫描估计小车在地图中的位置和朝向。给定目标点后，Nav2 计算路径并输出速度指令。</li>
+                        <li><strong>到位后取放物品。</strong>相机提供目标检测结果，抓取决策结合视觉与里程计信息判断动作时机。柔性触手负责包裹，托架在搬运时承托物体。</li>
+                    </ol>
+                </section>
+
+                <section class="project-section" id="demo" aria-labelledby="demo-title">
+                    <h2 id="demo-title">实时建图演示</h2>
+                    <p>录像上半部分是小车在场地内移动，下半部分是 RViz 中更新的雷达地图。可以对照小车的运动观察场地轮廓如何逐步出现在地图中。</p>
+                    <figure>
+                        <video controls playsinline preload="none" width="480" height="480"
+                            style="aspect-ratio: 1; max-width: 30rem; margin-inline: auto;"
+                            poster="/image/portfolio/huayun/mapping-demo.webp" aria-label="小车移动与地图更新的同步演示">
+                            <source src="/image/portfolio/huayun/mapping-demo.mp4" type="video/mp4">
+                        </video>
+                        <figcaption>竞赛演示稿中的激光雷达建图录像（无声）</figcaption>
+                    </figure>
+                </section>
+
+                <section class="project-section" id="review" aria-labelledby="review-title">
+                    <h2 id="review-title">面试复盘</h2>
+                    <p>先用一分钟讲清小车怎样知道「我在哪、要去哪、怎么走」。再展开问题，核对每个模块的输入和输出。</p>
+                    <details class="project-disclosure">
+                        <summary>Cartographer、AMCL 和 Nav2 分别解决什么问题？</summary>
+                        <p>Cartographer 负责建图。AMCL 用已有地图和当前雷达扫描估计车的位置与朝向。Nav2 拿到目标点和当前位姿后负责规划路线，并生成底盘要执行的速度指令。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>已有激光雷达，为什么还要融合轮速和 IMU？</summary>
+                        <p>编码器能估计轮子带来的移动，IMU 提供角速度等惯性信息。两者融合后，车端有连续的局部运动估计。用地图做定位时，AMCL 可以结合激光扫描校正小车在地图上的位置。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>为什么把导航放在车上，设备管理交给云端？</summary>
+                        <p>车上的感知和底盘控制需要随时交换数据，所以导航节点和底盘节点都在本地运行。云端负责接收设备上报、提供管理接口，手机通过应用发指令。上报脚本用模拟数据验证的是设备接入与消息流转。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>怎样单独验证避障功能？</summary>
+                        <p>用同一起点和终点分别跑空场和临时加障碍两组，对照激光扫描、规划路径与实际轨迹。看临时障碍是否进入代价地图，小车是否绕行或停下，以及最终是否到达。</p>
+                    </details>
+                </section>
             </article>
         </main>
         <footer id="footer" class="footer">

@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="面向川渝高校学生的社交匹配平台，衔接校园身份认证、问卷匹配和线下活动。">
+    <meta name="description" content="川遇 Meet 面向川渝高校学生，提供校园身份认证、问卷建档、分轮匹配、双方确认和线下活动报名。">
     <title>川遇 Meet｜川渝高校社交匹配平台 | Xiaodengwang&#39;s Blog</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/home.css?v=8">
+    <link rel="stylesheet" href="/css/home.css?v=9">
     <script src="/js/script.js"></script>
     <script src="/js/project-images.js" defer></script>
 </head>
@@ -57,34 +57,100 @@
             <article class="post-wrap project-detail">
                 <a href="/#portfolio">← 本科作品集</a>
                 <h1>川遇 Meet｜川渝高校社交匹配平台</h1>
-                <p>川遇面向希望跨校交友的川渝高校学生，从高校身份认证、问卷建档和匹配，延伸到线下见面。我独立负责平台定位、问卷与匹配机制设计，并完成页面、报名入口和系统开发。运营上，我负责高校站点以及音乐会和线下交流活动的报名、人员筛选、现场衔接和复盘。据项目记录，平台注册用户超过 3000 人，覆盖四川省全部 985 和 211 高校。</p>
-                <p><a href="https://chuanyumeet.com" target="_blank" rel="noopener noreferrer">访问项目网站 <span aria-hidden="true">↗</span></a></p>
-                <div class="project-detail-gallery">
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：平台首页">
-                            <img src="/image/portfolio/chuanyu-meet/1.webp" alt="平台首页" width="1080" height="546" decoding="async">
-                        </button>
-                        <figcaption>平台首页</figcaption>
-                    </figure>
+                <p>川遇 Meet 面向希望跨校交友的川渝高校学生。平台把校园身份认证、问卷建档和分轮匹配连起来，也提供音乐会和线下交流活动的报名入口。</p>
+                <p>我独立负责平台定位、问卷与匹配机制设计，并完成网页、活动报名入口和系统开发。</p>
+                <p class="project-credit">据项目此前记录，平台注册用户超过 3000 人，覆盖四川省全部 985 和 211 高校。<br>
+                    <a href="https://chuanyumeet.com" target="_blank" rel="noopener noreferrer">项目网站 <span aria-hidden="true">↗</span></a></p>
+                <nav class="project-section-links" aria-label="本页目录">
+                    <a href="#stack">技术栈</a>
+                    <a href="#workflow">匹配流程</a>
+                    <a href="#events">线下活动</a>
+                    <a href="#review">面试复盘</a>
+                </nav>
+                <figure>
+                    <button class="project-image-button" type="button" aria-label="查看大图：川遇 Meet 平台首页">
+                        <img src="/image/portfolio/chuanyu-meet/1.webp" alt="川遇 Meet 首页截图，展示注册、预览入口以及部分高校校区" width="1080" height="546" decoding="async">
+                    </button>
+                    <figcaption>川遇 Meet 平台首页</figcaption>
+                </figure>
+
+                <section class="project-section" id="stack" aria-labelledby="stack-title">
+                    <h2 id="stack-title">技术栈与功能分工</h2>
+                    <dl class="project-stack">
+                        <div>
+                            <dt>网页与业务接口 · FastAPI + Jinja2</dt>
+                            <dd>FastAPI 在同一应用里提供网页和 REST 接口。Jinja2 渲染登录、问卷、结果和活动页面，前端 JavaScript 处理表单操作与页面更新。</dd>
+                        </div>
+                        <div>
+                            <dt>校园身份 · Resend 邮件与学籍核验</dt>
+                            <dd>后端通过 Resend 向已开放的高校邮箱发送验证码。注册也可以通过学信网在线验证报告核验学籍状态。</dd>
+                        </div>
+                        <div>
+                            <dt>数据存储 · SQLAlchemy + SQLite</dt>
+                            <dd>后端用 SQLAlchemy 管理用户、问卷、匹配结果和活动报名。项目默认使用 SQLite，问卷和结果按交友、恋爱两种模式保存。</dd>
+                        </div>
+                        <div>
+                            <dt>小程序入口 · uni-app + Vue 3</dt>
+                            <dd>微信小程序通过 WebView 加载同一套网页，复用问卷和匹配页面。小程序侧还接入了账号绑定和订阅消息授权。</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="project-section" id="workflow" aria-labelledby="workflow-title">
+                    <h2 id="workflow-title">一份问卷怎样走到匹配结果</h2>
+                    <ol>
+                        <li><strong>认证并建档。</strong>通过高校身份核验后，用户可以选择匹配模式、填写问卷，做了一半也可以先保存进度。</li>
+                        <li><strong>提交问卷并生成候选名单。</strong>正式提交时，后端检查答题是否完整。后台按匹配模式导出已完成问卷且处于参与状态的用户和答案。</li>
+                        <li><strong>导入并发布一轮结果。</strong>后台导入配对名单、总分和可选的维度分，例如生活习惯与兴趣。后端检查分数范围、名单中的重复人员以及该轮是否已发布，通过后可立即录入，也可以设定发布时间。</li>
+                        <li><strong>双方确认后建立联系。</strong>用户查看自己的匹配结果并表达意愿。只有双方都点「心动」，后端才会向这对用户展示联系方式。</li>
+                    </ol>
                     <figure>
                         <button class="project-image-button" type="button" aria-label="查看大图：从报名到见面的流程">
-                            <img src="/image/portfolio/chuanyu-meet/2.webp" alt="从报名到见面的流程" width="1080" height="497" loading="lazy" decoding="async">
+                            <img src="/image/portfolio/chuanyu-meet/2.webp" alt="早期招募页面中的五步流程，包含高校认证、填写问卷、匹配、查看结果和双方确认" width="1080" height="497" loading="lazy" decoding="async">
                         </button>
-                        <figcaption>从报名到见面的流程</figcaption>
+                        <figcaption>早期招募页展示的报名与匹配流程</figcaption>
                     </figure>
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：线下活动现场">
-                            <img src="/image/portfolio/chuanyu-meet/3.webp" alt="线下活动现场" width="1687" height="1125" loading="lazy" decoding="async">
-                        </button>
-                        <figcaption>线下活动现场</figcaption>
-                    </figure>
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：线下交流现场">
-                            <img src="/image/portfolio/chuanyu-meet/4.webp" alt="线下交流现场" width="1800" height="1202" loading="lazy" decoding="async">
-                        </button>
-                        <figcaption>线下交流现场</figcaption>
-                    </figure>
-                </div>
+                </section>
+
+                <section class="project-section" id="events" aria-labelledby="events-title">
+                    <h2 id="events-title">线下活动与运营</h2>
+                    <p>为了让跨校认识有实际见面的机会，平台单独提供了活动报名入口，由后端检查截止时间、名额和重复报名。我负责高校站点运营，以及音乐会和线下交流活动的报名、人员筛选、现场衔接和复盘。</p>
+                    <div class="project-detail-gallery">
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：线下音乐活动现场">
+                                <img src="/image/portfolio/chuanyu-meet/3.webp" alt="有川遇海报、话筒和键盘的室外音乐活动现场" width="1687" height="1125" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>线下音乐活动现场</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：线下交流现场">
+                                <img src="/image/portfolio/chuanyu-meet/4.webp" alt="户外帐篷里的线下交流活动，现场放有川遇宣传立牌" width="1800" height="1202" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>线下交流活动现场</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <section class="project-section" id="review" aria-labelledby="review-title">
+                    <h2 id="review-title">面试复盘</h2>
+                    <p>先用一分钟复述用户怎样进入候选名单、结果怎样发布、联系方式何时开放，再展开核对。</p>
+                    <details class="project-disclosure">
+                        <summary>为什么把问卷保存和正式提交做成两个动作？</summary>
+                        <p>保存让用户分几次填完问卷。提交时，后端校验答案并设置完成状态。导出候选名单时，还会检查用户是否处于参与状态。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>一轮匹配结果入库前，需要检查什么？</summary>
+                        <p>先确认该模式下的轮次可用，再检查两人一组、名单中的人员唯一、分数在规定范围内。已匹配和未匹配的名单一起校验，校验通过后才写入结果。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>匹配成功后，联系方式何时可见？</summary>
+                        <p>匹配结果和双方的意愿分别记录。用户只能查询自己的结果，请求联系方式时，服务端会检查同一轮中双方的「心动」状态，确认互相同意后返回信息。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>小程序为什么复用网页？</summary>
+                        <p>WebView 可以复用一套网页、问卷和校验规则。小程序代码集中处理账号绑定和微信订阅授权，让用户可以接收匹配或活动提醒。</p>
+                    </details>
+                </section>
             </article>
         </main>
         <footer id="footer" class="footer">

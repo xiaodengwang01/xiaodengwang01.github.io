@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="把专业课知识点整理成问答卡片，供保研、考研复试和夏令营面试前练习。">
+    <meta name="description" content="MemoLoop 是面向专业课复习和面试练习的 Web 应用，支持按课程刷问答卡片、间隔复习、题库共建和 AI 模拟面试。">
     <title>MemoLoop｜面试与专业课复习平台 | Xiaodengwang&#39;s Blog</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/home.css?v=8">
+    <link rel="stylesheet" href="/css/home.css?v=9">
     <script src="/js/script.js"></script>
     <script src="/js/project-images.js" defer></script>
 </head>
@@ -57,22 +57,83 @@
             <article class="post-wrap project-detail">
                 <a href="/#portfolio">← 本科作品集</a>
                 <h1>MemoLoop｜面试与专业课复习平台</h1>
-                <p>MemoLoop 面向准备保研、考研复试和夏令营面试的学生。平台把专业课知识点整理成问答卡片，支持按课程复习和共建共享，帮助学生练习如何把知识点说成一段完整的面试回答。据项目记录，注册用户已超过 200 人。</p>
-                <p><a href="https://memoloop.xyz" target="_blank" rel="noopener noreferrer">访问项目网站 <span aria-hidden="true">↗</span></a></p>
-                <div class="project-detail-gallery">
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：平台首页">
-                            <img src="/image/portfolio/memoloop/1.webp" alt="平台首页" width="1285" height="832" decoding="async">
-                        </button>
-                        <figcaption>平台首页</figcaption>
-                    </figure>
+                <p>MemoLoop 面向准备保研、考研复试和夏令营面试的学生。用户可以按课程和章节练问答卡片，先回忆再翻开答案，随后标记掌握程度。模拟面试从课程题库抽题，支持录音转文字和 AI 追问，帮助把记住的知识点说成一段完整的回答。</p>
+                <p class="project-credit">据项目此前记录，注册用户超过 200 人。<br>
+                    <a href="https://memoloop.xyz" target="_blank" rel="noopener noreferrer">项目网站 <span aria-hidden="true">↗</span></a></p>
+                <nav class="project-section-links" aria-label="本页目录">
+                    <a href="#stack">技术栈</a>
+                    <a href="#workflow">复习与练习</a>
+                    <a href="#screens">界面示例</a>
+                    <a href="#review">面试复盘</a>
+                </nav>
+                <figure>
+                    <button class="project-image-button" type="button" aria-label="查看大图：MemoLoop 平台首页">
+                        <img src="/image/portfolio/memoloop/1.webp" alt="MemoLoop 首页截图。左侧介绍专业课卡片复习，右侧展示课程及复习进度的示意" width="1285" height="832" decoding="async">
+                    </button>
+                    <figcaption>MemoLoop 项目首页</figcaption>
+                </figure>
+
+                <section class="project-section" id="stack" aria-labelledby="stack-title">
+                    <h2 id="stack-title">技术栈与功能分工</h2>
+                    <dl class="project-stack">
+                        <div>
+                            <dt>复习界面 · 原生 JavaScript + localStorage</dt>
+                            <dd>静态页面负责课程选择、卡片翻面和复习队列。浏览器保存每张卡片的复习状态，下次进入时按到期时间筛出待复习卡片。</dd>
+                        </div>
+                        <div>
+                            <dt>业务接口 · FastAPI + SQLite</dt>
+                            <dd>FastAPI 提供课程、账号、投稿和模拟面试等接口。SQLite 保存账号、课程发布范围、题卡投稿和反馈等业务数据。</dd>
+                        </div>
+                        <div>
+                            <dt>共享题库 · JSONL 与审核发布</dt>
+                            <dd>每门课程的题卡用 JSONL 保存，每行包含课程、章节、问题和答案。平台支持单张投稿和批量导入，提交后由维护者审核，通过后补入正式题库。</dd>
+                        </div>
+                        <div>
+                            <dt>模拟面试 · 录音转写与模型追问</dt>
+                            <dd>练习先按课程和章节限定题目范围。浏览器把录音交给 FastAPI 的语音转写接口，模型根据作答推进后续追问。</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="project-section" id="workflow" aria-labelledby="workflow-title">
+                    <h2 id="workflow-title">从复习卡片到模拟面试</h2>
+                    <ol>
+                        <li><strong>选课后先回忆。</strong>按课程和章节筛选待复习题，先试着说出概念或原理，再翻开卡片核对参考答案。</li>
+                        <li><strong>根据掌握程度安排下次复习。</strong>页面记录这次的熟悉程度和连续掌握次数，据此更新下次复习时间。下一次打开课程时，已到期的卡片会回到复习队列。</li>
+                        <li><strong>换到面试模式练表达。</strong>从课程题库选定范围后开始作答，可以用录音转写辅助口述。遇到 AI 追问时，再补充背景、解释理由或给出例子。</li>
+                    </ol>
+                </section>
+
+                <section class="project-section" id="screens" aria-labelledby="screens-title">
+                    <h2 id="screens-title">复习入口</h2>
                     <figure>
                         <button class="project-image-button" type="button" aria-label="查看大图：课程选择与复习界面">
-                            <img src="/image/portfolio/memoloop/2.webp" alt="课程选择与复习界面" width="1261" height="907" loading="lazy" decoding="async">
+                            <img src="/image/portfolio/memoloop/2.webp" alt="MemoLoop 的课程和章节选择界面，上方有面试经验和模拟面试入口" width="1261" height="907" loading="lazy" decoding="async">
                         </button>
-                        <figcaption>课程选择与复习界面</figcaption>
+                        <figcaption>课程与章节选择，页面上方提供面试经验和模拟面试入口</figcaption>
                     </figure>
-                </div>
+                </section>
+
+                <section class="project-section" id="review" aria-labelledby="review-title">
+                    <h2 id="review-title">面试复盘</h2>
+                    <p>先用一分钟讲清一张题卡从哪里来、何时再次出现、怎样用于模拟面试，再展开核对。</p>
+                    <details class="project-disclosure">
+                        <summary>为什么题库、业务数据和复习状态用不同的存储方式？</summary>
+                        <p>JSONL 便于按课程逐行读取和增补题卡。SQLite 保存账号、投稿状态和课程发布关系，便于检索与更新。个人复习进度存在当前浏览器，打开页面就能算出哪些卡片到期。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>一张卡片答完后，下次复习时间怎么确定？</summary>
+                        <p>用户自评后，页面更新卡片的复习记录。部分评价对应较短的间隔，连续掌握时按次数计算更长的间隔。打开课程时，把预计时间已到的卡片筛出来。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>模拟面试怎样围绕用户选的内容展开？</summary>
+                        <p>前端先从选定课程的 JSONL 里加载题卡，再按章节限定抽题范围。用户口述时，音频先转成文字，模型基于文字作答继续追问。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>别人贡献的卡片怎样进入正式题库？</summary>
+                        <p>用户填写单张卡片或上传一批 JSONL。系统先校验课程、章节、问题和答案等字段，将有效内容记为待审核。审核通过后写入对应课程的题库，再按课程的发布范围提供给复习用户。</p>
+                    </details>
+                </section>
             </article>
         </main>
         <footer id="footer" class="footer">

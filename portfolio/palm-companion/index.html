@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="结合语音、视觉和端云协作，为桌面机器人提供日常陪伴、学习问答与提醒。">
+    <meta name="description" content="掌心云伴将 AI 桌宠与 ElectronBot 桌面机器人结合，通过模型接口、USB 通信和动作编排呈现语音、表情与动作反馈。">
     <title>掌心云伴｜端云协同多模态桌面陪伴机器人 | Xiaodengwang&#39;s Blog</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/home.css?v=8">
+    <link rel="stylesheet" href="/css/home.css?v=9">
     <script src="/js/script.js"></script>
     <script src="/js/project-images.js" defer></script>
 </head>
@@ -57,21 +57,93 @@
             <article class="post-wrap project-detail">
                 <a href="/#portfolio">← 本科作品集</a>
                 <h1>掌心云伴｜端云协同多模态桌面陪伴机器人</h1>
-                <p>掌心云伴是一款面向日常陪伴的桌面机器人方案。设备端采集并预处理语音、视觉等信息，云端理解用户输入、生成回应，再由端侧通过语音、表情和动作表现出来。作品展示了生活习惯提醒、学习问答和娱乐互动三个使用场景。</p>
-                <div class="project-detail-gallery">
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：机器人外观与使用场景">
-                            <img src="/image/portfolio/palm-companion/1.webp" alt="机器人外观与使用场景" width="1146" height="571" decoding="async">
-                        </button>
-                        <figcaption>机器人外观与使用场景</figcaption>
-                    </figure>
+                <p>掌心云伴把电脑上的 AI 桌宠与一台掌上机器人连在一起。桌宠接收语音和图像、调用模型组织回应，机器人用圆屏显示表情，并通过转头、点头等动作回应。竞赛方案设计了日常提醒、学习问答和娱乐互动三个场景。</p>
+                <p class="project-credit"><strong>全国总决赛三等奖</strong> · 2025 年中国移动大学生科技创新大赛<br>
+                    我在电子科技大学「云中君队」担任管理负责人。</p>
+                <nav class="project-section-links" aria-label="本页目录">
+                    <a href="#stack">技术栈</a>
+                    <a href="#workflow">交互流程</a>
+                    <a href="#demo">实物演示</a>
+                    <a href="#review">面试复盘</a>
+                </nav>
+                <figure>
+                    <button class="project-image-button" type="button" aria-label="查看大图：机器人外观与使用场景">
+                        <img src="/image/portfolio/palm-companion/1.webp" alt="白色圆屏机器人，以及习惯提醒、学习辅助和娱乐互动的场景示意" width="1146" height="571" decoding="async">
+                    </button>
+                    <figcaption>竞赛方案中的机器人外观与应用场景</figcaption>
+                </figure>
+
+                <section class="project-section" id="stack" aria-labelledby="stack-title">
+                    <h2 id="stack-title">技术栈与端云分工</h2>
+                    <dl class="project-stack">
+                        <div>
+                            <dt>桌宠软件 · 模型 API 与语音交互</dt>
+                            <dd>电脑端桌宠提供角色、对话和定时提醒界面。交互方案用语音识别将讲话转为文字，调用模型接口生成回复，再通过语音合成播报。</dd>
+                        </div>
+                        <div>
+                            <dt>动作编排 · 关键帧与 SDK</dt>
+                            <dd>在上位机时间轴上编辑关节姿态和屏幕画面，播放时对相邻姿态做插值，让动作平滑衔接。SDK 将屏幕画面和关节指令发给机器人。</dd>
+                        </div>
+                        <div>
+                            <dt>机器人端 · STM32F4 与 USB CDC</dt>
+                            <dd>硬件底座采用开源 ElectronBot 的设计。STM32F4 驱动圆形 LCD 和六个舵机，电脑通过 USB 供电并与设备通信。</dd>
+                        </div>
+                        <div>
+                            <dt>云服务方案 · 云手机与移动云盘</dt>
+                            <dd>云手机用于承载模型推理，移动云盘用于归档互动片段。方案设想给片段加上标签，便于按内容检索。</dd>
+                        </div>
+                    </dl>
+                    <p class="project-credit">硬件结构、固件和 SDK 的开源资料见 <a href="https://github.com/peng-zhihui/ElectronBot">ElectronBot 项目</a>。</p>
                     <figure>
                         <button class="project-image-button" type="button" aria-label="查看大图：端云协同架构">
-                            <img src="/image/portfolio/palm-companion/2.webp" alt="端云协同架构" width="1135" height="592" loading="lazy" decoding="async">
+                            <img src="/image/portfolio/palm-companion/2.webp" alt="端云方案图。语音和视觉输入经过轻量预处理后上送，模型生成回应，再下发给桌宠和机器人执行" width="1135" height="592" loading="lazy" decoding="async">
                         </button>
-                        <figcaption>端云协同架构</figcaption>
+                        <figcaption>竞赛方案中的端云协同架构</figcaption>
                     </figure>
-                </div>
+                </section>
+
+                <section class="project-section" id="workflow" aria-labelledby="workflow-title">
+                    <h2 id="workflow-title">一句话怎样变成一个动作</h2>
+                    <ol>
+                        <li><strong>理解这一轮输入。</strong>桌宠把语音转成文字，并可结合图像，把需要理解的内容交给模型服务。</li>
+                        <li><strong>把意图对应到表情和动作。</strong>设计文档以问候为例，语音播放问候词，屏幕显示对应表情，动作从预设序列里选择挥手。</li>
+                        <li><strong>在机器人上执行。</strong>上位机按时间轴调度屏幕画面与目标关节姿态，通过 USB 发给机器人，由设备端刷新圆屏并驱动舵机。</li>
+                    </ol>
+                </section>
+
+                <section class="project-section" id="demo" aria-labelledby="demo-title">
+                    <h2 id="demo-title">实物演示</h2>
+                    <p>竞赛录像展示了机器人头部转向和圆屏表情切换，可以直接看到同一套硬件怎样呈现不同反馈。</p>
+                    <figure>
+                        <video controls playsinline preload="none" width="360" height="640"
+                            style="aspect-ratio: 9 / 16; max-width: 18rem; margin-inline: auto;"
+                            poster="/image/portfolio/palm-companion/prototype-demo.webp" aria-label="桌面机器人头部动作与圆屏表情演示">
+                            <source src="/image/portfolio/palm-companion/prototype-demo.mp4" type="video/mp4">
+                        </video>
+                        <figcaption>竞赛演示稿中的机器人实拍（无声）</figcaption>
+                    </figure>
+                </section>
+
+                <section class="project-section" id="review" aria-labelledby="review-title">
+                    <h2 id="review-title">面试复盘</h2>
+                    <p>先用一分钟复述一次交互经过了哪些模块，再展开问题核对每一步的输入和输出。</p>
+                    <details class="project-disclosure">
+                        <summary>为什么把模型调用和舵机控制放在不同端？</summary>
+                        <p>模型服务要理解输入并组织回应，上位机把回应变成可播放的语音、画面和动作序列。STM32 专注于执行关节指令和刷新圆屏。只要动作接口保持一致，换模型服务时可以继续使用同一套硬件。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>动作时间轴里的关键帧和插值分别做什么？</summary>
+                        <p>关键帧记录某个时刻的关节姿态，也可以关联一段表情动画。插值为相邻姿态计算中间角度，让舵机逐步过渡，屏幕和动作按同一条时间轴播放。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>USB CDC 和 SDK 各负责哪一层？</summary>
+                        <p>在 ElectronBot 底座上，USB CDC 用于让设备被电脑识别并建立通信。SDK 封装了画面发送和关节控制接口，桌宠应用可以直接安排显示内容和动作。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>用户觉得回应慢，怎样定位耗时？</summary>
+                        <p>分别记录用户说完、语音识别结束、模型给出首段回复、语音开始播放和机器人开始动作的时间。在同一条件下重复测量，找出占时最长的环节。</p>
+                    </details>
+                </section>
             </article>
         </main>
         <footer id="footer" class="footer">

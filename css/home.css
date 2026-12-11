@@ -274,6 +274,7 @@ html {
 
 .portfolio-card:focus-visible,
 .project-detail a:focus-visible,
+.project-detail summary:focus-visible,
 .project-image-button:focus-visible,
 .project-image-dialog button:focus-visible {
   outline: 2px solid #2d96bd;
@@ -307,6 +308,8 @@ html {
 }
 
 .post-wrap.project-detail {
+  --project-rule: #dfe2e7;
+  --project-panel: #fff;
   box-sizing: border-box;
   padding: 2rem 1rem 3.5rem;
 }
@@ -325,6 +328,109 @@ html {
 
 .project-detail figure {
   margin: 0;
+}
+
+.project-detail .project-credit {
+  font-size: 0.94rem;
+}
+
+.project-detail .project-credit a,
+.project-detail .project-section-links a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.project-detail .project-credit a {
+  white-space: nowrap;
+}
+
+.project-detail .project-section-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 1.15rem 0 1.4rem;
+  padding: 0.6rem 0;
+  border-block: 1px solid var(--project-rule);
+}
+
+.project-detail .project-section {
+  margin-top: 2.5rem;
+  scroll-margin-top: 6rem;
+}
+
+.project-section h2 {
+  margin: 0 0 0.7rem;
+  font-size: 1.4rem;
+  line-height: 1.45;
+}
+
+.project-section h3 {
+  margin: 1.25rem 0 0.35rem;
+  font-size: 1.06rem;
+  line-height: 1.55;
+}
+
+.project-detail .project-stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.8rem;
+  margin: 0 0 1.25rem;
+}
+
+.project-stack > div {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--project-rule);
+  border-radius: 3px;
+  background: var(--project-panel);
+}
+
+.project-stack dt {
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.project-stack dd {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.project-section video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 3px;
+  background: #17181c;
+}
+
+.project-detail .project-disclosure {
+  border-top: 1px solid var(--project-rule);
+  padding-block: 0.65rem;
+}
+
+.project-detail figure + .project-disclosure {
+  margin-top: 1rem;
+}
+
+.project-disclosure summary {
+  cursor: pointer;
+  line-height: 1.6;
+  font-weight: 700;
+}
+
+.project-detail .project-disclosure p,
+.project-detail .project-disclosure figure {
+  margin: 0.65rem 0 0.2rem;
+}
+
+.dark-theme .post-wrap.project-detail {
+  --project-rule: #484a51;
+  --project-panel: #2c2d32;
+}
+
+.dark-theme .project-section :is(h2, h3, dt, summary) {
+  color: #f0f0f2;
 }
 
 .project-detail .project-image-button {

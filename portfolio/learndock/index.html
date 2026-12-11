@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="按来华前准备、到校注册和在华生活等阶段，整理面向国际学生的英文指南。">
+    <meta name="description" content="LearnDock 为来华国际学生提供英文指南。了解站点如何用 Markdown、FastAPI 和版本化发布维护文章、搜索索引与网页。">
     <title>LearnDock｜来华国际学生英文攻略站 | Xiaodengwang&#39;s Blog</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/home.css?v=8">
+    <link rel="stylesheet" href="/css/home.css?v=9">
     <script src="/js/script.js"></script>
     <script src="/js/project-images.js" defer></script>
 </head>
@@ -57,22 +57,83 @@
             <article class="post-wrap project-detail">
                 <a href="/#portfolio">← 本科作品集</a>
                 <h1>LearnDock｜来华国际学生英文攻略站</h1>
-                <p>LearnDock 为准备来华留学的国际学生提供英文指南，按行前准备、到校、入学注册和在华生活等阶段整理常见事项。学生可以按当前阶段查找要办理的手续和所需材料。网站使用 Python 和 SQLite，文章通过结构化内容统一维护。</p>
-                <p><a href="https://github.com/xiaodengwang01/LearnDock" target="_blank" rel="noopener noreferrer">查看项目代码 <span aria-hidden="true">↗</span></a></p>
-                <div class="project-detail-gallery">
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：桌面端首页">
-                            <img src="/image/portfolio/learndock/1.webp" alt="桌面端首页" width="1376" height="1711" decoding="async">
-                        </button>
-                        <figcaption>桌面端首页</figcaption>
-                    </figure>
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：移动端首页">
-                            <img src="/image/portfolio/learndock/2.webp" alt="移动端首页" width="403" height="863" loading="lazy" decoding="async">
-                        </button>
-                        <figcaption>移动端首页</figcaption>
-                    </figure>
-                </div>
+                <p>LearnDock 是英文攻略站 <span lang="en">China Student Guide</span> 的后台项目，为来华留学生整理行前准备、到校报到和在华生活指南。首页按学生遇到的情况组织入口，例如刚抵达的学生可以打开「抵达后 24 小时」指南，查看优先事项、准备清单和需要向学校确认的问题。</p>
+                <p class="project-credit"><a href="https://github.com/xiaodengwang01/LearnDock" target="_blank" rel="noopener noreferrer">查看项目代码 <span aria-hidden="true">↗</span></a></p>
+                <nav class="project-section-links" aria-label="本页目录">
+                    <a href="#stack">技术栈</a>
+                    <a href="#workflow">内容发布</a>
+                    <a href="#screens">界面示例</a>
+                    <a href="#review">面试复盘</a>
+                </nav>
+
+                <section class="project-section" id="stack" aria-labelledby="stack-title">
+                    <h2 id="stack-title">技术栈与功能分工</h2>
+                    <dl class="project-stack">
+                        <div>
+                            <dt>站点服务 · FastAPI + Uvicorn</dt>
+                            <dd>Python 服务按首页、栏目和文章路由读取当前发布的 HTML，同时提供内容索引和运行状态接口。</dd>
+                        </div>
+                        <div>
+                            <dt>内容编写 · Markdown + TOML</dt>
+                            <dd>文章正文用 Markdown 编写，文件头用 TOML 保存标题、栏目、标签、发布状态和更新时间。构建时用 markdown-it-py 渲染正文。</dd>
+                        </div>
+                        <div>
+                            <dt>站内搜索 · 原生 JavaScript + JSON</dt>
+                            <dd>浏览器加载构建生成的搜索索引，再用关键词匹配标题、摘要、标签和正文。</dd>
+                        </div>
+                        <div>
+                            <dt>站点数据 · SQLite</dt>
+                            <dd>SQLite 保存账号、会话和后台管理等结构化数据。公开文章随内容版本以文件形式发布。</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="project-section" id="workflow" aria-labelledby="workflow-title">
+                    <h2 id="workflow-title">一篇指南怎样发布</h2>
+                    <ol>
+                        <li><strong>编写与核对。</strong>在一份稿件里写清准备材料、办理步骤和本地确认事项，并记录官方来源及最近核对日期。</li>
+                        <li><strong>校验并构建。</strong>先确认必填字段齐全、文章地址无重复、站内链接有效，再用已发布的稿件生成 HTML 页面、搜索索引和站点地图。</li>
+                        <li><strong>一次切换版本。</strong>完整产物写进新的版本目录。构建成功后，发布命令一次性替换指向当前版本的 <code>current</code> 链接，文章和搜索索引随整套内容更新。</li>
+                    </ol>
+                </section>
+
+                <section class="project-section" id="screens" aria-labelledby="screens-title">
+                    <h2 id="screens-title">界面示例</h2>
+                    <div class="project-detail-gallery" style="display: flex; flex-wrap: wrap; align-items: flex-start;">
+                        <figure style="flex: 2 1 22rem; min-width: 0;">
+                            <button class="project-image-button" type="button" aria-label="查看桌面端首页大图">
+                                <img src="/image/portfolio/learndock/1.webp" alt="桌面端首页，横向列出四个情景入口，下方按栏目归类指南" width="1376" height="1711" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>桌面端首页 · 按遇到的情况选择指南</figcaption>
+                        </figure>
+                        <figure style="flex: 1 1 11rem; max-width: 14rem; margin-inline: auto;">
+                            <button class="project-image-button" type="button" aria-label="查看移动端首页大图">
+                                <img src="/image/portfolio/learndock/2.webp" alt="移动端首页，顶部可展开菜单，下方列出从行前准备到在华生活的四个步骤" width="403" height="863" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>移动端首页 · 优先展示起步清单</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <section class="project-section" id="review" aria-labelledby="review-title">
+                    <h2 id="review-title">面试复盘</h2>
+                    <details class="project-disclosure">
+                        <summary>为什么把正文和文章属性放在同一个文件里？</summary>
+                        <p>改稿时可以同时更新栏目、标签和核对日期，并在同一次 Git 变更里审查。构建也能从同一份稿件提取正文和文章属性，生成页面、栏目列表和搜索索引。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>浏览器自己做搜索，有什么代价？</summary>
+                        <p>索引加载后，每次搜索都可以直接在浏览器里筛选，省去额外的搜索请求。代价是首次打开搜索页要下载索引，文章越多，索引通常越大。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>新版本构建到一半失败，读者会看到什么？</summary>
+                        <p>读者继续看到上一个已发布版本。新产物先写到单独的目录，全部生成后才替换 <code>current</code> 链接，失败的构建不会覆盖现有页面或索引。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>怎样确认服务启动后，站点也能正常提供内容？</summary>
+                        <p><code>/api/health</code> 检查服务是否存活，<code>/api/ready</code> 还检查 SQLite 和当前内容版本。要进一步校验产物，可以用 <code>preflight</code> 命令核对站点地址、文件清单和 SHA-256 校验值。</p>
+                    </details>
+                </section>
             </article>
         </main>
         <footer id="footer" class="footer">
