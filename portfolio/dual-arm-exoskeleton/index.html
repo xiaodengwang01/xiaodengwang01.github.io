@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="通过双臂关节模块输出反馈力矩，让玩家在体感游戏中感受到虚拟交互的力。">
+    <meta name="description" content="面向体感游戏的双臂外骨骼原型，以 RDK X5 和 CAN 总线读取关节状态、输出力反馈，并提供 URDF 模型和 Three.js 姿态预览。">
     <title>双臂力反馈外骨骼 | Xiaodengwang&#39;s Blog</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/home.css?v=8">
+    <link rel="stylesheet" href="/css/home.css?v=10">
     <script src="/js/script.js"></script>
     <script src="/js/project-images.js" defer></script>
 </head>
@@ -57,15 +57,97 @@
             <article class="post-wrap project-detail">
                 <a href="/#portfolio">← 本科作品集</a>
                 <h1>双臂力反馈外骨骼</h1>
-                <p>这套双臂外骨骼面向格斗、驾驶等体感游戏场景，让玩家在手臂上感受到虚拟交互中的力。设备通过关节处的模块施加反馈力矩，减少贯穿全身的刚性连接。</p>
-                <div class="project-detail-gallery">
+                <p>这是一套面向体感游戏的双臂外骨骼原型。玩家抬臂或屈肘时，关节状态会传给游戏。游戏判定招架等事件后，电机向对应关节施加短时力矩，让玩家在手臂上感到阻力。</p>
+                <p class="project-credit">我在团队中参与嵌入式开发。<br>
+                    <a href="https://github.com/32QAQ/exoskeleton" target="_blank" rel="noopener noreferrer">查看开源项目 <span aria-hidden="true">↗</span></a>
+                </p>
+                <nav class="project-section-links" aria-label="本页目录">
+                    <a href="#stack">技术栈</a>
+                    <a href="#design">关节结构</a>
+                    <a href="#workflow">反馈流程</a>
+                    <a href="#demo">样机演示</a>
+                    <a href="#review">问题速答</a>
+                </nav>
+                <figure>
+                    <button class="project-image-button" type="button" aria-label="查看大图：穿戴原型与虚拟场景演示">
+                        <img src="/image/portfolio/dual-arm-exoskeleton/1.webp" alt="体验者穿戴白色双臂外骨骼，面前的屏幕显示虚拟角色" width="1243" height="699" decoding="async">
+                    </button>
+                    <figcaption>穿戴原型与虚拟场景演示</figcaption>
+                </figure>
+
+                <section class="project-section" id="stack" aria-labelledby="stack-title">
+                    <h2 id="stack-title">技术栈与模块分工</h2>
+                    <dl class="project-stack">
+                        <div>
+                            <dt>关节通信 · RDK X5 + SocketCAN</dt>
+                            <dd>RDK X5 在 Linux 上通过 SocketCAN 接入关节模组，使用 1 Mbps 的经典 CAN 总线读取角度、速度和故障状态，并发送控制指令。</dd>
+                        </div>
+                        <div>
+                            <dt>电机控制 · Python + C++</dt>
+                            <dd>Python 工作台管理电机配置和状态，并接收游戏侧的反馈请求。板端 C++ 循环执行减阻补偿和碰撞反馈。</dd>
+                        </div>
+                        <div>
+                            <dt>结构设计 · SolidWorks + STL</dt>
+                            <dd>在 SolidWorks 中设计肩、肘和腕模块。仓库提供原生总装和零件，以及导轨、滑块、限位件和绑带座的打印模型。</dd>
+                        </div>
+                        <div>
+                            <dt>姿态预览 · URDF + Three.js</dt>
+                            <dd>URDF 描述单臂和双臂的关节关系。Three.js 页面可以离线调整肩、肘、腕的角度，也能读取实机编码器数据来更新模型。</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="project-section" id="design" aria-labelledby="design-title">
+                    <h2 id="design-title">每臂四个主动轴与一条被动滑轨</h2>
+                    <p>终版把肩、肘、腕做成分开固定的模块。每臂的四个主动轴对应肩外展、肩前抬、肘弯曲和腕屈伸，双臂共八个关节模组。</p>
+                    <p>团队用同一人体模型对比过 120&nbsp;mm 和 250&nbsp;mm 的导轨方案，最终选用 180&nbsp;mm 导轨，设计行程为 96&nbsp;mm。滑块可以随手臂相对位置变化而移动，给佩戴留出调整空间。</p>
                     <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：穿戴原型与虚拟场景演示">
-                            <img src="/image/portfolio/dual-arm-exoskeleton/1.webp" alt="穿戴原型与虚拟场景演示" width="1243" height="699" decoding="async">
+                        <button class="project-image-button" type="button" aria-label="查看双臂模块结构大图">
+                            <img src="/image/portfolio/dual-arm-exoskeleton/modular-structure.png" alt="双臂外骨骼的结构渲染图，左右两侧分别展示肩部和肘腕模块" width="1355" height="1160" loading="lazy" decoding="async">
                         </button>
-                        <figcaption>穿戴原型与虚拟场景演示</figcaption>
+                        <figcaption>双臂模块结构渲染图</figcaption>
                     </figure>
-                </div>
+                </section>
+
+                <section class="project-section" id="workflow" aria-labelledby="workflow-title">
+                    <h2 id="workflow-title">从手臂动作到力反馈</h2>
+                    <ol>
+                        <li><strong>读取动作。</strong>关节编码器随手臂转动，RDK X5 通过 CAN 读取位置和速度，供游戏适配层使用。</li>
+                        <li><strong>处理游戏事件。</strong>以招架为例，游戏根据动作和接触时机判定结果，适配层向控制端请求肩肘关节的短时反馈。</li>
+                        <li><strong>输出力矩。</strong>板端控制程序按请求向指定关节施加阻力。系统继续读取关节状态，供下一轮动作判断。</li>
+                    </ol>
+                </section>
+
+                <section class="project-section" id="demo" aria-labelledby="demo-title">
+                    <h2 id="demo-title">样机演示</h2>
+                    <figure>
+                        <video controls playsinline preload="none" width="1280" height="720"
+                            poster="/image/portfolio/dual-arm-exoskeleton/1.webp" aria-label="双臂力反馈外骨骼穿戴实拍与游戏演示">
+                            <source src="/image/portfolio/dual-arm-exoskeleton/prototype-demo.mp4" type="video/mp4">
+                        </video>
+                        <figcaption>前段同步展示穿戴动作和游戏画面，后段从背面拍摄双臂原型。</figcaption>
+                    </figure>
+                </section>
+
+                <section class="project-section" id="review" aria-labelledby="review-title">
+                    <h2 id="review-title">问题速答</h2>
+                    <details class="project-disclosure">
+                        <summary>为什么肩、肘、腕的模块要分别固定？</summary>
+                        <p>反馈力矩在动作相关的关节处产生，绑带把局部反力传给对应的肢段。各模块可以单独固定和调整，减少贯穿上身的刚性连接。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>起步时有卡顿，怎么调试减阻？</summary>
+                        <p>团队把起步补偿和转动中的持续补偿分开调整。单个 3532 关节约两分钟采集了 4,770 个点，平均采样周期约 25 ms。试用者反馈起步更顺，减阻的力矩效果仍待外部传感器量化。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>编码器角度怎样对应到三维模型？</summary>
+                        <p>先按安装方向、传动倍率和标定零位把编码器读数换算为模型关节角，再更新 Three.js 里的姿态。被动滑轨没有位移传感器，实机预览将它固定显示在零位。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>游戏触发的反馈怎样及时停止？</summary>
+                        <p>反馈请求有有效时限，板端 C++ 循环负责计时和监测电机状态。请求到期、总线反馈超时或模组报告故障时，控制端会结束当前力矩输出。</p>
+                    </details>
+                </section>
             </article>
         </main>
         <footer id="footer" class="footer">
