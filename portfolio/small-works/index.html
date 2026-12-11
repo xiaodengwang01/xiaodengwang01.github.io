@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="记录四轮小车、微型四旋翼、3D 打印和图案卡片等本科阶段的动手制作。">
+    <meta name="description" content="本科阶段的小作品与实验记录，包含四轮小车、微型四旋翼、写字机、3D 打印、图案电路板、灯饰和机器狗平台。">
     <title>本科阶段其他小作品 | Xiaodengwang&#39;s Blog</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/home.css?v=8">
+    <link rel="stylesheet" href="/css/home.css?v=10">
     <script src="/js/script.js"></script>
     <script src="/js/project-images.js" defer></script>
 </head>
@@ -57,69 +57,156 @@
             <article class="post-wrap project-detail">
                 <a href="/#portfolio">← 本科作品集</a>
                 <h1>本科阶段其他小作品</h1>
-                <p>这里汇总了本科阶段的一些小型制作，涵盖四轮小车、遥控微型四旋翼、3D 打印和图案卡片。配图记录了设备原型、制作过程和部分成品。</p>
-                <div class="project-detail-gallery">
+                <p>本科阶段的原型与实验记录，从四轮底盘、微型四旋翼到写字机、图案电路板和灯饰。</p>
+                <nav class="project-section-links" aria-label="本页目录">
+                    <a href="#motion">小车与四旋翼</a>
+                    <a href="#fabrication">写字机与打印</a>
+                    <a href="#pcb">图案与灯光</a>
+                    <a href="#robot-dog">机器狗实验</a>
+                    <a href="#review">问题速答</a>
+                </nav>
+
+                <section class="project-section" id="motion" aria-labelledby="motion-title">
+                    <h2 id="motion-title">小车与四旋翼</h2>
+                    <dl class="project-stack">
+                        <div>
+                            <dt>四轮小车原型</dt>
+                            <dd>
+                                <figure>
+                                    <button class="project-image-button" type="button" aria-label="查看四轮小车原型大图">
+                                        <img src="/image/portfolio/small-works/1.webp" alt="四轮底盘，上层装有计算板和圆形雷达，下方固定着蓝色电池" width="1440" height="1080" decoding="async">
+                                    </button>
+                                </figure>
+                                <p><strong>四轮底盘、车载计算板、二维激光雷达</strong><br>
+                                    计算板与雷达装在底盘的上层，电池和电源线固定在下层。雷达架高后有更多扫描空间，计算板的接头也方便插拔调试。</p>
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>微型四旋翼与遥控器</dt>
+                            <dd>
+                                <figure>
+                                    <button class="project-image-button" type="button" aria-label="查看微型四旋翼与遥控器大图">
+                                        <img src="/image/portfolio/small-works/2.webp" alt="带白色桨叶护圈的 MiniFly 微型四旋翼与双摇杆遥控器" width="1416" height="1080" loading="lazy" decoding="async">
+                                    </button>
+                                </figure>
+                                <p><strong>MiniFly 套件、STM32F411 飞控、无线遥控</strong><br>
+                                    双摇杆给出油门和方向指令，飞控根据惯性传感器反馈调整四个电机的转速。实物的四个桨叶外侧都有护圈。 <span class="project-credit"><a href="https://www.stmcu.com.cn/hardwaredevelopmenttools/1267" target="_blank" rel="noopener noreferrer">MiniFly 平台资料</a></span></p>
+                            </dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="project-section" id="fabrication" aria-labelledby="fabrication-title">
+                    <h2 id="fabrication-title">写字机与 3D 打印</h2>
+                    <dl class="project-stack">
+                        <div>
+                            <dt>自制写字机</dt>
+                            <dd>
+                                <figure style="max-width: 14rem; margin-inline: auto;">
+                                    <button class="project-image-button" type="button" aria-label="查看自制写字机大图">
+                                        <img src="/image/portfolio/small-works/3.webp" alt="笔固定在 3D 打印头旁，笔尖对准平台上的纸张" width="1650" height="2200" loading="lazy" decoding="async">
+                                    </button>
+                                </figure>
+                                <p><strong>Kobra 2 Pro 三轴平台、笔尖定位</strong><br>
+                                    纸张贴在平台上，笔固定在打印头旁。X、Y 两轴带动笔尖在纸面走笔，Z 轴负责抬笔和落笔。调试时先找准笔尖刚接触纸面的高度。</p>
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>模型与打印小件</dt>
+                            <dd>
+                                <figure>
+                                    <button class="project-image-button" type="button" aria-label="查看模型与打印小件大图">
+                                        <img src="/image/portfolio/small-works/4.webp" alt="多件 3D 打印的摆件、飞机模型和装入电池的收纳件" width="2200" height="1650" loading="lazy" decoding="async">
+                                    </button>
+                                </figure>
+                                <p><strong>FDM 3D 打印、模型切片、尺寸配合</strong><br>
+                                    电池收纳件用圆孔逐个定位电池，孔径要兼顾固定和取放。摆件的细节和层纹会随打印方向变化，切片时需要选择摆放方向和支撑位置。</p>
+                            </dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="project-section" id="pcb" aria-labelledby="pcb-title">
+                    <h2 id="pcb-title">图案电路板与灯饰</h2>
+                    <dl class="project-stack">
+                        <div>
+                            <dt>透明图案卡片</dt>
+                            <dd>
+                                <figure>
+                                    <button class="project-image-button" type="button" aria-label="查看透明图案卡片大图">
+                                        <img src="/image/portfolio/small-works/5.webp" alt="阳光透过印有星空图案的卡片，显示图案的明暗分区" width="2200" height="1650" loading="lazy" decoding="async">
+                                    </button>
+                                </figure>
+                                <p><strong>图案分色、透光基底</strong><br>
+                                    用深浅色块保留星空的主要轮廓，给亮部留出透光区。把卡片对着光看，可以检查图案的边界和透光后的层次。</p>
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>异形电路板与图案样品</dt>
+                            <dd>
+                                <figure>
+                                    <button class="project-image-button" type="button" aria-label="查看异形电路板与图案样品大图">
+                                        <img src="/image/portfolio/small-works/6.webp" alt="桌上摆着卡片、雪花和八边形等不同轮廓的电路板与图案样品" width="2133" height="1600" loading="lazy" decoding="async">
+                                    </button>
+                                </figure>
+                                <p><strong>异形 PCB、板框与丝印设计</strong><br>
+                                    用板框定义不同样品的外形，用丝印呈现文字和纹样。带器件的板子还要为焊盘、安装孔和接口留位置，把这些位置和图案一起对齐。</p>
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>电子蝴蝶</dt>
+                            <dd>
+                                <figure>
+                                    <button class="project-image-button" type="button" aria-label="查看电子蝴蝶大图">
+                                        <img src="/image/portfolio/small-works/9.webp" alt="电子蝴蝶通电后，翅尖和翅纹附近的 LED 发出蓝绿色光" width="738" height="445" loading="lazy" decoding="async">
+                                    </button>
+                                </figure>
+                                <p><strong>异形板、LED 布点与接线</strong><br>
+                                    灯点沿左右翅膀的轮廓和花纹分布，接线从中央接出。点亮后，翼尖和翅纹上的灯点共同表现蝴蝶的形状。</p>
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>彩色丝印雪花灯</dt>
+                            <dd>
+                                <figure>
+                                    <button class="project-image-button" type="button" aria-label="查看彩色丝印雪花灯大图">
+                                        <img src="/image/portfolio/small-works/10.webp" alt="带彩色圣诞图案的雪花形电路板，六条分支内装有条形光源" width="793" height="547" loading="lazy" decoding="async">
+                                    </button>
+                                </figure>
+                                <p><strong>彩色丝印、镂空板框、条形光源</strong><br>
+                                    六条分支沿雪花轮廓排布条形灯和灯珠，空隙做成镂空。板面留出光源和供电接口的位置，彩色图案铺在其余可用区域。</p>
+                            </dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="project-section" id="robot-dog" aria-labelledby="robot-dog-title">
+                    <h2 id="robot-dog-title">华为机器狗平台实验</h2>
+                    <p><strong>昇腾开发板、Python、UDP、YOLOv5</strong><br>
+                        配套实验用 Python 通过 UDP 发送动作指令。手势识别例程把 YOLOv5 模型部署到昇腾开发板上运行，再根据相机检测到的手势选择机器狗的动作。</p>
                     <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：四轮小车原型">
-                            <img src="/image/portfolio/small-works/1.webp" alt="四轮小车原型" width="1440" height="1080" decoding="async">
+                        <button class="project-image-button" type="button" aria-label="查看华为机器狗实验平台大图">
+                            <img src="/image/portfolio/small-works/8.webp" alt="白色四足机器狗，机身上方有模块外壳，前部可以看到镜头" width="657" height="501" loading="lazy" decoding="async">
                         </button>
-                        <figcaption>四轮小车原型</figcaption>
+                        <figcaption>机器狗实验平台实拍</figcaption>
                     </figure>
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：微型四旋翼与遥控器">
-                            <img src="/image/portfolio/small-works/2.webp" alt="微型四旋翼与遥控器" width="1416" height="1080" loading="lazy" decoding="async">
-                        </button>
-                        <figcaption>微型四旋翼与遥控器</figcaption>
-                    </figure>
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：自制写字机">
-                            <img src="/image/portfolio/small-works/3.webp" alt="自制写字机" width="1650" height="2200" loading="lazy" decoding="async">
-                        </button>
-                        <figcaption>自制写字机</figcaption>
-                    </figure>
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：模型与打印小件">
-                            <img src="/image/portfolio/small-works/4.webp" alt="模型与打印小件" width="2200" height="1650" loading="lazy" decoding="async">
-                        </button>
-                        <figcaption>模型与打印小件</figcaption>
-                    </figure>
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：透明图案卡片">
-                            <img src="/image/portfolio/small-works/5.webp" alt="透明图案卡片" width="2200" height="1650" loading="lazy" decoding="async">
-                        </button>
-                        <figcaption>透明图案卡片</figcaption>
-                    </figure>
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：电路板与图案样品">
-                            <img src="/image/portfolio/small-works/6.webp" alt="电路板与图案样品" width="2133" height="1600" loading="lazy" decoding="async">
-                        </button>
-                        <figcaption>电路板与图案样品</figcaption>
-                    </figure>
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：松灵 PiPER 机械臂、夹爪与支架">
-                            <img src="/image/portfolio/small-works/7.webp" alt="松灵 PiPER 机械臂、夹爪与支架" width="1280" height="960" loading="lazy" decoding="async">
-                        </button>
-                        <figcaption>松灵 PiPER 机械臂、夹爪与支架</figcaption>
-                    </figure>
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：华为机器狗">
-                            <img src="/image/portfolio/small-works/8.webp" alt="华为机器狗" width="657" height="501" loading="lazy" decoding="async">
-                        </button>
-                        <figcaption>华为机器狗</figcaption>
-                    </figure>
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：电子蝴蝶">
-                            <img src="/image/portfolio/small-works/9.webp" alt="电子蝴蝶" width="738" height="445" loading="lazy" decoding="async">
-                        </button>
-                        <figcaption>电子蝴蝶</figcaption>
-                    </figure>
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：彩色丝印雪花灯">
-                            <img src="/image/portfolio/small-works/10.webp" alt="彩色丝印雪花灯" width="793" height="547" loading="lazy" decoding="async">
-                        </button>
-                        <figcaption>彩色丝印雪花灯</figcaption>
-                    </figure>
-                </div>
+                </section>
+
+                <section class="project-section" id="review" aria-labelledby="review-title">
+                    <h2 id="review-title">问题速答</h2>
+                    <details class="project-disclosure">
+                        <summary>写字机为什么要先调笔尖高度？</summary>
+                        <p>同样的运动轨迹，笔尖太高会断线，太低容易拖纸。先找到笔尖接触纸面的高度，再用较高的位置提笔移动，就能控制哪些路段留下笔迹。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>异形电路板的外形和图案怎样一起打样？</summary>
+                        <p>先确定板框和镂空位置，再在可用区域排布灯珠、接口和图案。导出生产文件后一起检查外形、焊盘和丝印，确认切边或镂空处留有加工空间。</p>
+                    </details>
+                    <details class="project-disclosure">
+                        <summary>机器狗的手势识别结果怎样变成动作？</summary>
+                        <p>模型从相机图像中输出手势类别，应用按类别选择预设动作，再通过 UDP 把控制指令送给机器狗。识别和动作控制可以分别调试。</p>
+                    </details>
+                </section>
             </article>
         </main>
         <footer id="footer" class="footer">
