@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="面向仓储异形件分拣的竞赛原型，结合 OpenMV 目标检测、STM32 麦轮底盘和双路 FOC 柔性触手，获 2025 年全国大学生嵌入式芯片与系统设计竞赛全国一等奖。">
+    <meta name="description"
+        content="面向仓储异形件分拣的竞赛原型，结合 OpenMV 目标检测、STM32 麦轮底盘和双路 FOC 柔性触手，获 2025 年全国大学生嵌入式芯片与系统设计竞赛全国一等奖。">
     <title>仿生柔性触手抓取平台 | Xiaodengwang&#39;s Blog</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
@@ -11,6 +13,7 @@
     <script src="/js/script.js"></script>
     <script src="/js/project-images.js" defer></script>
 </head>
+
 <body>
     <script>
         // this function is used to check current theme before page loaded.
@@ -58,17 +61,17 @@
                 <a href="/#portfolio">← 本科作品集</a>
                 <h1>仿生柔性触手抓取平台</h1>
                 <p>这是一台面向仓储异形件分拣的竞赛原型。小车在货架前识别目标、调整位置，再用能弯曲的触手包住物品，由承托结构辅助搬运。</p>
-                <p class="project-credit"><strong>全国一等奖</strong> · 2025 年全国大学生嵌入式芯片与系统设计竞赛（应用赛道）<br>
-                    我和陈锐、霍泽伟共同完成。<a href="https://news.uestc.edu.cn/info/1004/34014.htm">校方获奖报道</a></p>
+                <p class="project-credit"><strong>全国一等奖</strong> · 2025 年全国大学生嵌入式芯片与系统设计竞赛（应用赛道）</p>
                 <nav class="project-section-links" aria-label="本页目录">
                     <a href="#stack">技术栈</a>
                     <a href="#design">关键设计</a>
                     <a href="#demo">赛道演示</a>
-                    <a href="#review">面试复盘</a>
+                    <a href="#review">问题速答</a>
                 </nav>
                 <figure>
                     <button class="project-image-button" type="button" aria-label="查看大图：抓取平台实物">
-                        <img src="/image/portfolio/soft-gripper/1.webp" alt="带有白色柔性触手和麦克纳姆轮的分拣小车，旁边是手机操控界面" width="1213" height="739" decoding="async">
+                        <img src="/image/portfolio/soft-gripper/1.webp" alt="带有白色柔性触手和麦克纳姆轮的分拣小车，旁边是手机操控界面" width="1213"
+                            height="739" decoding="async">
                     </button>
                     <figcaption>整机原型与手机操控界面</figcaption>
                 </figure>
@@ -78,8 +81,8 @@
                     <p>相机识别目标后，主控结合检测结果和底盘里程计判断何时抓取。小车先对准目标，随后由抓取单元执行取物动作。</p>
                     <dl class="project-stack">
                         <div>
-                            <dt>视觉识别 · OpenMV + YOLO</dt>
-                            <dd>OpenMV Cam H7 Plus 负责图像采集和板端推理。轻量 YOLO 模型输出物体类别与检测框，为对准目标提供信息。</dd>
+                            <dt>视觉识别 · OpenMV H7 系列 + YOLOv10</dt>
+                            <dd>OpenMV H7 系列视觉板采集图像，并在板端运行自训练的 YOLOv10 模型。检测结果包含物体类别和检测框，用于对准目标。</dd>
                         </div>
                         <div>
                             <dt>底盘运动 · STM32H743</dt>
@@ -96,7 +99,8 @@
                     </dl>
                     <figure>
                         <button class="project-image-button" type="button" aria-label="查看大图：感知、控制与执行模块">
-                            <img src="/image/portfolio/soft-gripper/2.webp" alt="感知、控制与执行模块" width="2200" height="1156" loading="lazy" decoding="async">
+                            <img src="/image/portfolio/soft-gripper/2.webp" alt="感知、控制与执行模块" width="2200" height="1156"
+                                loading="lazy" decoding="async">
                         </button>
                         <figcaption>竞赛演示稿中的系统架构</figcaption>
                     </figure>
@@ -118,21 +122,12 @@
                             poster="/image/portfolio/soft-gripper/grasp-demo.webp" aria-label="蓝色异形件识别与抓取演示">
                             <source src="/image/portfolio/soft-gripper/grasp-demo.mp4" type="video/mp4">
                         </video>
-                        <figcaption>竞赛演示稿中的抓取录像（无声）</figcaption>
+                        <figcaption>竞赛演示稿中的抓取录像</figcaption>
                     </figure>
-                    <details class="project-disclosure">
-                        <summary>查看昇腾 AI 创新大赛展示海报</summary>
-                        <figure>
-                            <button class="project-image-button" type="button" aria-label="查看大图：昇腾 AI 创新大赛展示海报">
-                                <img src="/image/portfolio/soft-gripper/3.webp" alt="昇腾 AI 创新大赛展示海报，画面主体为装在小车上的柔性触手" width="976" height="1382" loading="lazy" decoding="async">
-                            </button>
-                        </figure>
-                    </details>
                 </section>
 
                 <section class="project-section" id="review" aria-labelledby="review-title">
-                    <h2 id="review-title">面试复盘</h2>
-                    <p>先用一分钟讲清项目要解决什么、各块板怎样接力，以及演示做到了哪一步。再展开下面的问题核对要点。</p>
+                    <h2 id="review-title">问题速答</h2>
                     <details class="project-disclosure">
                         <summary>从相机发现目标，到触手收拢，中间发生了什么？</summary>
                         <p>YOLO 给出类别和画面位置。主控用检测信息和底盘反馈判断抓取时机。底盘负责对位，加上升降机构将触手送到抓取位置，双路驱动板再控制两侧拉线。</p>
@@ -159,4 +154,5 @@
         </footer>
     </div>
 </body>
+
 </html>

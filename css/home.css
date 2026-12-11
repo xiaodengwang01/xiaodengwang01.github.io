@@ -640,7 +640,7 @@ html {
     display: block;
   }
 
-  .campus-list span {
+  .campus-list > li > span {
     display: block;
     margin-bottom: 0.1rem;
   }

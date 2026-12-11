@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +12,7 @@
     <script src="/js/script.js"></script>
     <script src="/js/project-images.js" defer></script>
 </head>
+
 <body>
     <script>
         // this function is used to check current theme before page loaded.
@@ -60,16 +62,18 @@
                 <p>华运智联是一套面向仓储分拣的智能运输原型。小车用激光雷达扫描场地并建立地图，在车上完成定位、路径规划和避障，到达作业位置后可用柔性触手取放物品。系统还配有云端设备监控和手机控制入口。</p>
                 <p class="project-credit"><strong>全国一等奖</strong> · 2025 年全国大学生物联网设计竞赛<br>
                     我担任「一只汪汪队」队长，与陈锐、张晋源、刘颐宁共同完成。
-                    <a href="https://iot.sjtu.edu.cn/ueditor/net/upload/file/20250830/6389218419206253019208008.pdf#page=2">全国总决赛获奖名单</a></p>
+                    <a
+                        href="https://iot.sjtu.edu.cn/ueditor/net/upload/file/20250830/6389218419206253019208008.pdf#page=2">全国总决赛获奖名单</a>
+                </p>
                 <nav class="project-section-links" aria-label="本页目录">
                     <a href="#stack">技术栈</a>
                     <a href="#workflow">任务流程</a>
-                    <a href="#demo">建图演示</a>
-                    <a href="#review">面试复盘</a>
+                    <a href="#review">问题速答</a>
                 </nav>
                 <figure>
                     <button class="project-image-button" type="button" aria-label="查看大图：运输小车现场演示">
-                        <img src="/image/portfolio/huayun/1.webp" alt="团队在围挡组成的模拟赛道内展示运输小车与抓取装置" width="2200" height="1613" decoding="async">
+                        <img src="/image/portfolio/huayun/1.webp" alt="团队在围挡组成的模拟赛道内展示运输小车与抓取装置" width="2200"
+                            height="1613" decoding="async">
                     </button>
                     <figcaption>运输小车的竞赛现场演示</figcaption>
                 </figure>
@@ -80,11 +84,13 @@
                     <dl class="project-stack">
                         <div>
                             <dt>建图与定位 · MS200 + Cartographer</dt>
-                            <dd>MS200 二维激光雷达扫描通道和障碍物，Cartographer 生成场地地图。轮速里程计与惯性测量单元（IMU）的数据通过扩展卡尔曼滤波（EKF）融合，提供连续的运动估计。</dd>
+                            <dd>MS200 二维激光雷达扫描通道和障碍物，Cartographer 生成场地地图。轮速里程计与惯性测量单元（IMU）的数据通过扩展卡尔曼滤波（EKF）融合，提供连续的运动估计。
+                            </dd>
                         </div>
                         <div>
                             <dt>路径规划与运动 · Nav2 + STM32H743</dt>
-                            <dd>Nav2 根据目标点规划路径，并用雷达扫描更新标记障碍的代价地图。ROS 2 底盘节点通过串口把速度指令发给 STM32H743，再由它驱动麦克纳姆轮前进、横移和转向。</dd>
+                            <dd>Nav2 根据目标点规划路径，并用雷达扫描更新标记障碍的代价地图。ROS 2 底盘节点通过串口把速度指令发给 STM32H743，再由它驱动麦克纳姆轮前进、横移和转向。
+                            </dd>
                         </div>
                         <div>
                             <dt>视觉与抓取 · CANN + YOLOv11</dt>
@@ -97,10 +103,20 @@
                     </dl>
                     <figure>
                         <button class="project-image-button" type="button" aria-label="查看大图：感知、控制与云端交互架构">
-                            <img src="/image/portfolio/huayun/2.webp" alt="系统架构图，展示香橙派如何连接传感器、导航模块、华为云与手机应用" width="1388" height="885" loading="lazy" decoding="async">
+                            <img src="/image/portfolio/huayun/2.webp" alt="系统架构图，展示香橙派如何连接传感器、导航模块、华为云与手机应用"
+                                width="1388" height="885" loading="lazy" decoding="async">
                         </button>
                         <figcaption>感知、控制与云端交互架构</figcaption>
                     </figure>
+                    <details class="project-disclosure">
+                        <summary>查看昇腾 AI 创新大赛展示海报</summary>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看昇腾 AI 创新大赛展示海报大图">
+                                <img src="/image/portfolio/soft-gripper/3.webp" alt="昇腾 AI 创新大赛海报，展示带有柔性触手的小车，并介绍雷达建图、自主导航和云端交互"
+                                    width="976" height="1382" loading="lazy" decoding="async">
+                            </button>
+                        </figure>
+                    </details>
                 </section>
 
                 <section class="project-section" id="workflow" aria-labelledby="workflow-title">
@@ -112,22 +128,8 @@
                     </ol>
                 </section>
 
-                <section class="project-section" id="demo" aria-labelledby="demo-title">
-                    <h2 id="demo-title">实时建图演示</h2>
-                    <p>录像上半部分是小车在场地内移动，下半部分是 RViz 中更新的雷达地图。可以对照小车的运动观察场地轮廓如何逐步出现在地图中。</p>
-                    <figure>
-                        <video controls playsinline preload="none" width="480" height="480"
-                            style="aspect-ratio: 1; max-width: 30rem; margin-inline: auto;"
-                            poster="/image/portfolio/huayun/mapping-demo.webp" aria-label="小车移动与地图更新的同步演示">
-                            <source src="/image/portfolio/huayun/mapping-demo.mp4" type="video/mp4">
-                        </video>
-                        <figcaption>竞赛演示稿中的激光雷达建图录像（无声）</figcaption>
-                    </figure>
-                </section>
-
                 <section class="project-section" id="review" aria-labelledby="review-title">
-                    <h2 id="review-title">面试复盘</h2>
-                    <p>先用一分钟讲清小车怎样知道「我在哪、要去哪、怎么走」。再展开问题，核对每个模块的输入和输出。</p>
+                    <h2 id="review-title">问题速答</h2>
                     <details class="project-disclosure">
                         <summary>Cartographer、AMCL 和 Nav2 分别解决什么问题？</summary>
                         <p>Cartographer 负责建图。AMCL 用已有地图和当前雷达扫描估计车的位置与朝向。Nav2 拿到目标点和当前位姿后负责规划路线，并生成底盘要执行的速度指令。</p>
@@ -154,4 +156,5 @@
         </footer>
     </div>
 </body>
+
 </html>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +12,7 @@
     <script src="/js/script.js"></script>
     <script src="/js/project-images.js" defer></script>
 </head>
+
 <body>
     <script>
         // this function is used to check current theme before page loaded.
@@ -62,11 +64,12 @@
                     <a href="#stack">技术栈</a>
                     <a href="#workflow">对话流程</a>
                     <a href="#screens">界面示例</a>
-                    <a href="#review">面试复盘</a>
+                    <a href="#review">问题速答</a>
                 </nav>
                 <figure>
                     <button class="project-image-button" type="button" aria-label="查看大图：数字人与对话面板">
-                        <img src="/image/portfolio/velora/1.webp" alt="Velora 对话模式截图，左边是角色画面，右边是文字输入与历史会话入口" width="1885" height="898" decoding="async">
+                        <img src="/image/portfolio/velora/1.webp" alt="Velora 对话模式截图，左边是角色画面，右边是文字输入与历史会话入口"
+                            width="1885" height="898" decoding="async">
                     </button>
                     <figcaption>对话模式下的角色画面与聊天面板</figcaption>
                 </figure>
@@ -98,7 +101,8 @@
                     <ol>
                         <li><strong>准备输入。</strong>用户可以直接打字。配置语音服务并允许麦克风访问后，也可用 MediaRecorder 录音，转写结果会填入草稿，确认后再发送。</li>
                         <li><strong>组织请求。</strong>发送时，角色进入思考状态。页面把当前会话最近 12 条消息、用户资料和选取的记忆一并交给本地代理，再由代理请求配置的模型服务。</li>
-                        <li><strong>更新文字与表情。</strong>本地代理解析上游的 SSE 流，将文字、表情和结束状态转成逐行 JSON 事件。首段文字到达时切入回应状态，后续分段追加。回复结束后，符合表情标记时播放短暂的笑意动画。</li>
+                        <li><strong>更新文字与表情。</strong>本地代理解析上游的 SSE 流，将文字、表情和结束状态转成逐行 JSON
+                            事件。首段文字到达时切入回应状态，后续分段追加。回复结束后，符合表情标记时播放短暂的笑意动画。</li>
                     </ol>
                     <p>信箱使用独立的回信接口，一次生成完整回信，并保留待回复、失败和未读等状态。生成失败时可以从原信重试。</p>
                 </section>
@@ -108,13 +112,15 @@
                     <div class="project-detail-gallery">
                         <figure>
                             <button class="project-image-button" type="button" aria-label="查看大图：首次进入时的资料引导">
-                                <img src="/image/portfolio/velora/2.webp" alt="Velora 首次进入时的欢迎页，用户可以开始填写资料或暂时跳过" width="1857" height="883" loading="lazy" decoding="async">
+                                <img src="/image/portfolio/velora/2.webp" alt="Velora 首次进入时的欢迎页，用户可以开始填写资料或暂时跳过"
+                                    width="1857" height="883" loading="lazy" decoding="async">
                             </button>
                             <figcaption>首次进入时的资料引导，可暂时跳过</figcaption>
                         </figure>
                         <figure>
                             <button class="project-image-button" type="button" aria-label="查看大图：工作陪伴与环境音设置">
-                                <img src="/image/portfolio/velora/3.webp" alt="工作陪伴模式截图，画面中有场景切换、背景音乐与音量控件" width="1881" height="886" loading="lazy" decoding="async">
+                                <img src="/image/portfolio/velora/3.webp" alt="工作陪伴模式截图，画面中有场景切换、背景音乐与音量控件" width="1881"
+                                    height="886" loading="lazy" decoding="async">
                             </button>
                             <figcaption>工作陪伴场景与背景音控制</figcaption>
                         </figure>
@@ -122,8 +128,7 @@
                 </section>
 
                 <section class="project-section" id="review" aria-labelledby="review-title">
-                    <h2 id="review-title">面试复盘</h2>
-                    <p>先用一分钟讲清浏览器、本地代理和模型服务之间传了什么，再展开问题核对。</p>
+                    <h2 id="review-title">问题速答</h2>
                     <details class="project-disclosure">
                         <summary>本地代理为什么要重新组织模型的流式回复？</summary>
                         <p>上游用 SSE 分段发送内容。代理把它解析成统一的文字、表情和结束事件，再按行发给浏览器。前端可以追加文字并单独更新角色状态。网络分段不一定落在换行处，两端都要暂存未读完的一行。</p>
@@ -150,4 +155,5 @@
         </footer>
     </div>
 </body>
+
 </html>

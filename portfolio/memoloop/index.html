@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +12,7 @@
     <script src="/js/script.js"></script>
     <script src="/js/project-images.js" defer></script>
 </head>
+
 <body>
     <script>
         // this function is used to check current theme before page loaded.
@@ -57,18 +59,22 @@
             <article class="post-wrap project-detail">
                 <a href="/#portfolio">← 本科作品集</a>
                 <h1>MemoLoop｜面试与专业课复习平台</h1>
-                <p>MemoLoop 面向准备保研、考研复试和夏令营面试的学生。用户可以按课程和章节练问答卡片，先回忆再翻开答案，随后标记掌握程度。模拟面试从课程题库抽题，支持录音转文字和 AI 追问，帮助把记住的知识点说成一段完整的回答。</p>
+                <p>MemoLoop 面向准备保研、考研复试和夏令营面试的学生。用户可以按课程和章节练问答卡片，先回忆再翻开答案，随后标记掌握程度。模拟面试从课程题库抽题，支持录音转文字和 AI
+                    追问，帮助把记住的知识点说成一段完整的回答。</p>
                 <p class="project-credit">据项目此前记录，注册用户超过 200 人。<br>
-                    <a href="https://memoloop.xyz" target="_blank" rel="noopener noreferrer">项目网站 <span aria-hidden="true">↗</span></a></p>
+                    <a href="https://memoloop.xyz" target="_blank" rel="noopener noreferrer">项目网站 <span
+                            aria-hidden="true">↗</span></a>
+                </p>
                 <nav class="project-section-links" aria-label="本页目录">
                     <a href="#stack">技术栈</a>
                     <a href="#workflow">复习与练习</a>
                     <a href="#screens">界面示例</a>
-                    <a href="#review">面试复盘</a>
+                    <a href="#review">问题速答</a>
                 </nav>
                 <figure>
                     <button class="project-image-button" type="button" aria-label="查看大图：MemoLoop 平台首页">
-                        <img src="/image/portfolio/memoloop/1.webp" alt="MemoLoop 首页截图。左侧介绍专业课卡片复习，右侧展示课程及复习进度的示意" width="1285" height="832" decoding="async">
+                        <img src="/image/portfolio/memoloop/1.webp" alt="MemoLoop 首页截图。左侧介绍专业课卡片复习，右侧展示课程及复习进度的示意"
+                            width="1285" height="832" decoding="async">
                     </button>
                     <figcaption>MemoLoop 项目首页</figcaption>
                 </figure>
@@ -108,15 +114,15 @@
                     <h2 id="screens-title">复习入口</h2>
                     <figure>
                         <button class="project-image-button" type="button" aria-label="查看大图：课程选择与复习界面">
-                            <img src="/image/portfolio/memoloop/2.webp" alt="MemoLoop 的课程和章节选择界面，上方有面试经验和模拟面试入口" width="1261" height="907" loading="lazy" decoding="async">
+                            <img src="/image/portfolio/memoloop/2.webp" alt="MemoLoop 的课程和章节选择界面，上方有面试经验和模拟面试入口"
+                                width="1261" height="907" loading="lazy" decoding="async">
                         </button>
                         <figcaption>课程与章节选择，页面上方提供面试经验和模拟面试入口</figcaption>
                     </figure>
                 </section>
 
                 <section class="project-section" id="review" aria-labelledby="review-title">
-                    <h2 id="review-title">面试复盘</h2>
-                    <p>先用一分钟讲清一张题卡从哪里来、何时再次出现、怎样用于模拟面试，再展开核对。</p>
+                    <h2 id="review-title">问题速答</h2>
                     <details class="project-disclosure">
                         <summary>为什么题库、业务数据和复习状态用不同的存储方式？</summary>
                         <p>JSONL 便于按课程逐行读取和增补题卡。SQLite 保存账号、投稿状态和课程发布关系，便于检索与更新。个人复习进度存在当前浏览器，打开页面就能算出哪些卡片到期。</p>
@@ -143,4 +149,5 @@
         </footer>
     </div>
 </body>
+
 </html>

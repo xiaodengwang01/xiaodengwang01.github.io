@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +12,7 @@
     <script src="/js/script.js"></script>
     <script src="/js/project-images.js" defer></script>
 </head>
+
 <body>
     <script>
         // this function is used to check current theme before page loaded.
@@ -57,18 +59,17 @@
             <article class="post-wrap project-detail">
                 <a href="/#portfolio">← 本科作品集</a>
                 <h1>掌心云伴｜端云协同多模态桌面陪伴机器人</h1>
-                <p>掌心云伴把电脑上的 AI 桌宠与一台掌上机器人连在一起。桌宠接收语音和图像、调用模型组织回应，机器人用圆屏显示表情，并通过转头、点头等动作回应。竞赛方案设计了日常提醒、学习问答和娱乐互动三个场景。</p>
-                <p class="project-credit"><strong>全国总决赛三等奖</strong> · 2025 年中国移动大学生科技创新大赛<br>
-                    我在电子科技大学「云中君队」担任管理负责人。</p>
+                <p>掌心云伴把电脑上的 AI 桌宠与一台掌上机器人连在一起。桌宠接收语音和图像、调用模型组织回应，机器人用圆屏显示表情，并通过转头、点头等动作回应。方案设计了日常提醒、学习问答和娱乐互动三个场景。</p>
                 <nav class="project-section-links" aria-label="本页目录">
                     <a href="#stack">技术栈</a>
                     <a href="#workflow">交互流程</a>
                     <a href="#demo">实物演示</a>
-                    <a href="#review">面试复盘</a>
+                    <a href="#review">问题速答</a>
                 </nav>
                 <figure>
                     <button class="project-image-button" type="button" aria-label="查看大图：机器人外观与使用场景">
-                        <img src="/image/portfolio/palm-companion/1.webp" alt="白色圆屏机器人，以及习惯提醒、学习辅助和娱乐互动的场景示意" width="1146" height="571" decoding="async">
+                        <img src="/image/portfolio/palm-companion/1.webp" alt="白色圆屏机器人，以及习惯提醒、学习辅助和娱乐互动的场景示意"
+                            width="1146" height="571" decoding="async">
                     </button>
                     <figcaption>竞赛方案中的机器人外观与应用场景</figcaption>
                 </figure>
@@ -86,17 +87,20 @@
                         </div>
                         <div>
                             <dt>机器人端 · STM32F4 与 USB CDC</dt>
-                            <dd>硬件底座采用开源 ElectronBot 的设计。STM32F4 驱动圆形 LCD 和六个舵机，电脑通过 USB 供电并与设备通信。</dd>
+                            <dd>机器人采用开源桌宠 ElectronBot 的硬件设计。STM32F4 控制圆形 LCD 和六个舵机，电脑通过 USB 供电并与机器人通信。</dd>
                         </div>
                         <div>
                             <dt>云服务方案 · 云手机与移动云盘</dt>
                             <dd>云手机用于承载模型推理，移动云盘用于归档互动片段。方案设想给片段加上标签，便于按内容检索。</dd>
                         </div>
                     </dl>
-                    <p class="project-credit">硬件结构、固件和 SDK 的开源资料见 <a href="https://github.com/peng-zhihui/ElectronBot">ElectronBot 项目</a>。</p>
+                    <p class="project-credit">硬件结构、固件和 SDK 的开源资料见 <a
+                            href="https://github.com/peng-zhihui/ElectronBot">ElectronBot 项目</a>。</p>
                     <figure>
                         <button class="project-image-button" type="button" aria-label="查看大图：端云协同架构">
-                            <img src="/image/portfolio/palm-companion/2.webp" alt="端云方案图。语音和视觉输入经过轻量预处理后上送，模型生成回应，再下发给桌宠和机器人执行" width="1135" height="592" loading="lazy" decoding="async">
+                            <img src="/image/portfolio/palm-companion/2.webp"
+                                alt="端云方案图。语音和视觉输入经过轻量预处理后上送，模型生成回应，再下发给桌宠和机器人执行" width="1135" height="592"
+                                loading="lazy" decoding="async">
                         </button>
                         <figcaption>竞赛方案中的端云协同架构</figcaption>
                     </figure>
@@ -120,13 +124,12 @@
                             poster="/image/portfolio/palm-companion/prototype-demo.webp" aria-label="桌面机器人头部动作与圆屏表情演示">
                             <source src="/image/portfolio/palm-companion/prototype-demo.mp4" type="video/mp4">
                         </video>
-                        <figcaption>竞赛演示稿中的机器人实拍（无声）</figcaption>
+                        <figcaption>竞赛演示稿中的机器人实拍</figcaption>
                     </figure>
                 </section>
 
                 <section class="project-section" id="review" aria-labelledby="review-title">
-                    <h2 id="review-title">面试复盘</h2>
-                    <p>先用一分钟复述一次交互经过了哪些模块，再展开问题核对每一步的输入和输出。</p>
+                    <h2 id="review-title">问题速答</h2>
                     <details class="project-disclosure">
                         <summary>为什么把模型调用和舵机控制放在不同端？</summary>
                         <p>模型服务要理解输入并组织回应，上位机把回应变成可播放的语音、画面和动作序列。STM32 专注于执行关节指令和刷新圆屏。只要动作接口保持一致，换模型服务时可以继续使用同一套硬件。</p>
@@ -153,4 +156,5 @@
         </footer>
     </div>
 </body>
+
 </html>
