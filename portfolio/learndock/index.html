@@ -7,11 +7,11 @@
     <title>LearnDock｜来华国际学生英文攻略站 | Xiaodengwang&#39;s Blog</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/home.css?v=9">
+    <link rel="stylesheet" href="/css/home.css?v=12">
     <script src="/js/script.js"></script>
-    <script src="/js/project-images.js" defer></script>
+    <script src="/js/project-images.js?v=2" defer></script>
 </head>
-<body>
+<body class="portfolio-page">
     <script>
         // this function is used to check current theme before page loaded.
         (() => {
@@ -36,7 +36,7 @@
         <header>
             <nav class="navbar">
                 <div class="container">
-                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a></div>
+                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a> <a class="portfolio-return" href="/#portfolio">本科作品集</a></div>
                     <div class="menu navbar-right">
                         <input id="switch_default" type="checkbox" class="switch_default">
                         <label for="switch_default" class="toggleBtn" aria-label="切换深色模式"></label>
@@ -47,7 +47,7 @@
                 <div class="container">
                     <div class="navbar-header">
                         <div>
-                            <a href="/">Xiaodengwang&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                            <a href="/">Xiaodengwang&#39;s Blog</a> <a class="portfolio-return" href="/#portfolio">本科作品集</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
                         </div>
                     </div>
                 </div>
@@ -55,34 +55,51 @@
         </header>
         <main class="main">
             <article class="post-wrap project-detail">
-                <a href="/#portfolio">← 本科作品集</a>
-                <h1>LearnDock｜来华国际学生英文攻略站</h1>
-                <p>来华留学生从准备出发到入学报到，需要分阶段核对材料和手续。LearnDock 把这些常见问题整理成英文指南，用 Markdown 和 TOML 维护文章，构建时生成网页和搜索索引，再由 FastAPI 提供当前版本。最终做成了英文攻略站 <span lang="en">China Student Guide</span>，覆盖行前准备、抵达报到和在华生活，学生可以查阅对应清单或直接搜索具体问题。</p>
-                <p class="project-credit"><a href="https://github.com/xiaodengwang01/LearnDock" target="_blank" rel="noopener noreferrer">查看项目代码 <span aria-hidden="true">↗</span></a></p>
+                <div class="project-hero">
+                    <div class="project-intro">
+                        <h1>LearnDock<span>来华国际学生英文攻略站</span></h1>
+                        <p>留学生从行前准备到抵达报到，再到在华生活，都能在 <span lang="en">China Student Guide</span> 按阶段查清单，或直接搜索具体问题。</p>
+                        <p>每篇英文指南都从同一份文稿生成网页和搜索索引，发布时同步更新。</p>
+                        <p class="project-credit"><a href="https://github.com/xiaodengwang01/LearnDock" target="_blank" rel="noopener noreferrer">查看项目代码 <span aria-hidden="true">↗</span></a></p>
+                    </div>
+                    <div id="screens" class="project-pair project-devices">
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看桌面端首页大图">
+                                <img src="/image/portfolio/learndock/1.webp" alt="桌面端首页，横向列出四个情景入口，下方按栏目归类指南" width="1376" height="1711" decoding="async">
+                            </button>
+                            <figcaption>桌面端 · 按情景选指南</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看移动端首页大图">
+                                <img src="/image/portfolio/learndock/2.webp" alt="移动端首页，顶部可展开菜单，下方列出从行前准备到在华生活的四个步骤" width="403" height="863" decoding="async">
+                            </button>
+                            <figcaption>手机端 · 起步清单</figcaption>
+                        </figure>
+                    </div>
+                </div>
                 <nav class="project-section-links" aria-label="本页目录">
                     <a href="#stack">技术栈</a>
                     <a href="#workflow">内容发布</a>
-                    <a href="#screens">界面示例</a>
-                    <a href="#review">问题速答</a>
+                    <a href="#review">问题速答 <span>4</span></a>
                 </nav>
 
                 <section class="project-section" id="stack" aria-labelledby="stack-title">
                     <h2 id="stack-title">技术栈与功能分工</h2>
                     <dl class="project-stack">
                         <div>
-                            <dt>站点服务 · FastAPI + Uvicorn</dt>
+                            <dt>站点服务 <span>FastAPI + Uvicorn</span></dt>
                             <dd>Python 服务按首页、栏目和文章路由读取当前发布的 HTML，同时提供内容索引和运行状态接口。</dd>
                         </div>
                         <div>
-                            <dt>内容编写 · Markdown + TOML</dt>
+                            <dt>内容编写 <span>Markdown + TOML</span></dt>
                             <dd>文章正文用 Markdown 编写，文件头用 TOML 保存标题、栏目、标签、发布状态和更新时间。构建时用 markdown-it-py 渲染正文。</dd>
                         </div>
                         <div>
-                            <dt>站内搜索 · 原生 JavaScript + JSON</dt>
+                            <dt>站内搜索 <span>原生 JavaScript + JSON</span></dt>
                             <dd>浏览器加载构建生成的搜索索引，再用关键词匹配标题、摘要、标签和正文。</dd>
                         </div>
                         <div>
-                            <dt>站点数据 · SQLite</dt>
+                            <dt>站点数据 <span>SQLite</span></dt>
                             <dd>SQLite 保存账号、会话和后台管理等结构化数据。公开文章随内容版本以文件形式发布。</dd>
                         </div>
                     </dl>
@@ -95,24 +112,6 @@
                         <li><strong>校验并构建。</strong>先确认必填字段齐全、文章地址无重复、站内链接有效，再用已发布的稿件生成 HTML 页面、搜索索引和站点地图。</li>
                         <li><strong>一次切换版本。</strong>完整产物写进新的版本目录。构建成功后，发布命令一次性替换指向当前版本的 <code>current</code> 链接，文章和搜索索引随整套内容更新。</li>
                     </ol>
-                </section>
-
-                <section class="project-section" id="screens" aria-labelledby="screens-title">
-                    <h2 id="screens-title">界面示例</h2>
-                    <div class="project-detail-gallery" style="display: flex; flex-wrap: wrap; align-items: flex-start;">
-                        <figure style="flex: 2 1 22rem; min-width: 0;">
-                            <button class="project-image-button" type="button" aria-label="查看桌面端首页大图">
-                                <img src="/image/portfolio/learndock/1.webp" alt="桌面端首页，横向列出四个情景入口，下方按栏目归类指南" width="1376" height="1711" loading="lazy" decoding="async">
-                            </button>
-                            <figcaption>桌面端首页 · 按遇到的情况选择指南</figcaption>
-                        </figure>
-                        <figure style="flex: 1 1 11rem; max-width: 14rem; margin-inline: auto;">
-                            <button class="project-image-button" type="button" aria-label="查看移动端首页大图">
-                                <img src="/image/portfolio/learndock/2.webp" alt="移动端首页，顶部可展开菜单，下方列出从行前准备到在华生活的四个步骤" width="403" height="863" loading="lazy" decoding="async">
-                            </button>
-                            <figcaption>移动端首页 · 优先展示起步清单</figcaption>
-                        </figure>
-                    </div>
                 </section>
 
                 <section class="project-section" id="review" aria-labelledby="review-title">

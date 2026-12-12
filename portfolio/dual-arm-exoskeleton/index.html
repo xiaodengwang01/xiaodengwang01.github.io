@@ -8,12 +8,12 @@
     <title>力感联动｜双臂力反馈外骨骼 | Xiaodengwang&#39;s Blog</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/home.css?v=10">
+    <link rel="stylesheet" href="/css/home.css?v=12">
     <script src="/js/script.js"></script>
-    <script src="/js/project-images.js" defer></script>
+    <script src="/js/project-images.js?v=2" defer></script>
 </head>
 
-<body>
+<body class="portfolio-page">
     <script>
         // this function is used to check current theme before page loaded.
         (() => {
@@ -38,7 +38,7 @@
         <header>
             <nav class="navbar">
                 <div class="container">
-                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a></div>
+                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a> <a class="portfolio-return" href="/#portfolio">本科作品集</a></div>
                     <div class="menu navbar-right">
                         <input id="switch_default" type="checkbox" class="switch_default">
                         <label for="switch_default" class="toggleBtn" aria-label="切换深色模式"></label>
@@ -49,7 +49,7 @@
                 <div class="container">
                     <div class="navbar-header">
                         <div>
-                            <a href="/">Xiaodengwang&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                            <a href="/">Xiaodengwang&#39;s Blog</a> <a class="portfolio-return" href="/#portfolio">本科作品集</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
                         </div>
                     </div>
                 </div>
@@ -57,46 +57,45 @@
         </header>
         <main class="main">
             <article class="post-wrap project-detail">
-                <a href="/#portfolio">← 本科作品集</a>
-                <h1>力感联动｜双臂力反馈外骨骼</h1>
-                <p>我们想让体感游戏能读取抬臂、屈肘等动作，也能让玩家感到招架时的阻力。RDK X5 通过 CAN
-                    总线采集肩、肘、腕的关节状态，并根据游戏判定驱动电机输出力矩。路演展示了双臂样机的穿戴和游戏联动，开源仓库收录了结构模型、控制代码和三维姿态预览。</p>
-                <p class="project-credit">
-                    <a href="https://github.com/32QAQ/exoskeleton" target="_blank" rel="noopener noreferrer">查看开源项目 <span
-                            aria-hidden="true">↗</span></a>
-                </p>
+                <div class="project-hero">
+                    <div class="project-intro">
+                        <h1>力感联动<span>双臂力反馈外骨骼</span></h1>
+                        <p>抬臂或屈肘，游戏里的角色会跟着动。招架时，肩肘关节的电机给出阻力，让玩家感受到碰撞。</p>
+                        <p>双臂样机已完成穿戴与游戏联动演示。开源仓库包含结构模型、控制代码和三维姿态预览。</p>
+                        <p class="project-credit"><a href="https://github.com/32QAQ/exoskeleton" target="_blank" rel="noopener noreferrer">查看开源项目 <span aria-hidden="true">↗</span></a></p>
+                    </div>
+                    <figure id="demo">
+                        <video controls playsinline preload="none" width="1280" height="720"
+                            poster="/image/portfolio/dual-arm-exoskeleton/1.webp" aria-label="双臂力反馈外骨骼穿戴实拍与游戏演示">
+                            <source src="/image/portfolio/dual-arm-exoskeleton/prototype-demo.mp4" type="video/mp4">
+                        </video>
+                        <figcaption>穿戴实拍与游戏联动</figcaption>
+                    </figure>
+                </div>
                 <nav class="project-section-links" aria-label="本页目录">
                     <a href="#stack">技术栈</a>
                     <a href="#design">关节结构</a>
                     <a href="#workflow">反馈流程</a>
-                    <a href="#demo">样机演示</a>
-                    <a href="#review">问题速答</a>
+                    <a href="#review">问题速答 <span>4</span></a>
                 </nav>
-                <figure>
-                    <button class="project-image-button" type="button" aria-label="查看大图：穿戴原型与虚拟场景演示">
-                        <img src="/image/portfolio/dual-arm-exoskeleton/1.webp" alt="体验者穿戴白色双臂外骨骼，面前的屏幕显示虚拟角色"
-                            width="1243" height="699" decoding="async">
-                    </button>
-                    <figcaption>穿戴原型与虚拟场景演示</figcaption>
-                </figure>
 
                 <section class="project-section" id="stack" aria-labelledby="stack-title">
                     <h2 id="stack-title">技术栈与模块分工</h2>
                     <dl class="project-stack">
                         <div>
-                            <dt>关节通信 · RDK X5 + SocketCAN</dt>
+                            <dt>关节通信 <span>RDK X5 + SocketCAN</span></dt>
                             <dd>RDK X5 在 Linux 上通过 SocketCAN 接入关节模组，使用 1 Mbps 的经典 CAN 总线读取角度、速度和故障状态，并发送控制指令。</dd>
                         </div>
                         <div>
-                            <dt>电机控制 · Python + C++</dt>
+                            <dt>电机控制 <span>Python + C++</span></dt>
                             <dd>Python 工作台管理电机配置和状态，并接收游戏侧的反馈请求。板端 C++ 循环执行减阻补偿和碰撞反馈。</dd>
                         </div>
                         <div>
-                            <dt>结构设计 · SolidWorks + STL</dt>
+                            <dt>结构设计 <span>SolidWorks + STL</span></dt>
                             <dd>在 SolidWorks 中设计肩、肘和腕模块。仓库提供原生总装和零件，以及导轨、滑块、限位件和绑带座的打印模型。</dd>
                         </div>
                         <div>
-                            <dt>姿态预览 · URDF + Three.js</dt>
+                            <dt>姿态预览 <span>URDF + Three.js</span></dt>
                             <dd>URDF 描述单臂和双臂的关节关系。Three.js 页面可以离线调整肩、肘、腕的角度，也能读取实机编码器数据来更新模型。</dd>
                         </div>
                     </dl>
@@ -107,14 +106,23 @@
                     <p>终版把肩、肘、腕做成分开固定的模块。每臂的四个主动轴对应肩外展、肩前抬、肘弯曲和腕屈伸，双臂共八个关节模组。</p>
                     <p>团队用同一人体模型对比过 120&nbsp;mm 和 250&nbsp;mm 的导轨方案，最终选用 180&nbsp;mm 导轨，设计行程为
                         96&nbsp;mm。滑块可以随手臂相对位置变化而移动，给佩戴留出调整空间。</p>
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看双臂模块结构大图">
-                            <img src="/image/portfolio/dual-arm-exoskeleton/modular-structure.png"
-                                alt="双臂外骨骼的结构渲染图，左右两侧分别展示肩部和肘腕模块" width="1355" height="1160" loading="lazy"
-                                decoding="async">
-                        </button>
-                        <figcaption>双臂模块结构渲染图</figcaption>
-                    </figure>
+                    <div class="project-pair">
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：穿戴原型与虚拟场景演示">
+                                <img src="/image/portfolio/dual-arm-exoskeleton/1.webp" alt="体验者穿戴白色双臂外骨骼，面前的屏幕显示虚拟角色"
+                                    width="1243" height="699" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>穿戴原型与虚拟场景演示</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看双臂模块结构大图">
+                                <img src="/image/portfolio/dual-arm-exoskeleton/modular-structure.png"
+                                    alt="双臂外骨骼的结构渲染图，左右两侧分别展示肩部和肘腕模块" width="1355" height="1160" loading="lazy"
+                                    decoding="async">
+                            </button>
+                            <figcaption>双臂模块结构渲染图</figcaption>
+                        </figure>
+                    </div>
                 </section>
 
                 <section class="project-section" id="workflow" aria-labelledby="workflow-title">
@@ -124,17 +132,6 @@
                         <li><strong>处理游戏事件。</strong>以招架为例，游戏根据动作和接触时机判定结果，适配层向控制端请求肩肘关节的短时反馈。</li>
                         <li><strong>输出力矩。</strong>板端控制程序按请求向指定关节施加阻力。系统继续读取关节状态，供下一轮动作判断。</li>
                     </ol>
-                </section>
-
-                <section class="project-section" id="demo" aria-labelledby="demo-title">
-                    <h2 id="demo-title">样机演示</h2>
-                    <figure>
-                        <video controls playsinline preload="none" width="1280" height="720"
-                            poster="/image/portfolio/dual-arm-exoskeleton/1.webp" aria-label="双臂力反馈外骨骼穿戴实拍与游戏演示">
-                            <source src="/image/portfolio/dual-arm-exoskeleton/prototype-demo.mp4" type="video/mp4">
-                        </video>
-                        <figcaption>前段同步展示穿戴动作和游戏画面，后段从背面拍摄双臂原型。</figcaption>
-                    </figure>
                 </section>
 
                 <section class="project-section" id="review" aria-labelledby="review-title">

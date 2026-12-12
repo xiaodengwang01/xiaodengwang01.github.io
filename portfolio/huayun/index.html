@@ -8,12 +8,12 @@
     <title>华运智联｜云边端协同智能运输系统 | Xiaodengwang&#39;s Blog</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/home.css?v=9">
+    <link rel="stylesheet" href="/css/home.css?v=12">
     <script src="/js/script.js"></script>
-    <script src="/js/project-images.js" defer></script>
+    <script src="/js/project-images.js?v=2" defer></script>
 </head>
 
-<body>
+<body class="portfolio-page">
     <script>
         // this function is used to check current theme before page loaded.
         (() => {
@@ -38,7 +38,7 @@
         <header>
             <nav class="navbar">
                 <div class="container">
-                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a></div>
+                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a> <a class="portfolio-return" href="/#portfolio">本科作品集</a></div>
                     <div class="menu navbar-right">
                         <input id="switch_default" type="checkbox" class="switch_default">
                         <label for="switch_default" class="toggleBtn" aria-label="切换深色模式"></label>
@@ -49,7 +49,7 @@
                 <div class="container">
                     <div class="navbar-header">
                         <div>
-                            <a href="/">Xiaodengwang&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                            <a href="/">Xiaodengwang&#39;s Blog</a> <a class="portfolio-return" href="/#portfolio">本科作品集</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
                         </div>
                     </div>
                 </div>
@@ -57,48 +57,51 @@
         </header>
         <main class="main">
             <article class="post-wrap project-detail">
-                <a href="/#portfolio">← 本科作品集</a>
-                <h1>华运智联｜云边端协同智能运输系统</h1>
-                <p>我们想让仓储小车在有障碍的通道里自主行驶、到点取放，也让操作人员能远程查看设备和下发指令。车端用 ROS 2 接入激光雷达建图、Nav2 导航与底盘控制，到位后用柔性触手取物。设备通过 MQTT
-                    接入华为云 IoTDA。作品入选华为昇腾高校人才促进计划优秀案例，参展 KADC 鲲鹏昇腾开发者大会。</p>
-                <p class="project-credit"><strong>全国一等奖</strong> · 2025 年全国大学生物联网设计竞赛</p>
+                <div class="project-hero">
+                    <div class="project-intro">
+                        <h1>华运智联<span>云边端协同智能运输系统</span></h1>
+                        <p>仓储小车通过激光雷达建图，在通道中自主避障，到达目标点后用柔性触手取物。操作人员可以远程查看设备状态、下发指令。</p>
+                        <p>作品入选华为昇腾高校人才促进计划优秀案例，参展 KADC 鲲鹏昇腾开发者大会。</p>
+                        <p class="project-credit"><strong>全国一等奖</strong> · 2025 年全国大学生物联网设计竞赛</p>
+                    </div>
+                    <figure>
+                        <button class="project-image-button" type="button" aria-label="查看大图：运输小车现场演示">
+                            <img src="/image/portfolio/huayun/1.webp" alt="团队在围挡组成的模拟赛道内展示运输小车与抓取装置" width="2200"
+                                height="1613" decoding="async">
+                        </button>
+                        <figcaption>运输小车的竞赛现场演示</figcaption>
+                    </figure>
+                </div>
                 <nav class="project-section-links" aria-label="本页目录">
                     <a href="#stack">技术栈</a>
                     <a href="#workflow">任务流程</a>
-                    <a href="#review">问题速答</a>
+                    <a href="#review">问题速答 <span>4</span></a>
                 </nav>
-                <figure>
-                    <button class="project-image-button" type="button" aria-label="查看大图：运输小车现场演示">
-                        <img src="/image/portfolio/huayun/1.webp" alt="团队在围挡组成的模拟赛道内展示运输小车与抓取装置" width="2200"
-                            height="1613" decoding="async">
-                    </button>
-                    <figcaption>运输小车的竞赛现场演示</figcaption>
-                </figure>
 
                 <section class="project-section" id="stack" aria-labelledby="stack-title">
                     <h2 id="stack-title">技术栈与系统分工</h2>
                     <p>香橙派 AI Pro 在车上运行 ROS 2，把传感器、导航和底盘控制接起来。STM32 负责执行运动指令，华为云 IoTDA 与 Android 应用提供远程交互入口。</p>
                     <dl class="project-stack">
                         <div>
-                            <dt>建图与定位 · MS200 + Cartographer</dt>
+                            <dt>建图与定位 <span>MS200 + Cartographer</span></dt>
                             <dd>MS200 二维激光雷达扫描通道和障碍物，Cartographer 生成场地地图。轮速里程计与惯性测量单元（IMU）的数据通过扩展卡尔曼滤波（EKF）融合，提供连续的运动估计。
                             </dd>
                         </div>
                         <div>
-                            <dt>路径规划与运动 · Nav2 + STM32H743</dt>
+                            <dt>路径规划与运动 <span>Nav2 + STM32H743</span></dt>
                             <dd>Nav2 根据目标点规划路径，并用雷达扫描更新标记障碍的代价地图。ROS 2 底盘节点通过串口把速度指令发给 STM32H743，再由它驱动麦克纳姆轮前进、横移和转向。
                             </dd>
                         </div>
                         <div>
-                            <dt>视觉与抓取 · CANN + YOLOv11</dt>
+                            <dt>视觉与抓取 <span>CANN + YOLOv11</span></dt>
                             <dd>香橙派用昇腾 CANN 工具链部署 YOLOv11，识别待抓取物体。抓取单元用双路 FOC 电机牵引柔性触手，触手包住物体后由下方托架辅助承载。</dd>
                         </div>
                         <div>
-                            <dt>远程交互 · MQTT + IoTDA + Android</dt>
+                            <dt>远程交互 <span>MQTT + IoTDA + Android</span></dt>
                             <dd>设备通过 MQTT 接入华为云 IoTDA，竞赛资料中的上报脚本使用模拟数据验证属性上报。Android 客户端实现了局域网 TCP 通信和 IoTDA 命令调用。</dd>
                         </div>
                     </dl>
-                    <div class="project-detail-gallery">
+                    <div class="project-pair project-poster">
                         <figure>
                             <button class="project-image-button" type="button" aria-label="查看大图：感知、控制与云端交互架构">
                                 <img src="/image/portfolio/huayun/2.webp" alt="系统架构图，展示香橙派如何连接传感器、导航模块、华为云与手机应用"

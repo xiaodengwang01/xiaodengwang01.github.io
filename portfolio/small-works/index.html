@@ -7,11 +7,11 @@
     <title>本科阶段其他小作品 | Xiaodengwang&#39;s Blog</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/home.css?v=10">
+    <link rel="stylesheet" href="/css/home.css?v=12">
     <script src="/js/script.js"></script>
-    <script src="/js/project-images.js" defer></script>
+    <script src="/js/project-images.js?v=2" defer></script>
 </head>
-<body>
+<body class="portfolio-page">
     <script>
         // this function is used to check current theme before page loaded.
         (() => {
@@ -36,7 +36,7 @@
         <header>
             <nav class="navbar">
                 <div class="container">
-                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a></div>
+                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a> <a class="portfolio-return" href="/#portfolio">本科作品集</a></div>
                     <div class="menu navbar-right">
                         <input id="switch_default" type="checkbox" class="switch_default">
                         <label for="switch_default" class="toggleBtn" aria-label="切换深色模式"></label>
@@ -47,7 +47,7 @@
                 <div class="container">
                     <div class="navbar-header">
                         <div>
-                            <a href="/">Xiaodengwang&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                            <a href="/">Xiaodengwang&#39;s Blog</a> <a class="portfolio-return" href="/#portfolio">本科作品集</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
                         </div>
                     </div>
                 </div>
@@ -55,20 +55,23 @@
         </header>
         <main class="main">
             <article class="post-wrap project-detail">
-                <a href="/#portfolio">← 本科作品集</a>
-                <h1>本科阶段其他小作品</h1>
-                <p>这些小作品来自本科阶段的动手练习，想把运动控制、结构加工和电路设计用在实物上。小车和四旋翼分别用到车载计算和飞控，写字机复用打印机的三轴机构，另用 FDM 打印小件、用异形电路板和 LED 制作灯饰。这里汇集了九项原型、打样和实验记录，包括四轮小车、写字机、点亮的电子蝴蝶和机器狗平台实验。</p>
+                <div class="project-hero">
+                    <div class="project-intro">
+                        <h1>本科阶段其他小作品</h1>
+                        <p>从能在纸上写字的 3D 打印机，到点亮翅膀的电子蝴蝶。这里收录了九项本科阶段的动手练习，涵盖运动控制、结构加工和电路设计。</p>
+                    </div>
+                </div>
                 <nav class="project-section-links" aria-label="本页目录">
-                    <a href="#motion">小车与四旋翼</a>
-                    <a href="#fabrication">写字机与打印</a>
-                    <a href="#pcb">图案与灯光</a>
-                    <a href="#robot-dog">机器狗实验</a>
-                    <a href="#review">问题速答</a>
+                    <a href="#motion">运动控制</a>
+                    <a href="#fabrication">3D 打印</a>
+                    <a href="#pcb">灯饰</a>
+                    <a href="#robot-dog">机器狗</a>
+                    <a href="#review">问题速答 <span>3</span></a>
                 </nav>
 
                 <section class="project-section" id="motion" aria-labelledby="motion-title">
                     <h2 id="motion-title">小车与四旋翼</h2>
-                    <dl class="project-stack">
+                    <dl class="project-stack work-samples">
                         <div>
                             <dt>四轮小车原型</dt>
                             <dd>
@@ -98,11 +101,11 @@
 
                 <section class="project-section" id="fabrication" aria-labelledby="fabrication-title">
                     <h2 id="fabrication-title">写字机与 3D 打印</h2>
-                    <dl class="project-stack">
+                    <dl class="project-stack work-samples">
                         <div>
                             <dt>自制写字机</dt>
                             <dd>
-                                <figure style="max-width: 14rem; margin-inline: auto;">
+                                <figure>
                                     <button class="project-image-button" type="button" aria-label="查看自制写字机大图">
                                         <img src="/image/portfolio/small-works/3.webp" alt="笔固定在 3D 打印头旁，笔尖对准平台上的纸张" width="1650" height="2200" loading="lazy" decoding="async">
                                     </button>
@@ -128,7 +131,7 @@
 
                 <section class="project-section" id="pcb" aria-labelledby="pcb-title">
                     <h2 id="pcb-title">图案电路板与灯饰</h2>
-                    <dl class="project-stack">
+                    <dl class="project-stack work-samples">
                         <div>
                             <dt>透明图案卡片</dt>
                             <dd>

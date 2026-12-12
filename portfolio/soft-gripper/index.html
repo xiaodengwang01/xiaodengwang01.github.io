@@ -9,12 +9,12 @@
     <title>柔触智拣｜仿生柔性触手抓取平台 | Xiaodengwang&#39;s Blog</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/home.css?v=9">
+    <link rel="stylesheet" href="/css/home.css?v=12">
     <script src="/js/script.js"></script>
-    <script src="/js/project-images.js" defer></script>
+    <script src="/js/project-images.js?v=2" defer></script>
 </head>
 
-<body>
+<body class="portfolio-page">
     <script>
         // this function is used to check current theme before page loaded.
         (() => {
@@ -39,7 +39,7 @@
         <header>
             <nav class="navbar">
                 <div class="container">
-                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a></div>
+                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a> <a class="portfolio-return" href="/#portfolio">本科作品集</a></div>
                     <div class="menu navbar-right">
                         <input id="switch_default" type="checkbox" class="switch_default">
                         <label for="switch_default" class="toggleBtn" aria-label="切换深色模式"></label>
@@ -50,7 +50,7 @@
                 <div class="container">
                     <div class="navbar-header">
                         <div>
-                            <a href="/">Xiaodengwang&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                            <a href="/">Xiaodengwang&#39;s Blog</a> <a class="portfolio-return" href="/#portfolio">本科作品集</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
                         </div>
                     </div>
                 </div>
@@ -58,53 +58,64 @@
         </header>
         <main class="main">
             <article class="post-wrap project-detail">
-                <a href="/#portfolio">← 本科作品集</a>
-                <h1>柔触智拣｜仿生柔性触手抓取平台</h1>
-                <p>面向仓储异形件分拣场景，我们希望小车能在货架前识别并稳定抓取不规则物品。OpenMV 上的 YOLOv10 识别目标，STM32 控制麦轮底盘对位，双路 FOC
-                    驱动柔性触手配合托架取物。样机在模拟货架前演示了蓝色镂空件的识别、对位和触手收拢。</p>
-                <p class="project-credit"><strong>全国一等奖</strong> · 2025 年全国大学生嵌入式芯片与系统设计竞赛（应用赛道）</p>
+                <div class="project-hero">
+                    <div class="project-intro">
+                        <h1>柔触智拣<span>仿生柔性触手抓取平台</span></h1>
+                        <p>面对形状不规则的货物，小车先识别目标并对准货架，再用柔性触手包住物体，由下方的托架承重。</p>
+                        <p>录像左上角展示目标检测框，主画面记录样机接近货架、对准蓝色镂空件并收拢触手的过程。</p>
+                        <p class="project-credit"><strong>全国一等奖</strong> · 2025 年全国大学生嵌入式芯片与系统设计竞赛（应用赛道）</p>
+                    </div>
+                    <figure id="demo">
+                        <video controls playsinline preload="none" width="960" height="540"
+                            poster="/image/portfolio/soft-gripper/grasp-demo.webp" aria-label="蓝色异形件识别与抓取演示">
+                            <source src="/image/portfolio/soft-gripper/grasp-demo.mp4" type="video/mp4">
+                        </video>
+                        <figcaption>样机演示 · 识别、对位和抓取</figcaption>
+                    </figure>
+                </div>
                 <nav class="project-section-links" aria-label="本页目录">
                     <a href="#stack">技术栈</a>
                     <a href="#design">关键设计</a>
-                    <a href="#demo">演示视频</a>
-                    <a href="#review">问题速答</a>
+                    <a href="#review">问题速答 <span>4</span></a>
                 </nav>
-                <figure>
-                    <button class="project-image-button" type="button" aria-label="查看大图：抓取平台实物">
-                        <img src="/image/portfolio/soft-gripper/1.webp" alt="带有白色柔性触手和麦克纳姆轮的分拣小车，旁边是手机操控界面" width="1213"
-                            height="739" decoding="async">
-                    </button>
-                    <figcaption>整机原型与配套上位机界面</figcaption>
-                </figure>
 
                 <section class="project-section" id="stack" aria-labelledby="stack-title">
                     <h2 id="stack-title">技术栈与系统流程</h2>
                     <p>相机识别目标后，主控结合检测结果和底盘里程计判断何时抓取。小车先对准目标，随后由抓取单元执行取物动作。</p>
                     <dl class="project-stack">
                         <div>
-                            <dt>视觉识别 · OpenMV H7 系列 + YOLOv10</dt>
+                            <dt>视觉识别 <span>OpenMV H7 系列 + YOLOv10</span></dt>
                             <dd>OpenMV H7 系列视觉板采集图像，并在板端运行自训练的 YOLOv10 模型。检测结果包含物体类别和检测框，用于对准目标。</dd>
                         </div>
                         <div>
-                            <dt>底盘运动 · STM32H743</dt>
+                            <dt>底盘运动 <span>STM32H743</span></dt>
                             <dd>自制驱动板控制四个麦克纳姆轮，实现前后移动、横移和原地转向。编码器提供轮速，惯性测量单元（IMU）辅助估计姿态，LVGL 在触屏上展示车体状态。</dd>
                         </div>
                         <div>
-                            <dt>触手执行 · STM32F103 + FOC</dt>
+                            <dt>触手执行 <span>STM32F103 + FOC</span></dt>
                             <dd>双路驱动板用磁场定向控制（FOC）调节两台电机。电机分别牵引两侧的鱼线，让 3D 打印的 TPU 触手弯曲和伸展。</dd>
                         </div>
                         <div>
-                            <dt>远程交互 · NNoM + ESP8266</dt>
+                            <dt>远程交互 <span>NNoM + ESP8266</span></dt>
                             <dd>手持控制器用 NNoM 在 STM32 上运行手势识别模型，也能接收语音指令。手机通过 ESP8266 提供的 Wi-Fi 链路发送指令、查看状态。</dd>
                         </div>
                     </dl>
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：感知、控制与执行模块">
-                            <img src="/image/portfolio/soft-gripper/2.webp" alt="感知、控制与执行模块" width="2200" height="1156"
-                                loading="lazy" decoding="async">
-                        </button>
-                        <figcaption>竞赛演示稿中的系统架构</figcaption>
-                    </figure>
+                    <div class="project-pair">
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：抓取平台实物">
+                                <img src="/image/portfolio/soft-gripper/1.webp" alt="带有白色柔性触手和麦克纳姆轮的分拣小车，旁边是手机操控界面" width="1213"
+                                    height="739" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>整机原型与配套上位机界面</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：感知、控制与执行模块">
+                                <img src="/image/portfolio/soft-gripper/2.webp" alt="感知、控制与执行模块" width="2200" height="1156"
+                                    loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>竞赛演示稿中的系统架构</figcaption>
+                        </figure>
+                    </div>
                 </section>
 
                 <section class="project-section" id="design" aria-labelledby="design-title">
@@ -113,18 +124,6 @@
                     <p>异形件可接触的位置会随外形变化。我们用 TPU 打印出能连续弯曲的「象鼻」，让它收紧时贴合物体轮廓，再用下方的「象牙」托住物体，减少转运时滑落的机会。</p>
                     <h3>用转角和电流反馈调节拉线电机</h3>
                     <p>驱动板通过两颗 AS5600 磁编码器读取电机转角，同时采样相电流。程序用这两组数据算出与力矩相关的电流分量，再根据它与目标值的差调节输出。两侧拉线配合，让触手完成收拢与伸展。</p>
-                </section>
-
-                <section class="project-section" id="demo" aria-labelledby="demo-title">
-                    <h2 id="demo-title">演示视频</h2>
-                    <p>在模拟货架的赛道上，演示选中蓝色镂空件作为目标。左上角画面给出检测框，主画面可以看到小车接近货架、对准物体并卷起触手。</p>
-                    <figure>
-                        <video controls playsinline preload="none" width="960" height="540"
-                            poster="/image/portfolio/soft-gripper/grasp-demo.webp" aria-label="蓝色异形件识别与抓取演示">
-                            <source src="/image/portfolio/soft-gripper/grasp-demo.mp4" type="video/mp4">
-                        </video>
-                        <figcaption>抓取录像</figcaption>
-                    </figure>
                 </section>
 
                 <section class="project-section" id="review" aria-labelledby="review-title">

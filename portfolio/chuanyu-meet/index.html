@@ -8,12 +8,12 @@
     <title>川遇 Meet｜川渝高校社交匹配平台 | Xiaodengwang&#39;s Blog</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/home.css?v=9">
+    <link rel="stylesheet" href="/css/home.css?v=12">
     <script src="/js/script.js"></script>
-    <script src="/js/project-images.js" defer></script>
+    <script src="/js/project-images.js?v=2" defer></script>
 </head>
 
-<body>
+<body class="portfolio-page">
     <script>
         // this function is used to check current theme before page loaded.
         (() => {
@@ -38,7 +38,7 @@
         <header>
             <nav class="navbar">
                 <div class="container">
-                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a></div>
+                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a> <a class="portfolio-return" href="/#portfolio">本科作品集</a></div>
                     <div class="menu navbar-right">
                         <input id="switch_default" type="checkbox" class="switch_default">
                         <label for="switch_default" class="toggleBtn" aria-label="切换深色模式"></label>
@@ -49,7 +49,7 @@
                 <div class="container">
                     <div class="navbar-header">
                         <div>
-                            <a href="/">Xiaodengwang&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                            <a href="/">Xiaodengwang&#39;s Blog</a> <a class="portfolio-return" href="/#portfolio">本科作品集</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
                         </div>
                     </div>
                 </div>
@@ -57,47 +57,69 @@
         </header>
         <main class="main">
             <article class="post-wrap project-detail">
-                <a href="/#portfolio">← 本科作品集</a>
-                <h1>川遇 Meet｜川渝高校社交匹配平台</h1>
-                <p>川遇 Meet 起于川渝高校学生的跨校交友需求，想给学生一个能核验高校身份、匹配同伴并参加线下活动的入口。平台用 FastAPI
-                    串起身份认证、问卷建档和分轮匹配，双方确认后才开放联系方式。平台进一步组织线下音乐会和其他交流活动。平台上线三个月注册用户超 3000 人，覆盖四川省全部 985 和 211
-                    高校。我作为项目发起人独立负责平台定位、问卷与匹配机制设计，并完成网页、活动报名入口和系统开发。</p>
-                <p class="project-credit">
-                    <a href="https://chuanyumeet.com" target="_blank" rel="noopener noreferrer">项目网站 <span
-                            aria-hidden="true">↗</span></a>
-                </p>
+                <div class="project-hero">
+                    <div class="project-intro">
+                        <h1>川遇 Meet<span>川渝高校社交匹配平台</span></h1>
+                        <p>我发起了川遇 Meet，独立负责平台定位、问卷与匹配机制设计，并完成网页、活动报名入口和系统开发。</p>
+                        <p class="project-result">上线三个月，注册用户超过 <strong>3000</strong> 人，覆盖四川省全部 985 和 211 高校。</p>
+                        <p class="project-credit"><a href="https://chuanyumeet.com" target="_blank" rel="noopener noreferrer">项目网站 <span aria-hidden="true">↗</span></a></p>
+                    </div>
+                    <div class="project-slides" id="screenshots" role="group" aria-label="项目界面截图">
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：川遇 Meet 平台首页">
+                                <img src="/image/portfolio/chuanyu-meet/homepage.png" alt="川遇 Meet 首页，显示恋爱匹配、交友模式和高校卡片"
+                                    width="1867" height="889" decoding="async">
+                            </button>
+                            <figcaption>川遇 Meet 平台首页</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：个人中心">
+                                <img src="/image/portfolio/chuanyu-meet/dashboard.png" alt="个人中心的匹配揭晓倒计时、状态卡片和快速入口"
+                                    width="1870" height="904" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>个人中心</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：配对历史">
+                                <img src="/image/portfolio/chuanyu-meet/match-history.png" alt="配对历史中的成功与未匹配记录，成功记录显示匹配度和原因"
+                                    width="1179" height="729" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>配对历史</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：匹配详情">
+                                <img src="/image/portfolio/chuanyu-meet/match-detail.png" alt="匹配详情中的匹配原因、演示对象资料和自我介绍"
+                                    width="1095" height="856" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>匹配详情</figcaption>
+                        </figure>
+                    </div>
+                </div>
                 <nav class="project-section-links" aria-label="本页目录">
                     <a href="#stack">技术栈</a>
                     <a href="#workflow">匹配流程</a>
-                    <a href="#screenshots">界面截图</a>
                     <a href="#events">线下活动</a>
-                    <a href="#review">问题速答</a>
+                    <a href="#review">问题速答 <span>4</span></a>
                 </nav>
-                <figure>
-                    <button class="project-image-button" type="button" aria-label="查看大图：川遇 Meet 平台首页">
-                        <img src="/image/portfolio/chuanyu-meet/homepage.png" alt="川遇 Meet 首页，显示恋爱匹配、交友模式和高校卡片"
-                            width="1867" height="889" decoding="async">
-                    </button>
-                    <figcaption>川遇 Meet 平台首页</figcaption>
-                </figure>
 
                 <section class="project-section" id="stack" aria-labelledby="stack-title">
                     <h2 id="stack-title">技术栈与功能分工</h2>
+                    <p>川渝高校学生核验身份、填写问卷，双方确认后才能交换联系方式。平台也提供线下音乐会等活动的报名入口。</p>
                     <dl class="project-stack">
                         <div>
-                            <dt>网页与业务接口 · FastAPI + Jinja2</dt>
+                            <dt>网页与业务接口 <span>FastAPI + Jinja2</span></dt>
                             <dd>FastAPI 在同一应用里提供网页和 REST 接口。Jinja2 渲染登录、问卷、结果和活动页面，前端 JavaScript 处理表单操作与页面更新。</dd>
                         </div>
                         <div>
-                            <dt>校园身份 · Resend 邮件与学籍核验</dt>
+                            <dt>校园身份 <span>Resend 邮件与学籍核验</span></dt>
                             <dd>后端通过 Resend 向已开放的高校邮箱发送验证码。注册也可以通过学信网在线验证报告核验学籍状态。</dd>
                         </div>
                         <div>
-                            <dt>数据存储 · SQLAlchemy + SQLite</dt>
+                            <dt>数据存储 <span>SQLAlchemy + SQLite</span></dt>
                             <dd>后端用 SQLAlchemy 管理用户、问卷、匹配结果和活动报名。项目默认使用 SQLite，问卷和结果按交友、恋爱两种模式保存。</dd>
                         </div>
                         <div>
-                            <dt>小程序入口 · uni-app + Vue 3</dt>
+                            <dt>小程序入口 <span>uni-app + Vue 3</span></dt>
                             <dd>微信小程序通过 WebView 加载同一套网页，复用问卷和匹配页面。小程序侧还接入了账号绑定和订阅消息授权。</dd>
                         </div>
                     </dl>
@@ -121,37 +143,10 @@
                     </figure>
                 </section>
 
-                <section class="project-section" id="screenshots" aria-labelledby="screenshots-title">
-                    <h2 id="screenshots-title">界面截图</h2>
-                    <div class="project-detail-gallery">
-                        <figure>
-                            <button class="project-image-button" type="button" aria-label="查看大图：个人中心">
-                                <img src="/image/portfolio/chuanyu-meet/dashboard.png" alt="个人中心的匹配揭晓倒计时、状态卡片和快速入口"
-                                    width="1870" height="904" loading="lazy" decoding="async">
-                            </button>
-                            <figcaption>个人中心</figcaption>
-                        </figure>
-                        <figure>
-                            <button class="project-image-button" type="button" aria-label="查看大图：配对历史">
-                                <img src="/image/portfolio/chuanyu-meet/match-history.png" alt="配对历史中的成功与未匹配记录，成功记录显示匹配度和原因"
-                                    width="1179" height="729" loading="lazy" decoding="async">
-                            </button>
-                            <figcaption>配对历史</figcaption>
-                        </figure>
-                        <figure>
-                            <button class="project-image-button" type="button" aria-label="查看大图：匹配详情">
-                                <img src="/image/portfolio/chuanyu-meet/match-detail.png" alt="匹配详情中的匹配原因、演示对象资料和自我介绍"
-                                    width="1095" height="856" loading="lazy" decoding="async">
-                            </button>
-                            <figcaption>匹配详情</figcaption>
-                        </figure>
-                    </div>
-                </section>
-
                 <section class="project-section" id="events" aria-labelledby="events-title">
                     <h2 id="events-title">线下活动与运营</h2>
                     <p>为了让跨校认识有实际见面的机会，平台单独提供了活动报名入口，由后端检查截止时间、名额和重复报名。由各高校站点运营线下交流活动的报名、人员筛选、现场衔接和复盘。</p>
-                    <div class="project-detail-gallery">
+                    <div class="project-pair">
                         <figure>
                             <button class="project-image-button" type="button" aria-label="查看大图：线下音乐活动现场">
                                 <img src="/image/portfolio/chuanyu-meet/3.webp" alt="有川遇海报、话筒和键盘的室外音乐活动现场" width="1687"

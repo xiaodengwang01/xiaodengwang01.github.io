@@ -8,12 +8,13 @@
     <title>掌心云伴｜端云协同多模态桌面陪伴机器人 | Xiaodengwang&#39;s Blog</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/home.css?v=9">
+    <link rel="stylesheet" href="/css/home.css?v=12">
     <script src="/js/script.js"></script>
-    <script src="/js/project-images.js" defer></script>
+    <script src="/js/project-images.js?v=2" defer></script>
+    <script src="/js/project-review.js" defer></script>
 </head>
 
-<body>
+<body class="portfolio-page">
     <script>
         // this function is used to check current theme before page loaded.
         (() => {
@@ -38,7 +39,7 @@
         <header>
             <nav class="navbar">
                 <div class="container">
-                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a></div>
+                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a> <a class="portfolio-return" href="/#portfolio">本科作品集</a></div>
                     <div class="menu navbar-right">
                         <input id="switch_default" type="checkbox" class="switch_default">
                         <label for="switch_default" class="toggleBtn" aria-label="切换深色模式"></label>
@@ -49,7 +50,7 @@
                 <div class="container">
                     <div class="navbar-header">
                         <div>
-                            <a href="/">Xiaodengwang&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                            <a href="/">Xiaodengwang&#39;s Blog</a> <a class="portfolio-return" href="/#portfolio">本科作品集</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
                         </div>
                     </div>
                 </div>
@@ -57,52 +58,63 @@
         </header>
         <main class="main">
             <article class="post-wrap project-detail">
-                <a href="/#portfolio">← 本科作品集</a>
-                <h1>掌心云伴｜端云协同多模态桌面陪伴机器人</h1>
-                <p>我们想做一台桌面陪伴设备，用语音、表情和动作提供日常提醒、回应学习问答。电脑端桌宠调用模型处理语音与图像，编排表情和动作后通过 USB 发给桌面机器人，由 STM32F4
-                    驱动圆屏和舵机。样机录像记录了圆屏表情切换和头部转动。</p>
+                <div class="project-hero">
+                    <div class="project-intro">
+                        <h1>掌心云伴<span>端云协同多模态桌面陪伴机器人</span></h1>
+                        <p>为日常提醒和学习问答设计的桌面机器人。电脑端桌宠处理语音和图像，把回复编排成表情和动作，再通过 USB 发给机器人。</p>
+                        <p>目前样机可以转动头部、切换圆屏表情。</p>
+                    </div>
+                    <figure id="demo">
+                        <video controls playsinline preload="none" width="360" height="640"
+                            poster="/image/portfolio/palm-companion/prototype-demo.webp" aria-label="桌面机器人头部动作与圆屏表情演示">
+                            <source src="/image/portfolio/palm-companion/prototype-demo.mp4" type="video/mp4">
+                        </video>
+                        <figcaption>实物演示 · 转头与表情切换</figcaption>
+                    </figure>
+                </div>
                 <nav class="project-section-links" aria-label="本页目录">
                     <a href="#stack">技术栈</a>
                     <a href="#workflow">交互流程</a>
-                    <a href="#demo">实物演示</a>
-                    <a href="#review">问题速答</a>
+                    <a href="#review">问题速答 <span>20</span></a>
                 </nav>
-                <figure>
-                    <button class="project-image-button" type="button" aria-label="查看大图：机器人外观与使用场景">
-                        <img src="/image/portfolio/palm-companion/1.webp" alt="白色圆屏机器人，以及习惯提醒、学习辅助和娱乐互动的场景示意"
-                            width="1146" height="571" decoding="async">
-                    </button>
-                    <figcaption>竞赛方案中的机器人外观与应用场景</figcaption>
-                </figure>
 
                 <section class="project-section" id="stack" aria-labelledby="stack-title">
                     <h2 id="stack-title">技术栈与端云分工</h2>
                     <dl class="project-stack">
                         <div>
-                            <dt>桌宠软件 · 模型 API 与语音交互</dt>
+                            <dt><a href="#interview-voice" title="查看桌宠软件相关面试题">桌宠软件 <span>模型 API 与语音交互</span></a></dt>
                             <dd>电脑端桌宠提供角色、对话和定时提醒界面。交互方案用语音识别将讲话转为文字，调用模型接口生成回复，再通过语音合成播报。</dd>
                         </div>
                         <div>
-                            <dt>动作编排 · 关键帧与 SDK</dt>
+                            <dt><a href="#interview-motion" title="查看动作编排相关面试题">动作编排 <span>关键帧与 SDK</span></a></dt>
                             <dd>在上位机时间轴上编辑关节姿态和屏幕画面，播放时对相邻姿态做插值，让动作平滑衔接。SDK 将屏幕画面和关节指令发给机器人。</dd>
                         </div>
                         <div>
-                            <dt>机器人端 · STM32F4 与 USB CDC</dt>
+                            <dt><a href="#interview-device" title="查看机器人端相关面试题">机器人端 <span>STM32F4 与 USB CDC</span></a></dt>
                             <dd>机器人采用电影经典桌宠的外观设计。STM32F4 控制圆形 LCD 和六个舵机，电脑通过 USB 供电并与机器人通信。</dd>
                         </div>
                         <div>
-                            <dt>云服务方案 · 云手机与移动云盘</dt>
+                            <dt><a href="#interview-cloud" title="查看云服务方案相关面试题">云服务方案 <span>云手机与移动云盘</span></a></dt>
                             <dd>云手机用于承载模型推理，移动云盘用于归档互动片段。方案设想给片段加上标签，便于按内容检索。</dd>
                         </div>
                     </dl>
-                    <figure>
-                        <button class="project-image-button" type="button" aria-label="查看大图：端云协同架构">
-                            <img src="/image/portfolio/palm-companion/2.webp"
-                                alt="端云方案图。语音和视觉输入经过轻量预处理后上送，模型生成回应，再下发给桌宠和机器人执行" width="1135" height="592"
-                                loading="lazy" decoding="async">
-                        </button>
-                        <figcaption>竞赛方案中的端云协同架构</figcaption>
-                    </figure>
+                    <div class="project-pair">
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：机器人外观与使用场景">
+                                <img src="/image/portfolio/palm-companion/1.webp" alt="白色圆屏机器人，以及习惯提醒、学习辅助和娱乐互动的场景示意"
+                                    width="1146" height="571" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>竞赛方案中的机器人外观与应用场景</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：端云协同架构">
+                                <img src="/image/portfolio/palm-companion/2.webp"
+                                    alt="端云方案图。语音和视觉输入经过轻量预处理后上送，模型生成回应，再下发给桌宠和机器人执行" width="1135" height="592"
+                                    loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>竞赛方案中的端云协同架构</figcaption>
+                        </figure>
+                    </div>
                 </section>
 
                 <section class="project-section" id="workflow" aria-labelledby="workflow-title">
@@ -114,37 +126,190 @@
                     </ol>
                 </section>
 
-                <section class="project-section" id="demo" aria-labelledby="demo-title">
-                    <h2 id="demo-title">实物演示</h2>
-                    <p>录像展示了机器人头部转向和圆屏表情切换，直接看到同一套硬件怎样呈现不同反馈。</p>
-                    <figure>
-                        <video controls playsinline preload="none" width="360" height="640"
-                            style="aspect-ratio: 9 / 16; max-width: 18rem; margin-inline: auto;"
-                            poster="/image/portfolio/palm-companion/prototype-demo.webp" aria-label="桌面机器人头部动作与圆屏表情演示">
-                            <source src="/image/portfolio/palm-companion/prototype-demo.mp4" type="video/mp4">
-                        </video>
-                        <figcaption>演示视频</figcaption>
-                    </figure>
-                </section>
+                <section class="project-section interview-review" id="review" aria-labelledby="review-title">
+                    <h2 id="review-title">AI Agent 技术面试</h2>
+                    <div class="review-intro">
+                        <p><strong>面试官</strong> 我把作业举到掌心云伴的镜头前，说“这道分数题只提示第一步，别告诉我答案”。等了两秒，它还没开口。我翻了一页，又说“等等，换这道。晚上七点提醒我复习这道题”。</p>
+                        <p>样机已能转头、切换表情。以下 20 轮模拟面试讨论下一版的设计，耗时均为假设值。</p>
+                    </div>
+                    <nav class="review-directory" aria-label="面试主题">
+                        <a href="#interview-voice">桌宠与语音</a>
+                        <a href="#interview-api">API 并发与延时</a>
+                        <a href="#interview-motion">动作编排</a>
+                        <a href="#interview-device">机器人端</a>
+                        <a href="#interview-cloud">云服务与蒸馏</a>
+                    </nav>
+                    <div class="review-questions">
+                        <h3 id="interview-voice">桌宠软件 · 模型 API 与语音交互</h3>
+                        <details class="project-disclosure" open>
+                            <summary><span><strong>01</strong> 从拍题到开口，云、边、端各做什么？</span> <small>云边端协同</small></summary>
+                            <p><strong>我</strong> 桌上的电脑就是边缘节点。我会把 Agent 放在这里，由它决定何时拍题、何时追问。云端模型负责读题、生成提示。电脑再合成语音，编排表情和动作，通过 USB 把画面和关节指令发给机器人。机器人端的 STM32F4 负责刷新圆屏、驱动舵机。</p>
+                            <details>
+                                <summary><strong>追问</strong> 如果我的手指挡住了分母，Agent 还会往下讲吗？</summary>
+                                <p><strong>我</strong> 读图工具一旦标出分母看不清，Agent 就先请你移开手指，重新拍一张。等它确认题目完整，再按“只提示第一步”的要求回答。</p>
+                            </details>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary><span><strong>02</strong> 换个桌宠角色，它还记得我只要提示吗？</span> <small>对话状态</small></summary>
+                            <p><strong>我</strong> 我会把角色和解题进度分开存。角色决定说话的语气和音色，当前对话记录题目编号、已经讲到哪一步和你提的要求。切换角色时，桌宠用新角色的口吻继续讲同一道题。</p>
+                            <details>
+                                <summary><strong>追问</strong> 那我说“换这道”，还要保留哪些信息？</summary>
+                                <p><strong>我</strong> 这次要换掉题图和解题进度。你刚说过“只提示第一步”，我会先问一句“新题也只给提示吗？”等你确认后，再把要求和新题一起交给模型 API。</p>
+                            </details>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary><span><strong>03</strong> 对话框里已经有字了，为什么还不开口？</span> <small>语音交互</small></summary>
+                            <p><strong>我</strong> 桌宠先把语音识别的结果交给模型，模型陆续返回的文字可以先显示。播报要等到意思完整。比如先收到“1/3”，下一个字符可能是“0”。如果马上念成“三分之一”，后面就改不回来了。</p>
+                            <details>
+                                <summary><strong>追问</strong> 两句话同时去合成语音，第二句先回来呢？</summary>
+                                <p><strong>我</strong> 分句时就给每段标上轮次编号和句子序号。第二段音频先到就暂存，等第一段播完再接上。你中途换题，上一轮没播完的内容就停掉。</p>
+                            </details>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary><span><strong>04</strong> 它说“七点提醒你”，任务就建好了吗？</span> <small>定时提醒</small></summary>
+                            <p><strong>我</strong> 要看桌宠的提醒列表。模型从对话里提取“今晚七点”和“复习第二道题”，桌宠核对题目编号，把时间和任务写入本地。拿到任务编号后，才在对话框里确认，并显示可以修改的提醒。</p>
+                            <details>
+                                <summary><strong>追问</strong> 我关掉电脑，七点还会响吗？</summary>
+                                <p><strong>我</strong> 这版设计由电脑端桌宠计时，关机后没法准点播报。我会在设置时写清这个限制，下次启动时再列出错过的提醒。</p>
+                            </details>
+                        </details>
 
-                <section class="project-section" id="review" aria-labelledby="review-title">
-                    <h2 id="review-title">问题速答</h2>
-                    <details class="project-disclosure">
-                        <summary>为什么把模型调用和舵机控制放在不同端？</summary>
-                        <p>模型服务要理解输入并组织回应，上位机把回应变成可播放的语音、画面和动作序列。STM32 专注于执行关节指令和刷新圆屏。只要动作接口保持一致，换模型服务时可以继续使用同一套硬件。</p>
-                    </details>
-                    <details class="project-disclosure">
-                        <summary>动作时间轴里的关键帧和插值分别做什么？</summary>
-                        <p>关键帧记录某个时刻的关节姿态，也可以关联一段表情动画。插值为相邻姿态计算中间角度，让舵机逐步过渡，屏幕和动作按同一条时间轴播放。</p>
-                    </details>
-                    <details class="project-disclosure">
-                        <summary>USB CDC 和 SDK 各负责哪一层？</summary>
-                        <p>在 ElectronBot 底座上，USB CDC 用于让设备被电脑识别并建立通信。SDK 封装了画面发送和关节控制接口，桌宠应用可以直接安排显示内容和动作。</p>
-                    </details>
-                    <details class="project-disclosure">
-                        <summary>用户觉得回应慢，怎样定位耗时？</summary>
-                        <p>分别记录用户说完、语音识别结束、模型给出首段回复、语音开始播放和机器人开始动作的时间。在同一条件下重复测量，找出占时最长的环节。</p>
-                    </details>
+                        <h3 id="interview-api">API 并发与传输延时</h3>
+                        <details class="project-disclosure">
+                            <summary><span><strong>05</strong> 哪些 API 可以同时调，哪一步必须等？</span> <small>API 并发</small></summary>
+                            <p><strong>我</strong> 第一次拍题，语音识别和读图互不依赖，我会给两个请求标上相同的轮次编号，同时发出。题图里有算式，语音里才有“只提示第一步”的要求。等同一轮的两路结果到齐，再请模型生成提示，拿到完整的第一句就开始合成语音。</p>
+                            <details>
+                                <summary><strong>追问</strong> 如果把语音识别再加快 200 毫秒，机器人就能早开口 200 毫秒吗？</summary>
+                                <p><strong>我</strong> 假设语音识别用 300 毫秒，读图用 500 毫秒，串行要等 800 毫秒，同时开始只需等 500 毫秒。即使语音识别缩到 100 毫秒，仍要等读图。此时我会先查图片上传和识别各用了多久。</p>
+                            </details>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary><span><strong>06</strong> 我已经换题了，上一题的回复才到，怎么办？</span> <small>打断与乱序</small></summary>
+                            <p><strong>我</strong> 一听到你开口，电脑先暂停播报。确认换题后，先更新轮次编号，再取消旧请求，清掉待播的语音和动作。即使旧请求没能取消，接收结果和开始播放前也会各核对一次轮次，丢弃过期回复。</p>
+                            <details>
+                                <summary><strong>追问</strong> 那已经做了一半的点头动作呢？</summary>
+                                <p><strong>我</strong> 清空队列只能拦住还没发出的指令。我会把最近一次下发的关节角度作为起点，把聆听姿态设为下一个关键帧，在两者之间做插值，让机器人平滑地抬起头。</p>
+                            </details>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary><span><strong>07</strong> 全班一起拍题，怎么避免把接口挤满？</span> <small>并发控制</small></summary>
+                            <p><strong>我</strong> 如果多台设备共用一份 API 配额，我会在服务端分别限制读图、转写和解题的并发数，再按配额控制每分钟的请求量。队列也要设上限，轮到某个请求时，先检查用户有没有换题、请求有没有超时。</p>
+                            <details>
+                                <summary><strong>追问</strong> 并发上限怎么定？</summary>
+                                <p><strong>我</strong> 用同一批录音和题图逐档增加并发，记录每秒成功处理的题数、限流比例和首音延时。把每次从说完到听见第一个字的时间从短到长排列，排在 95% 位置的就是 P95。如果每秒处理的题数几乎不涨，P95 却明显增加，我会退回前一档。</p>
+                            </details>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary><span><strong>08</strong> 刚才等了两秒，怎么判断慢在网络还是模型？</span> <small>传输延时</small></summary>
+                            <p><strong>我</strong> 从你说完话开始，电脑依次记录请求进出队列、上传结束、收到首段文字、收到首段音频和实际开播的时刻。我会用请求编号对照云端的排队和推理耗时。如果文字早就到了，声音却迟迟没出来，就该查语音合成和播放缓冲。</p>
+                            <details>
+                                <summary><strong>追问</strong> 第三方模型不给你看服务端日志呢？</summary>
+                                <p><strong>我</strong> 从发出请求到收到回复，这段时间里还包含云端计算。我会固定题图和模型，只改变上行带宽，反复测量。如果上传快了，开口时间却没变，就回头看那一轮是不是还在等语音识别。</p>
+                            </details>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary><span><strong>09</strong> 上行带宽只有 4 Mbps，压缩题图能省多久？</span> <small>弱网优化</small></summary>
+                            <p><strong>我</strong> 只算数据传输，1 MB 的图有 8 兆比特，上传约需 2 秒。电脑先裁掉桌面背景，把图片缩到 250 KB，上传约需 0.5 秒。实际能早多久开口，还要算上裁图、编码和同时进行的语音识别。</p>
+                            <details>
+                                <summary><strong>追问</strong> 那就继续压到 50 KB？</summary>
+                                <p><strong>我</strong> 压掉一个负号，整道题就变了。我会挑带负号、分数线和上标的题，在不同压缩档位下逐题核对，同时比较整题识别正确率、重拍率和首音延时。</p>
+                            </details>
+                        </details>
+
+                        <h3 id="interview-motion">动作编排 · 关键帧与 SDK</h3>
+                        <details class="project-disclosure">
+                            <summary><span><strong>10</strong> 让它笑着点个头，你会在时间轴上画几帧？</span> <small>关键帧插值</small></summary>
+                            <p><strong>我</strong> 在上位机上先设三个关键帧。开始时平视，200 毫秒时低头 12 度并切到笑脸，400 毫秒时回到平视。中间角度由电脑计算。按线性插值，100 毫秒时就该低头 6 度。</p>
+                            <details>
+                                <summary><strong>追问</strong> 到了最低点突然往回抬，看起来会不会很生硬？</summary>
+                                <p><strong>我</strong> 会。匀速低头再匀速抬头，换向时速度突变。我会让每一段都缓慢起步、逐渐加速，接近关键帧时再减速，用慢放录像看转折处还有没有停顿或抖动。</p>
+                            </details>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary><span><strong>11</strong> 模型说“点头”，SDK 实际要发什么？</span> <small>动作接口</small></summary>
+                            <p><strong>我</strong> 外形参考了电影里的桌宠，动作得按六个舵机的活动范围来编排。我会让模型只选预设动作。桌宠按动作名找到时间轴，逐帧算出关节目标角度，取出对应的表情画面，再调用 SDK 发送画面和关节指令。</p>
+                            <details>
+                                <summary><strong>追问</strong> 我想让它说到“看分母”时才点头，换了语速怎么办？</summary>
+                                <p><strong>我</strong> 我会把“看分母”放在一段语音的开头，用这段音频实际开始播放的时刻启动动作。前一句说得快慢，就不会改变点头和这三个字的相对位置。</p>
+                            </details>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary><span><strong>12</strong> 机器人点头比声音晚半拍，是 USB 慢吗？</span> <small>动作同步</small></summary>
+                            <p><strong>我</strong> 先在本地反复播放同一段录音和预设动作，排除云端波动。电脑记录音频开播和 SDK 下发指令的时刻。我再对着录像的音轨逐帧找出点头开始的画面，量出用户实际感受到的偏差。</p>
+                            <details>
+                                <summary><strong>追问</strong> SDK 显示发送成功，就能排除 USB 吗？</summary>
+                                <p><strong>我</strong> 还不能。我会给指令加序号，让 STM32F4 收到后通过 USB CDC 回传同一序号。电脑可以量出收发往返时间。回执很快、头却动得晚，就继续查设备执行和舵机响应。</p>
+                            </details>
+                        </details>
+
+                        <h3 id="interview-device">机器人端 · STM32F4 与 USB CDC</h3>
+                        <details class="project-disclosure">
+                            <summary><span><strong>13</strong> 圆屏正在换表情，六个舵机会跟着卡吗？</span> <small>设备调度</small></summary>
+                            <p><strong>我</strong> 如果每次都等整张图画完才处理关节指令，就可能卡。我会让 STM32F4 按固定周期更新六个舵机的目标角度，把圆形 LCD 的画面分块刷新，给关节控制留出时间。</p>
+                            <details>
+                                <summary><strong>追问</strong> 怎么验证是刷屏影响了动作？</summary>
+                                <p><strong>我</strong> 用同一组提前存好的关节指令，分别让圆屏保持静止和连续换图。记录相邻两次更新关节的时间间隔，特别看最长的一次。这样能排除电脑发指令忽快忽慢的影响。</p>
+                            </details>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary><span><strong>14</strong> USB CDC 只收到半条指令，能先动吗？</span> <small>通信协议</small></summary>
+                            <p><strong>我</strong> 要等整条收齐。我会在每条消息里写明类型、序号和数据长度，末尾加校验。STM32F4 先暂存收到的字节。只有关节指令收齐、校验通过，才一起更新六个关节的目标角度。</p>
+                            <details>
+                                <summary><strong>追问</strong> 如果一次收到了两条半呢？</summary>
+                                <p><strong>我</strong> 先按长度依次取出两条完整消息，留下最后半条等下次接收。测试时会把同一串数据从不同位置拆开送入，检查最终解析出的消息顺序和内容是否一致。</p>
+                            </details>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary><span><strong>15</strong> 屏幕还亮着，电脑为什么控制不了它？</span> <small>USB 供电</small></summary>
+                            <p><strong>我</strong> 电脑通过同一根 USB 线供电和通信。亮屏只能说明屏幕有电。我会先看电脑有没有识别出 USB CDC 串口，再发一条带序号的查询，确认桌宠能收到这台机器人的回执。</p>
+                            <details>
+                                <summary><strong>追问</strong> 如果只在几个舵机一起动时掉线呢？</summary>
+                                <p><strong>我</strong> 先固定表情画面，分别让一个和多个舵机动作，同时记录供电电压、控制器重启和电脑断连的时间。如果每次掉线前都出现电压下跌，紧接着控制器重启，我会优先查供电。</p>
+                            </details>
+                        </details>
+
+                        <h3 id="interview-cloud">云服务方案 · 云手机与移动云盘</h3>
+                        <details class="project-disclosure">
+                            <summary><span><strong>16</strong> 已经有模型 API，为什么还要云手机？</span> <small>推理部署</small></summary>
+                            <p><strong>我</strong> API 约定桌宠怎么提交题目、拿回提示。云手机是竞赛方案里运行模型的地方。要验证这条路，我会先在云手机上加载目标模型，让桌宠通过 API 发一道题，再对照云手机上的推理记录和返回结果。</p>
+                            <details>
+                                <summary><strong>追问</strong> 如果云手机只是把请求转发给别家的模型呢？</summary>
+                                <p><strong>我</strong> 那推理仍然发生在第三方。我会用同一批题比较直连和转发的首字延时、失败率。若转发只多了一次网络往返，就让桌宠直接调模型服务。</p>
+                            </details>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary><span><strong>17</strong> 你会把云端模型的哪项能力蒸馏到电脑上？</span> <small>知识蒸馏</small></summary>
+                            <p><strong>我</strong> 先让小模型学会判断要不要重新拍题。听到“换这道”，就取新图。听到“换个讲法”，就沿用已经读过的题目。这样电脑能先决定要不要上传图片，复杂的解题仍交给云端。</p>
+                            <details>
+                                <summary><strong>追问</strong> 你刚才还说读图和转写要并行，现在为什么又要等转写？</summary>
+                                <p><strong>我</strong> 第一次拍题肯定要看图，并行能省时间。追问时已经有了原题，先判断就可能省掉整次上传。代价是你真要换题时得多等一段时间，所以我会分开测这两类请求的首音延时和上传量。</p>
+                            </details>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary><span><strong>18</strong> 怎么教小模型分清“换题”和“换个讲法”？</span> <small>监督微调</small></summary>
+                            <p><strong>我</strong> 我会让云端大模型当老师，根据上一轮对话、题图状态和用户原话，示范该选“重新取图”“沿用原题”还是“先问清楚”。比如“先别换题，换个办法讲”就该标为“沿用原题”。人工复核这些示范后，用同样的输入和对应动作对小模型做监督微调。</p>
+                            <details>
+                                <summary><strong>追问</strong> 写几条关键词规则也能做，怎么证明值得训练？</summary>
+                                <p><strong>我</strong> 先按说话人划分训练集和测试集，再用同一批没见过的对话比较关键词规则、微调前后的小模型和云端大模型。我会重点看误换题率、漏换题率、每轮云端调用次数和首音延时。少调一次 API，却把你还想听的题丢了，这笔账就不划算。</p>
+                            </details>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary><span><strong>19</strong> 我想留着这段讲解，什么时候传到移动云盘？</span> <small>片段归档</small></summary>
+                            <p><strong>我</strong> 你点“保存这段”时，桌宠给片段分配编号，关联到当前题目，再放到后台上传。云盘确认后，桌宠记下文件位置。如果上传超时，界面会提示“待确认”，我会先按片段编号查一遍，避免重复上传。</p>
+                            <details>
+                                <summary><strong>追问</strong> 我马上又拍了一道题，两次上传会抢带宽吗？</summary>
+                                <p><strong>我</strong> 会，尤其在上行带宽有限时。我会优先发送新题图，限制后台归档的上传速度。再用同一张题图分别在归档开启和暂停时测试，看首音延时增加了多少。</p>
+                            </details>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary><span><strong>20</strong> 到了七点，怎么找回我说的“这道题”？</span> <small>标签检索</small></summary>
+                            <p><strong>我</strong> 设置提醒时就记下了第二道题的编号。七点触发提醒，桌宠用这个编号查出题图和已保存的讲解片段，再从移动云盘取回片段。后来又拍了几道题，也不会把提醒指向最后一张图。</p>
+                            <details>
+                                <summary><strong>追问</strong> 要是我只记得“今天下午讲过一道通分题”呢？</summary>
+                                <p><strong>我</strong> 归档时，我会在桌宠里给片段记上时间、科目和知识点标签。先按“今天下午”筛选，再找带“分数”“通分”标签的片段。若有两条都符合，就并排显示题图和讲解开头，让你认出那一道。</p>
+                            </details>
+                        </details>
+                    </div>
                 </section>
             </article>
         </main>

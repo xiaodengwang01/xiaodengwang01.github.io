@@ -8,12 +8,13 @@
     <title>Velora｜本地数字人对话 | Xiaodengwang&#39;s Blog</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/home.css?v=9">
+    <link rel="stylesheet" href="/css/home.css?v=12">
     <script src="/js/script.js"></script>
-    <script src="/js/project-images.js" defer></script>
+    <script src="/js/project-images.js?v=2" defer></script>
+    <script src="/js/project-review.js" defer></script>
 </head>
 
-<body>
+<body class="portfolio-page">
     <script>
         // this function is used to check current theme before page loaded.
         (() => {
@@ -38,7 +39,7 @@
         <header>
             <nav class="navbar">
                 <div class="container">
-                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a></div>
+                    <div class="navbar-header header-logo"><a href="/">Xiaodengwang&#39;s Blog</a> <a class="portfolio-return" href="/#portfolio">本科作品集</a></div>
                     <div class="menu navbar-right">
                         <input id="switch_default" type="checkbox" class="switch_default">
                         <label for="switch_default" class="toggleBtn" aria-label="切换深色模式"></label>
@@ -49,7 +50,7 @@
                 <div class="container">
                     <div class="navbar-header">
                         <div>
-                            <a href="/">Xiaodengwang&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                            <a href="/">Xiaodengwang&#39;s Blog</a> <a class="portfolio-return" href="/#portfolio">本科作品集</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
                         </div>
                     </div>
                 </div>
@@ -57,42 +58,59 @@
         </header>
         <main class="main">
             <article class="post-wrap project-detail">
-                <a href="/#portfolio">← 本科作品集</a>
-                <h1>Velora｜本地数字人对话</h1>
-                <p>Velora 是一款面向开发者的本地数字人原型，起于工作和休息时的桌面陪伴需求。界面用 Vue 3 和 TypeScript
-                    开发，角色随对话状态切换画面，本地代理负责调用模型并转发流式回复。目前支持场景切换、聊天和信箱，会话与记忆保存在浏览器。项目还通过 MCP
-                    开放工具接口，开发者可以按需读写角色记忆、设置邮件提醒，也可以让数字人与电脑外设联动。</p>
+                <div class="project-hero">
+                    <div class="project-intro">
+                        <h1>Velora<span>本地数字人对话</span></h1>
+                        <p>工作时让数字人陪在桌面上，休息时可以聊天、收信。界面用 Vue 3 和 TypeScript 开发，角色会随对话状态切换表情。</p>
+                        <p>会话与记忆保存在浏览器里。开发者可通过 MCP 读写角色记忆、设置邮件提醒或联动电脑外设。</p>
+                    </div>
+                    <div class="project-slides" id="screens" role="group" aria-label="项目界面截图">
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：数字人与对话面板">
+                                <img src="/image/portfolio/velora/1.webp" alt="Velora 对话模式截图，左边是角色画面，右边是文字输入与历史会话入口"
+                                    width="1885" height="898" decoding="async">
+                            </button>
+                            <figcaption>对话模式下的角色画面与聊天面板</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：首次进入时的资料引导">
+                                <img src="/image/portfolio/velora/2.webp" alt="Velora 首次进入时的欢迎页，用户可以开始填写资料或暂时跳过"
+                                    width="1857" height="883" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>首次进入时的资料引导</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="project-image-button" type="button" aria-label="查看大图：工作陪伴与环境音设置">
+                                <img src="/image/portfolio/velora/3.webp" alt="工作陪伴模式截图，画面中有场景切换、背景音乐与音量控件" width="1881"
+                                    height="886" loading="lazy" decoding="async">
+                            </button>
+                            <figcaption>工作陪伴场景与背景音控制</figcaption>
+                        </figure>
+                    </div>
+                </div>
                 <nav class="project-section-links" aria-label="本页目录">
                     <a href="#stack">技术栈</a>
                     <a href="#workflow">对话流程</a>
-                    <a href="#screens">界面示例</a>
-                    <a href="#review">问题速答</a>
+                    <a href="#review">问题速答 <span>26</span></a>
                 </nav>
-                <figure>
-                    <button class="project-image-button" type="button" aria-label="查看大图：数字人与对话面板">
-                        <img src="/image/portfolio/velora/1.webp" alt="Velora 对话模式截图，左边是角色画面，右边是文字输入与历史会话入口"
-                            width="1885" height="898" decoding="async">
-                    </button>
-                    <figcaption>对话模式下的角色画面与聊天面板</figcaption>
-                </figure>
 
                 <section class="project-section" id="stack" aria-labelledby="stack-title">
                     <h2 id="stack-title">技术栈与功能分工</h2>
                     <dl class="project-stack">
                         <div>
-                            <dt>应用界面 · Vue 3 + TypeScript</dt>
+                            <dt><a href="#ui" title="查看应用界面相关面试题">应用界面 <span>Vue 3 + TypeScript</span></a></dt>
                             <dd>Vue Router 管理陪伴、信箱、资料与设置页面。聊天、记忆和角色状态由独立的 Vue 组合式函数管理，页面组件根据状态更新。</dd>
                         </div>
                         <div>
-                            <dt>角色呈现 · HTML 视频与状态切换</dt>
+                            <dt><a href="#avatar" title="查看角色呈现相关面试题">角色呈现 <span>HTML 视频与状态切换</span></a></dt>
                             <dd>陪伴场景和思考、回应等状态使用预制视频。两个视频元素交替播放，等下一段可以播放后再切换画面。</dd>
                         </div>
                         <div>
-                            <dt>模型接入 · Vite 本地代理</dt>
+                            <dt><a href="#proxy" title="查看模型接入相关面试题">模型接入 <span>Vite 本地代理</span></a></dt>
                             <dd>开发和预览时，同源 Node.js 中间件负责转发聊天、信箱回信和录音转写请求。模型地址与密钥由本地服务读取。</dd>
                         </div>
                         <div>
-                            <dt>资料与记忆 · localStorage</dt>
+                            <dt><a href="#memory" title="查看资料与记忆相关面试题">资料与记忆 <span>localStorage</span></a></dt>
                             <dd>浏览器保存用户资料、历史会话、信件和记忆。用户可以在资料页添加、编辑或删除记忆，也可以维护一段近期摘要。</dd>
                         </div>
                     </dl>
@@ -109,44 +127,266 @@
                     <p>信箱使用独立的回信接口，一次生成完整回信，并保留待回复、失败和未读等状态。生成失败时可以从原信重试。</p>
                 </section>
 
-                <section class="project-section" id="screens" aria-labelledby="screens-title">
-                    <h2 id="screens-title">界面示例</h2>
-                    <div class="project-detail-gallery">
-                        <figure>
-                            <button class="project-image-button" type="button" aria-label="查看大图：首次进入时的资料引导">
-                                <img src="/image/portfolio/velora/2.webp" alt="Velora 首次进入时的欢迎页，用户可以开始填写资料或暂时跳过"
-                                    width="1857" height="883" loading="lazy" decoding="async">
-                            </button>
-                            <figcaption>首次进入时的资料引导</figcaption>
-                        </figure>
-                        <figure>
-                            <button class="project-image-button" type="button" aria-label="查看大图：工作陪伴与环境音设置">
-                                <img src="/image/portfolio/velora/3.webp" alt="工作陪伴模式截图，画面中有场景切换、背景音乐与音量控件" width="1881"
-                                    height="886" loading="lazy" decoding="async">
-                            </button>
-                            <figcaption>工作陪伴场景与背景音控制</figcaption>
-                        </figure>
+                <section class="project-section interview-review" id="review" aria-labelledby="review-title">
+                    <h2 id="review-title">AI Agent 技术面试</h2>
+                    <div class="review-intro">
+                        <p><strong>面试官</strong> 上周练答辩时，我和 Velora 约好一次只问一题。今天我新开会话，按下麦克风。</p>
+                        <p>“Velora，按老规矩陪我练答辩。今晚九点，发邮件提醒我收工。”</p>
+                        <p>「项目实现」讲当前做法，「设计题」讲我会怎样扩展和验证。</p>
                     </div>
-                </section>
+                    <nav class="review-directory" aria-label="面试主题">
+                        <a href="#agent">Agent 决策</a>
+                        <a href="#ui">Vue 3 界面</a>
+                        <a href="#voice">实时对话</a>
+                        <a href="#proxy">Vite 代理</a>
+                        <a href="#avatar">数字人驱动</a>
+                        <a href="#memory">记忆库与检索</a>
+                        <a href="#tools">MCP 工具</a>
+                    </nav>
+                    <div class="review-questions">
+                        <h3 id="agent"><span>01</span> Agent 如何分配任务</h3>
+                        <details class="project-disclosure" open>
+                            <summary>这句话里，哪些事交给模型，哪些由程序决定？ <small class="implemented">项目实现</small></summary>
+                            <p><strong>我</strong> 出题和追问交给模型。我把选出的记忆和本轮消息一起发给它，说明“老规矩”是什么。程序根据对话进度切换角色动作。九点的邮件提醒，要等工具确认创建成功才能答复用户。</p>
+                            <details>
+                                <summary><strong>追问</strong> 能读记忆、能调工具，就算自主 Agent 了吗？</summary>
+                                <p><strong>我</strong> 关键看谁决定下一步。Velora 用固定工作流（Workflow）组装上下文、请求模型、更新角色。如果让模型根据查到的记忆决定直接出题、继续查询或请用户澄清，它就参与了这一步的决策。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://www.anthropic.com/research/building-effective-agents">工作流与智能体</a></p>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary>用 ReAct 处理“老规矩”，查到两条相反的约定怎么办？ <small>设计题</small></summary>
+                            <p><strong>我</strong> ReAct 把推理和行动交替起来，让模型根据每次行动得到的结果调整下一步。假设读到“一次一题”和“三题一组”，我会先看两条记录适用的场景。如果后者只适用于模拟笔试，今天练答辩就按前者出题。</p>
+                            <details>
+                                <summary><strong>追问</strong> 两条都写着“答辩”，还要继续查吗？</summary>
+                                <p><strong>我</strong> 这时要有停止条件。两条都有效，而且没有哪条明确取代另一条，重复查询也得不到新证据。我会直接问“今天一题一答，还是先给你三题？”用户只说“今天”时，这个选择只在本轮生效。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://arxiv.org/abs/2210.03629">ReAct 的行动与反馈</a></p>
+                        </details>
 
-                <section class="project-section" id="review" aria-labelledby="review-title">
-                    <h2 id="review-title">问题速答</h2>
-                    <details class="project-disclosure">
-                        <summary>本地代理为什么要重新组织模型的流式回复？</summary>
-                        <p>上游用 SSE 分段发送内容。代理把它解析成统一的文字、表情和结束事件，再按行发给浏览器。前端可以追加文字并单独更新角色状态。网络分段不一定落在换行处，两端都要暂存未读完的一行。</p>
-                    </details>
-                    <details class="project-disclosure">
-                        <summary>浏览器保存的历史和模型实际看到的上下文有什么区别？</summary>
-                        <p>浏览器按会话保存历史，便于回看。聊天请求取当前会话最近 12 条消息，再加上用户资料、近期摘要和最多 20 条记忆。选入上下文的数据会通过本地代理发送给配置的模型服务。</p>
-                    </details>
-                    <details class="project-disclosure">
-                        <summary>为什么在同一舞台放两个视频元素？</summary>
-                        <p>一个显示当前画面，另一个负责加载下一段。新片段具备播放条件后，才把它切为可见画面。加载或播放失败时，系统可以回到可播放的场景片段。</p>
-                    </details>
-                    <details class="project-disclosure">
-                        <summary>为什么把文字和表情做成两个事件？</summary>
-                        <p>文字片段到达后就能显示。代理先识别回复中的表情标记，再把它作为单独事件交给角色状态管理。回复正常结束时才决定是否播放笑意动画，出错后则返回等待输入的状态。</p>
-                    </details>
+                        <h3 id="ui"><span>02</span> 应用界面 · Vue 3 + TypeScript</h3>
+                        <details class="project-disclosure">
+                            <summary>从陪伴切到信箱，谁负责记住刚才聊到哪儿？ <small class="implemented">项目实现</small></summary>
+                            <p><strong>我</strong> Vue Router 管理陪伴、信箱、资料和设置四个页面。聊天、记忆和角色状态分别由 Vue 3 的组合式函数（Composable）管理。聊天收到正文就更新消息，角色收到事件就切换动作，页面组件只管把状态显示出来。</p>
+                            <details>
+                                <summary><strong>追问</strong> 两个页面调用同一个组合式函数，就能共享消息吗？</summary>
+                                <p><strong>我</strong> 要看状态在哪儿创建。如果在函数内部用 ref 创建响应式变量，每调用一次都会得到一份新状态。要让离开页面后仍在生成的回复继续更新，我会把会话状态放在两个页面共同的上层，视频元素留在陪伴页，离开时释放。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://router.vuejs.org/guide/">Vue Router 的页面切换</a> · <a href="https://vuejs.org/guide/reusability/composables.html">Vue 组合式函数</a></p>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary>未读数和自动保存，分别用 computed 还是 watch？ <small>设计题</small></summary>
+                            <p><strong>我</strong> 未读数可以从信件列表算出来。我会用计算属性 computed 统计未读信件，依赖没变化时复用结果。写入浏览器存储会改变页面之外的数据，这类操作叫副作用，可以在保存动作中执行，或用 watch 监听明确的变化。</p>
+                            <details>
+                                <summary><strong>追问</strong> 为什么不监听整份聊天记录，有变化就保存？</summary>
+                                <p><strong>我</strong> 流式回复每来一小段，正文都可能变。每次都把整份历史转成字符串再写回，会反复处理旧消息。我会先在内存里追加，按会话分批保存，结束时再写一次。两次保存之间如果页面崩溃，最后一段可能丢失。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://vuejs.org/guide/essentials/computed.html">计算属性</a> · <a href="https://vuejs.org/guide/essentials/watchers.html">侦听器</a></p>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary>TypeScript 怎样防止把表情事件当正文拼进去？ <small>设计题</small></summary>
+                            <p><strong>我</strong> 可以用可辨识联合类型（Discriminated Union）。每类事件都有一个 type 字段。文字事件带正文，表情事件带动作名，结束事件不带正文。先判断 type，TypeScript 就能缩小类型范围，提醒我哪些字段可以读。</p>
+                            <details>
+                                <summary><strong>追问</strong> 给接口返回值写上类型断言，能拦住格式错误吗？</summary>
+                                <p><strong>我</strong> 类型断言会在编译后消失。我会先把网络数据当作 unknown，运行时检查事件类型和必填字段。通过检查后，再用 never 做穷尽检查。比如新增一种音频事件却忘了写处理分支，编译时就能发现。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://www.typescriptlang.org/docs/handbook/2/narrowing.html">类型收窄与穷尽检查</a></p>
+                        </details>
+
+                        <h3 id="voice"><span>03</span> 实时对话 · 录音、延迟与打断</h3>
+                        <details class="project-disclosure">
+                            <summary>我停顿了一下，Velora 怎么知道我说完了？ <small class="implemented">项目实现</small></summary>
+                            <p><strong>我</strong> 现在由用户决定。浏览器用 MediaRecorder 录音，录完后交给自动语音识别服务（ASR）转成文字，先放入草稿。用户核对“今晚九点”再发送。实时反馈发生在回复阶段，第一段正文到了就能显示。</p>
+                            <details>
+                                <summary><strong>追问</strong> 如果改成自动接话，用 VAD 检测到安静就够了吗？</summary>
+                                <p><strong>我</strong> 语音活动检测（VAD）判断这段声音里有没有人在说话。“今晚九点……”后面可能还跟着“别提醒我了”。要判断一轮发言是否结束，还得看停顿时长和语义是否完整。我会同时统计抢话次数和说完后的等待时间。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder">录音接口</a> · <a href="https://docs.livekit.io/agents/logic/turns/">语音活动与轮次判断</a></p>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary>首个 Token 很快就到，为什么用户还要等？ <small>设计题</small></summary>
+                            <p><strong>我</strong> 首个 Token 延迟（TTFT）可以在代理侧量，从发出模型请求算到收到首个输出 Token。浏览器单独测两段时间，从点击发送到首段正文上屏，再到角色回应的第一帧。如果模型先发来表情标记，用户还得等正文。</p>
+                            <details>
+                                <summary><strong>追问</strong> 只有少数人觉得慢，平均值看不出来怎么办？</summary>
+                                <p><strong>我</strong> 先把停录到草稿出现的转写耗时单独列出，排除用户校对的时间。再把各段耗时从小到大排，看第 95 百分位（P95）。例如 100 次请求里看第 95 个值，再沿着那些慢请求查哪一段拖久了。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://docs.nvidia.com/nim/benchmarking/llm/metrics">TTFT 与生成延迟</a></p>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary>用户打断说“换一题”，怎样让上一轮真正停下？ <small>设计题</small></summary>
+                            <p><strong>我</strong> 先把当前轮次编号换成新编号，再用 AbortController 中止浏览器请求，让代理把取消信号传给上游。取消需要时间，已经发出的片段还可能到达。所以写入正文、播放表情之前，都要核对这条事件属于哪一轮。</p>
+                            <details>
+                                <summary><strong>追问</strong> 怎样验证新问题不会被旧回复打断？</summary>
+                                <p><strong>我</strong> 测试时，故意让上一轮的笑意和结束事件晚到，等新一轮已经开始回应，再把它们交给界面。此时新答案应该继续增长，角色也应保持回应。只检查聊天框有没有串字，会漏掉旧结束事件让角色提前待机的问题。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort">取消请求与数据流</a></p>
+                        </details>
+
+                        <h3 id="proxy"><span>04</span> 模型接入 · Vite 本地代理与流式传输</h3>
+                        <details class="project-disclosure">
+                            <summary>为什么让聊天、信箱和转写都经过 Vite 本地代理？ <small class="implemented">项目实现</small></summary>
+                            <p><strong>我</strong> 开发和预览时，浏览器向当前站点发请求。同源的 Node.js 中间件读取模型地址和密钥，再转发给对应服务。三条路径的返回方式不同，聊天逐段返回，信箱生成完整回信，录音转写把文字送回草稿。</p>
+                            <details>
+                                <summary><strong>追问</strong> 那把前端打包放上静态网站，代理还能用吗？</summary>
+                                <p><strong>我</strong> Vite 的开发服务和预览服务都能挂中间件，打包后的静态文件却不会运行 Node.js。部署时要单独运行服务端。密钥也得留在那里，写进暴露给前端的 VITE_ 变量会随构建结果发到浏览器。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://vite.dev/guide/api-plugin.html">Vite 中间件</a> · <a href="https://vite.dev/guide/env-and-mode">前端环境变量</a></p>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary>信箱回信为什么没有沿用聊天的流式显示？ <small class="implemented">项目实现</small></summary>
+                            <p><strong>我</strong> 聊天里，第一句话出现时，用户就可以开始读，角色也要开始回应。信箱要交付一封完整的信。如果只收到开头就标成未读，用户点开会看到半封信。所以我用独立的回信接口，等生成完成再展示。</p>
+                            <details>
+                                <summary><strong>追问</strong> 回信失败时，为什么从原信重试？</summary>
+                                <p><strong>我</strong> 用户的来信已经写完，失败的是生成回信这一步。保留原信和失败状态，用户就能只重试这一步。待回复、生成失败描述处理进度，未读描述收件人是否看过回信，这两件事要分开判断。</p>
+                            </details>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary>上游已经用 SSE，为什么还要转成 NDJSON？ <small class="implemented">项目实现</small></summary>
+                            <p><strong>我</strong> 服务器发送事件（SSE）用空行划分事件，一条事件可以包含多行数据。本地代理读完上游事件，再把正文、表情和结束信号整理成每行一个 JSON 对象（NDJSON）。聊天框只追加正文，角色可以把笑意留到回复结束时。</p>
+                            <details>
+                                <summary><strong>追问</strong> 浏览器一次读到两行半，算收到几条消息？</summary>
+                                <p><strong>我</strong> 下游能先解析两条完整事件，最后半行留到下一次拼接。网络每次交来的是一块字节，大小和消息条数没有固定关系。代理读取上游时也要保留没读完的行，还要按 SSE 的事件边界组合多行数据。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">SSE 事件格式</a> · <a href="https://github.com/ndjson/ndjson-spec">NDJSON 规范</a></p>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary>已经缓存了半行 JSON，为什么中文还是会乱码？ <small>设计题</small></summary>
+                            <p><strong>我</strong> 半行缓存解决的是消息边界。UTF-8 里的“笑”占三个字节，第一块可能只有前两个。每块都独立解码，拼行之前文字就可能损坏。我会复用同一个 TextDecoder，分块解码时开启 stream 选项，结束时再取出剩余字符。</p>
+                            <details>
+                                <summary><strong>追问</strong> 怎么测试任意分段都能得到一样的结果？</summary>
+                                <p><strong>我</strong> 可以把含中文、换行和表情事件的短回复编码成字节，在每个可能的位置切一刀，分两次交给解析器，再和整段输入的结果比较。最后专门截掉结束事件，验证断流不会被当成正常结束。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder/decode">TextDecoder 的流式解码</a></p>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary>模型输出太快，Node.js 代理怎么处理背压？ <small>设计题</small></summary>
+                            <p><strong>我</strong> 背压（Backpressure）让下游的处理速度反过来限制上游的读取速度。以 Node.js 可写流为例，write 返回 false 表示这次数据已经交给流，该暂停后续写入，等 drain 事件后继续。重发刚才那块会造成重复。</p>
+                            <details>
+                                <summary><strong>追问</strong> 把前端改成每帧只刷新一次，就能解决背压吗？</summary>
+                                <p><strong>我</strong> 合并刷新能减少页面绘制次数。代理如果仍然无限读入数据，排队的字节还会继续增长。我会用慢速客户端观察代理的待写数据量、内存和首字延迟，分别验证传输和渲染这两段。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://nodejs.org/api/stream.html">Node.js 可写流与 drain</a></p>
+                        </details>
+
+                        <h3 id="avatar"><span>05</span> 数字人驱动 · HTML 视频与状态切换</h3>
+                        <details class="project-disclosure">
+                            <summary>收到笑意标记后断网，状态机会让她笑吗？ <small class="implemented">项目实现</small></summary>
+                            <p><strong>我</strong> 如果这轮回复异常中断，她会回到等待输入的状态。我用有限状态机（FSM）来解释这段逻辑。点击发送，角色从等待转到思考。首段正文到达，角色转到回应。笑意标记先记下，只有这一轮正常结束才播放。</p>
+                            <details>
+                                <summary><strong>追问</strong> 为什么不直接用“正在思考”和“正在回应”两个开关？</summary>
+                                <p><strong>我</strong> 这两个动作互斥，用两个开关就得额外处理同时为真的情况。我会用一个状态值表示当前动作，把“结束时是否微笑”作为本轮的附加信息。这样她可以一边回应，一边等到合适的时机再笑。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://www.w3.org/TR/scxml/">状态、事件与转移</a></p>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary>用两个 HTML 视频元素，能解决切换时的黑屏吗？ <small class="implemented">项目实现</small></summary>
+                            <p><strong>我</strong> 陪伴、思考和回应用的都是预制视频。一个元素继续显示当前画面，另一个加载目标片段，等它可以播放再切过去。这和双缓冲的思路相似，能减少换片时的画面空白。加载或播放失败时，角色回到能播放的场景片段。</p>
+                            <details>
+                                <summary><strong>追问</strong> 触发 canplay，就说明屏幕上已经有新画面了吗？</summary>
+                                <p><strong>我</strong> canplay 表示可以开始播放，后面仍可能卡顿。play() 成功表示播放已开始。要排查具体哪一帧接上了，我会用 requestVideoFrameCallback 观察新帧送交浏览器合成的时刻，再对照录屏检查有没有黑帧。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/canplay_event">canplay 的含义</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement/requestVideoFrameCallback">视频帧回调</a></p>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary>“思考”比“回应”更晚加载完，怎样处理这种竞态？ <small>设计题</small></summary>
+                            <p><strong>我</strong> 要显示当前需要的“回应”。两个异步操作的完成顺序影响了最终画面，这叫竞态条件。我会在发起切换时分配递增的序号，片段就绪时核对序号。只有最新请求可以切换画面。</p>
+                            <details>
+                                <summary><strong>追问</strong> 已经检查动作名了，为什么还要序号？</summary>
+                                <p><strong>我</strong> 假设第一题进入思考，随后开始回应，用户又发了第二题。此刻目标又叫“思考”，第一题的旧回调也能通过名称检查。我会故意按这个顺序回放事件，确认只有第二题的回调生效。</p>
+                            </details>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary>角色能做表情，离逐字对口型还有多远？ <small>设计题</small></summary>
+                            <p><strong>我</strong> 目前一次状态变化只选一段视频，片段里的嘴形已经固定。要做口型同步（Lip Sync），我会让语音合成（TTS）输出音频和带时间戳的视素（Viseme，也就是发音时的嘴形），再用能逐帧控制嘴形的角色模型来表现。</p>
+                            <details>
+                                <summary><strong>追问</strong> 为什么不能每收到一个字就切一次嘴形？</summary>
+                                <p><strong>我</strong> 文字到达的速度和实际发音时长不同。音素描述声音，视素描述看得见的嘴形，多个音素还可能共用一种嘴形。我会以音频实际播放进度为准，暂停时一起停住，恢复后从对应的时间点继续。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-speech-synthesis-viseme">音素、视素与音频时间戳</a></p>
+                        </details>
+
+                        <h3 id="memory"><span>06</span> 资料与记忆 · localStorage 和跨会话检索</h3>
+                        <details class="project-disclosure">
+                            <summary>为什么把资料、会话、信件和记忆放进 localStorage？ <small class="implemented">项目实现</small></summary>
+                            <p><strong>我</strong> 这几类数据需要刷新页面后还能读到。localStorage 按网站的源保存字符串，结构化资料可以转成 JSON 再写入。同一浏览器、同一来源下能继续使用，换设备不会自动同步。用户可以在资料页增删、修改记忆，也能维护近期摘要。</p>
+                            <details>
+                                <summary><strong>追问</strong> 历史会话越来越多，什么时候该换 IndexedDB？</summary>
+                                <p><strong>我</strong> 先看保存一次会话要多久，打开历史时页面会不会卡住。localStorage 的读写是同步的，大段序列化和写入会占用主线程。如果主要需求变成按会话、时间范围读取大量消息，我会考虑用支持异步访问和索引的 IndexedDB。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API">Web Storage 的同步读写</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API">IndexedDB 索引</a></p>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary>同一台电脑从开发切到预览，记忆怎么全空了？ <small class="implemented">项目实现</small></summary>
+                            <p><strong>我</strong> 先核对地址栏。浏览器用协议、主机和端口区分源（Origin）。假设开发页用 5173 端口，预览页用 4173，两个页面会读到各自的 localStorage。先回原地址核对记录，才能判断数据是否还在。</p>
+                            <details>
+                                <summary><strong>追问</strong> 那在同一地址开两个标签页，改了记忆就会同时刷新吗？</summary>
+                                <p><strong>我</strong> 两个页面可以读到同一份存储，各自的 Vue 状态却是独立的。要同步显示，我会让另一个标签页收到 storage 事件时重新读取变动项。执行写入的页面收不到自己触发的这个事件，需要直接更新自己的状态。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy">浏览器如何划分源</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/storage_event">跨标签页的 storage 事件</a></p>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary>历史里能翻到上周的约定，她为什么还会忘？ <small class="implemented">项目实现</small></summary>
+                            <p><strong>我</strong> 本地保存的历史用来回看。模型的上下文是这次请求实际带上的信息。Velora 取当前会话最近 12 条消息，再加用户资料、近期摘要和最多 20 条记忆，由本地代理一并转发给配置的模型服务。如果“一次一题”只在旧会话里，模型这次就看不到。</p>
+                            <details>
+                                <summary><strong>追问</strong> 限制了条数，还可能超过上下文窗口吗？</summary>
+                                <p><strong>我</strong> 可能。一条消息可以是一句“好”，也可以是整份答辩稿。模型把文本切成 Token，上下文窗口限制了它一次能处理的 Token 数。要控制总量，我会先给回复、系统指令和当前问题留出空间，再选相关记忆和历史，避免长稿挤掉这轮最关键的约定。</p>
+                            </details>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary>在资料页删掉“一次一题”，旧偏好怎么又回来了？ <small class="implemented">项目实现</small></summary>
+                            <p><strong>我</strong> 删除记忆只改了其中一个来源。我会依次检查资料页的近期摘要、当前会话最近的消息和这次实际发出的请求。如果请求里仍有“一次一题”，就能沿着这句话查出它从哪里进来的。</p>
+                            <details>
+                                <summary><strong>追问</strong> 今天临时想练三题，明天又想照旧，怎么记？</summary>
+                                <p><strong>我</strong> “这轮先来三题”只影响当次练习，我会保留原来的长期偏好。“以后都改成三题”才表示用户要更新长期规则。这两句话只差一个时间范围，记忆的有效期却完全不同。</p>
+                            </details>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary>有一千条记忆时，RAG 怎样找回“老规矩”？ <small>设计题</small></summary>
+                            <p><strong>我</strong> 检索增强生成（RAG）分成两步，先根据当前问题找资料，再把找到的证据交给模型生成答案。我会先按“答辩”这个场景筛出仍有效的偏好，再把问题和候选记忆分别编码成向量（Embedding），按向量相似度找出“逐题模拟口试”这类措辞不同的记录。</p>
+                            <details>
+                                <summary><strong>追问</strong> 向量最相近的一条，为什么还要重排序？</summary>
+                                <p><strong>我</strong> “一次只问一题”和“取消一次只问一题的规则”用词相近，含义却相反。初选先找一批候选，重排序（Rerank）再把问题和每条候选放在一起比较。是否已经被用户改掉，还要查生效时间和替代关系。初选漏掉的记忆，重排序也找不回来。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://arxiv.org/abs/2005.11401">RAG 原论文</a> · <a href="https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html">向量检索与重排序</a></p>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary>检索结果取前几条？怎么衡量 Top-K 的效果？ <small>设计题</small></summary>
+                            <p><strong>我</strong> 先人工标出这轮真正需要的记忆，再看排名前 K 的结果。假设一共需要 4 条，前 5 条里有 3 条相关。需要的找回了多少？召回率 Recall@5 是 3 ÷ 4，也就是 75%。找回的有多少相关？精确率 Precision@5 是 3 ÷ 5，也就是 60%。</p>
+                            <details>
+                                <summary><strong>追问</strong> 那就直接把 K 从 5 加到 20 吗？</summary>
+                                <p><strong>我</strong> 扩大候选范围可能找回遗漏的偏好，也可能带入更多无关经历。我会用同一组问题比较不同 K 下的召回率、过期规则混入次数、首字等待时间和回答遵守约定的比例，选择能稳定答对的较小范围。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall">精确率与召回率</a></p>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary>她只问了一道题，怎样证明真的用到了记忆？ <small>设计题</small></summary>
+                            <p><strong>我</strong> 只问一题可能是巧合。我会做一次消融实验，看看去掉记忆会怎样。先把偏好换成更有辨识度的“第一题问我哪次实验失败了”。固定开场白、模型和其他上下文，一组带这条记忆，一组去掉它，多次新开会话，比较两组首题问到失败经历的比例。</p>
+                            <details>
+                                <summary><strong>追问</strong> 如果两组表现差不多，接下来查哪里？</summary>
+                                <p><strong>我</strong> 先核对送给模型的请求。实验组没带上偏好，就查检索和截断。对照组的摘要里也出现了这句话，就得先去掉重复线索。两组输入确实只有这一处差别，再检查模型是否遵循了偏好。</p>
+                            </details>
+                        </details>
+
+                        <h3 id="tools"><span>07</span> 工具调用 · MCP 与邮件提醒</h3>
+                        <details class="project-disclosure">
+                            <summary>模型会生成工具参数，为什么还要 MCP？ <small class="implemented">项目实现</small></summary>
+                            <p><strong>我</strong> Velora 通过模型上下文协议（MCP）向开发者开放记忆读写、邮件提醒和外设联动。函数调用（Function Calling）让模型提出要用哪个工具、传哪些参数。MCP 约定了应用如何发现工具、发起调用和接收结果，实际执行还要靠工具服务。</p>
+                            <details>
+                                <summary><strong>追问</strong> 模型给出的参数符合工具要求，就能安排发信吗？</summary>
+                                <p><strong>我</strong> 参数格式只能说明字段符合约定。我还会检查“九点”是上午还是晚上、对应哪个时区、发给谁，以及用户有没有要求执行。比如用户说“给我看看九点提醒的邮件会怎么写”，这次只该生成草稿。</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://modelcontextprotocol.io/specification/2025-06-18/server/tools">MCP 的工具发现与调用</a> · <a href="https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/function-calling">函数调用过程</a></p>
+                        </details>
+                        <details class="project-disclosure">
+                            <summary>提醒工具超时，怎么用幂等键避免重复创建？ <small>设计题</small></summary>
+                            <p><strong>我</strong> 同一次操作的所有重试都带上同一个幂等键（Idempotency Key）。工具端在创建时保证同一用户的同一个键只能对应一个任务。第一次已经成功、回执却丢了，重试就返回原任务。用户主动再建一条相同提醒，则分配新键。</p>
+                            <details>
+                                <summary><strong>追问</strong> 现在回到开场，Velora 到底能向我承诺什么？</summary>
+                                <p><strong>我</strong> 确认创建成功并拿到任务编号后，她可以说“今晚九点的提醒已设置”。邮件是否送达要另外确认。如果还查不到任务结果，我希望她说“提醒还没确认，我们先练第一题。如果只能重做一次实验，你会选哪一次？”</p>
+                            </details>
+                            <p class="review-terms">延伸阅读　<a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">幂等请求与安全重试</a></p>
+                        </details>
+                    </div>
                 </section>
             </article>
         </main>
