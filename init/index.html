@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在 64 位 Linux 开发板或电脑上安装 Codex CLI，使用自定义接口启动 GPT-6.2 Sol。">
+  <title>Linux AI 初始化 | Xiaodengwang&#39;s Blog</title>
+  <link rel="icon" href="data:,">
+  <script>
+    // 从首页进入时沿用博客主题，直接打开时跟随系统。
+    let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    try { theme = sessionStorage.theme || theme } catch {}
+    document.documentElement.dataset.theme = theme
+  </script>
+  <style>
+    :root {
+      --ink: #252930;
+      --dim: #576170;
+      --line: #dfe4e8;
+      --paper: #fff;
+      --fill: #f5f7f9;
+      --blue: #106f8e;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #f1f2f4;
+      --dim: #bbc4cc;
+      --line: #464c55;
+      --paper: #292a2d;
+      --fill: #202226;
+      --blue: #87d5ed;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.65 system-ui, sans-serif; }
+    header, .row, .line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+    header { justify-content: space-between; padding: 16px 5%; border-bottom: 1px solid var(--line); }
+    nav { color: var(--dim); font-size: 13px; }
+    nav span { margin-left: 16px; color: var(--blue); font-weight: 500; }
+    a { color: var(--blue); }
+    header a { color: inherit; text-decoration: none; }
+    a:hover, .link:hover { text-decoration: underline; }
+    main { max-width: 694px; padding: 24px min(5%, 36px); margin: auto; }
+    h1 { font-size: 25px; line-height: 1.4; margin: 0 0 16px; }
+    h2 { flex: 1; font-size: 16px; line-height: 1.55; margin: 0; }
+    h2 span { margin-right: 11px; font: 500 14px monospace; color: var(--blue); }
+    section + section { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 17px; }
+    p { margin: 7px 0 0; color: var(--dim); }
+    strong, h1, h2 { color: var(--ink); font-weight: 600; }
+    code, pre, kbd { font: 13px/1.55 Consolas, monospace; color: var(--ink); overflow-wrap: anywhere; }
+    code { padding: 2px 4px; background: var(--fill); border-radius: 4px; }
+    kbd { white-space: nowrap; }
+    pre { padding: 12px; background: var(--fill); border-radius: 5px; margin: 10px 0; white-space: pre-wrap; }
+    .tools { margin: 12px 0 4px; gap: 8px; }
+    button, select {
+      font: inherit;
+      cursor: pointer;
+      color: inherit;
+      border-radius: 5px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      min-height: 40px;
+      padding: 6px 12px;
+      max-width: 100%;
+    }
+    select { flex: auto; padding-left: 8px; }
+    button:hover, select:hover { border-color: var(--blue); }
+    .action { color: var(--paper); background: var(--ink); border-color: var(--ink); font-weight: 500; }
+    .link { color: var(--blue); background: none; border: 0; padding: 4px 0; font-size: 13px; min-height: 35px; }
+    .quiet { color: var(--dim); font-size: 13px; }
+    .links { gap: 0 16px; }
+    .copytext {
+      margin-top: 9px;
+      padding: 12px 14px;
+      line-height: 1.75;
+      border: 1px solid var(--line);
+      background: var(--fill);
+      border-radius: 5px;
+      white-space: pre-line;
+    }
+    .line { gap: 10px; justify-content: space-between; }
+    .restart { background: var(--fill); padding: 8px 12px; border-radius: 5px; margin-top: 9px; }
+    .restart code { user-select: all; font-size: 14px; }
+    .restart button { min-height: 34px; padding: 4px 9px; font-size: 13px; }
+    .endpoint { overflow-wrap: anywhere; font-weight: 500; color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    @media (max-width: 530px) {
+      .tools > * { width: 100%; }
+      main { padding-top: 16px; }
+      h1 { font-size: 22px; }
+      h2 { flex-basis: 150px; }
+    }
+    @media (pointer: coarse) {
+      button, select, .link, .restart button { min-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <a href="/">Xiaodengwang&#39;s Blog</a>
+  <nav aria-label="主导航"><a href="/#about">About</a><span aria-current="page">Linux AI</span></nav>
+</header>
+<main>
+  <h1>Linux AI 初始化</h1>
+  <section>
+    <div class="row"><h2><span>01</span>首次安装 Codex CLI</h2><span class="quiet" id="xd-version">v0.177.4</span></div>
+    <p>用普通用户打开开发板<strong>终端</strong>，输入 <code>bash</code> 并回车。选好架构和来源，点「复制安装命令」。</p>
+    <noscript>请启用 JavaScript 以生成对应架构的安装命令。</noscript>
+    <div class="row tools">
+      <select aria-label="Linux 系统架构" id="xd-arch">
+        <option value="arm64">ARM64 · 开发板</option>
+        <option value="x64">x64 · 电脑</option>
+      </select>
+      <select aria-label="下载来源和大小" id="xd-source">
+        <option value="cn">国内镜像</option>
+        <option value="zst">GitHub 小包</option>
+      </select>
+      <button class="action" data-copy="cmd">复制安装命令</button>
+    </div>
+    <div class="quiet" id="xd-summary" aria-live="polite"></div>
+    <div class="row links">
+      <button class="link" aria-expanded="false" aria-controls="xd-arch-help">怎么选架构？</button>
+      <button class="link" aria-expanded="false" aria-controls="xd-download">浏览器下载地址</button>
+      <button class="link" aria-expanded="false" aria-controls="xd-command">查看安装命令</button>
+    </div>
+    <div id="xd-arch-help" hidden>
+      <p>在 Debian 或 Ubuntu 终端运行 <code>dpkg --print-architecture</code>。显示 arm64 选 ARM64，显示 amd64 选 x64。armhf 等 32 位系统不适用。</p>
+    </div>
+    <div id="xd-download" hidden>
+      <p>点击链接下载安装包。保留原文件名，在下载目录运行同一条安装命令即可复用。</p>
+      <pre><a id="xd-url" rel="noreferrer" target="_blank"></a></pre>
+      <button data-copy="url">复制下载地址</button>
+    </div>
+    <div id="xd-command" hidden><pre id="xd-cmd"></pre></div>
+    <p>切回终端，按 <kbd>Ctrl + Shift + V</kbd> 或右键粘贴<strong>整段命令</strong>，再按回车。安装完成后会自动提示输入密钥。</p>
+  </section>
+  <section>
+    <h2><span>02</span>输入密钥，开始对话</h2>
+    <p>密钥和请求会发往 <span class="endpoint">154-40-50-116.nip.io</span>。确认信任该接口后，看到「专用 Key（隐藏输入）」时粘贴它的专用 API Key。输入时屏幕不显示字符，按回车后会自动启动 Codex。</p>
+    <div class="line"><p>等 Codex 出现<strong>对话输入框</strong>，粘贴下方指令并按回车发送。</p><button data-copy="prompt">复制首条指令</button></div>
+    <div class="copytext" id="xd-prompt">请用中文协助我配置这台 Linux 设备。先运行只读命令，检查系统版本、CPU 架构、桌面环境、可用空间和包管理器。简要汇报，再问我要安装什么。
+拿到软件名后，先检查是否已装、是否兼容，优先使用官方来源或可信国内镜像，只下载缺少的部分。需要管理员权限或更改系统配置时先说明并等我确认。不要擅自升级系统或驱动。安装后实际启动验证，告诉我结果和下次如何打开。</div>
+  </section>
+  <section>
+    <h2><span>03</span>下次启动</h2>
+    <p>打开终端，粘贴下面这一行并按回车。启动脚本不保存密钥，每次按提示输入即可。</p>
+    <div class="line restart"><code id="xd-restart">~/.local/bin/ai</code><button data-copy="restart">复制启动命令</button></div>
+    <p><strong>临时调整</strong>　默认用 GPT-6.2 Sol 中档。运行 <code>~/.local/bin/ai high</code>，本次用高档。</p>
+    <p><strong>修改默认档位</strong>　用文本编辑器打开 <code>~/.local/share/xd-sol/config.toml</code>，找到 <code>model_reasoning_effort = "medium"</code>，把引号里的值改成 <code>high</code> 或其他档位。保存后用上面那行启动命令重新打开 Codex。</p>
+    <p class="quiet">从低到高依次为 <code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code>、<code>max</code>。</p>
+  </section>
+</main>
+<script>
+  const get = id => document.getElementById('xd-' + id)
+  const arch = get('arch')
+  const source = get('source')
+  const version = get('version').textContent.slice(1)
+
+  // 版本与校验值一起更新。镜像包使用 npm 发布的 SHA-512，单文件使用 GitHub 发布的 SHA-256。
+  const packages = {
+    arm64: {
+      cpu: 'aarch64',
+      npmSize: '151.5',
+      zstSize: '84.6',
+      sha512: 'be39e4a4f7b466c4118094a29f782343ba719305f08cd2a5e890959dad5a013bab7a5cfbe9ece4b511af8e191963e4fc18afdb1ac8c588181502d397b759ccd5',
+      sha256: '39a5b8cd5305c994339e0bcab45e5abba0135c06c04a062c2a74fef41e099be0'
+    },
+    x64: {
+      cpu: 'x86_64',
+      npmSize: '149.3',
+      zstSize: '84.8',
+      sha512: '0d1bc20aa46de24ac3013cb17046151c79e20ac846912943380c995e9d003ded72f45dd91650e734a6529c656d41550f86347f879b7819e4fc8c2a7f9149df17',
+      sha256: '1f70e9620f311f9c40ff2463ae3f5b44227459464104af5af047ed1bc68af121'
+    }
+  }
+
+  function renderCommand() {
+    const { cpu, npmSize, zstSize, sha512, sha256 } = packages[arch.value]
+    const cn = source.value === 'cn'
+    source.options[0].textContent = '国内镜像 · ' + npmSize + ' MiB'
+    source.options[1].textContent = 'GitHub 小包 · ' + zstSize + ' MiB'
+    const name = cn ? `codex-${version}-linux-${arch.value}.tgz` : `codex-${cpu}-unknown-linux-musl.zst`
+    const url = cn
+      ? `https://registry.npmmirror.com/@openai/codex/-/${name}`
+      : `https://github.com/openai/codex/releases/download/rust-v${version}/${name}`
+    get('summary').textContent = (cn ? 'npmmirror · 需要 tar 和 gzip' : 'OpenAI 官方发布 · 需要已安装 zstd') + ' · 仅支持 64 位 Linux'
+    get('url').textContent = url
+    get('url').href = url
+
+    const extract = cn
+      ? `tar -xzf "$file" --strip-components=3 -C "$tmp/app" package/vendor/${cpu}-unknown-linux-musl/`
+      : `mkdir "$tmp/app/bin"
+  zstd -dc "$file" > "$tmp/app/bin/codex"
+  chmod 755 "$tmp/app/bin/codex"`
+    get('cmd').textContent = `(
+set -eu
+[ "$(id -u)" != 0 ] || { echo '请使用普通用户'; exit 1; }
+umask 077
+dir="$HOME/.local/share/xd-sol"
+start="$HOME/.local/bin/ai"
+app="$HOME/.local/codex"
+mkdir -p "$HOME/.local/bin" "$dir"
+tmp=$(mktemp -d "$HOME/.local/.codex-XXXXXXXX")
+trap 'rm -rf -- "$tmp"' EXIT
+cat > "$tmp/config.toml" <<'SOL_CONFIG'
+model_provider = "OpenAI"
+model = "gpt-6.2-sol"
+review_model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+web_search = "live"
+
+[sandbox_workspace_write]
+network_access = true
+
+[model_providers.OpenAI]
+name = "OpenAI"
+base_url = "https://154-40-50-116.nip.io/v1"
+model_catalog_url = "https://154-40-50-116.nip.io/v1/models"
+wire_api = "responses"
+requires_openai_auth = false
+env_key = "XD_SOL_API_KEY"
+http_headers = { "x-openai-actor-authorization" = "local-image-extension" }
+
+[features]
+api_key_model_discovery = true
+image_generation = true
+goals = true
+SOL_CONFIG
+cat > "$tmp/ai" <<'SOL_LAUNCH'
+#!/usr/bin/env bash
+set -eu
+export CODEX_HOME="$HOME/.local/share/xd-sol"
+bin="$HOME/.local/codex/bin/codex"
+if command -v codex >/dev/null; then bin=$(command -v codex); fi
+if [ "$#" -gt 0 ]; then
+  case "$1" in
+    low|medium|high|xhigh|max) set -- -c "model_reasoning_effort=$1" ;;
+    *) echo '请选择 low、medium、high、xhigh 或 max'; exit 1 ;;
+  esac
+fi
+IFS= read -r -s -p '154-40-50-116.nip.io 专用 Key（隐藏输入）> ' XD_SOL_API_KEY </dev/tty
+echo
+[ -n "$XD_SOL_API_KEY" ] || { echo '未输入密钥，已停止'; exit 1; }
+export XD_SOL_API_KEY
+exec "$bin" "$@"
+SOL_LAUNCH
+if [ -e "$start" ] && ! cmp -s "$tmp/ai" "$start"; then
+  echo "已有其他启动脚本，已停止保护 $start"; exit 1
+fi
+if [ -e "$dir/config.toml" ] && ! grep -Fxq 'base_url = "https://154-40-50-116.nip.io/v1"' "$dir/config.toml"; then
+  echo "已有其他接口配置，已停止保护 $dir/config.toml"; exit 1
+fi
+if ! command -v codex >/dev/null && [ ! -x "$app/bin/codex" ]; then
+  [ ! -e "$app" ] || { echo "已有 $app，请先检查"; exit 1; }
+  [ "$(uname -s):$(uname -m):$(getconf LONG_BIT)" = 'Linux:${cpu}:64' ] || { echo '系统或架构不符，已停止'; exit 1; }
+  for tool in ${cn ? 'tar gzip sha512sum' : 'zstd sha256sum'}; do
+    command -v "$tool" >/dev/null || { echo "缺少 $tool"; exit 1; }
+  done
+  file='${name}'
+  if [ ! -f "$file" ]; then
+    file="$tmp/pkg"
+    url='${url}'
+    if command -v curl >/dev/null; then
+      curl -fL --proto '=https' -o "$file" "$url"
+    elif command -v wget >/dev/null; then
+      wget --https-only -O "$file" "$url"
+    else
+      echo '未找到 curl 或 wget，请用浏览器下载'
+      exit 1
+    fi
+  fi
+  echo "${cn ? sha512 : sha256}  $file" | ${cn ? 'sha512sum' : 'sha256sum'} -c -
+  mkdir "$tmp/app"
+  ${extract}
+  "$tmp/app/bin/codex" --version
+  mv -Tn "$tmp/app" "$app"
+fi
+chmod 700 "$tmp/ai"
+mv -Tn "$tmp/ai" "$start"
+mv -Tn "$tmp/config.toml" "$dir/config.toml"
+cd "$HOME"
+"$start"
+)`
+  }
+
+  arch.addEventListener('change', renderCommand)
+  source.addEventListener('change', renderCommand)
+  renderCommand()
+
+  const toggles = document.querySelectorAll('[aria-controls]')
+  function showPanel(id) {
+    for (const button of toggles) {
+      const panel = document.getElementById(button.getAttribute('aria-controls'))
+      const open = panel.id === id
+      button.setAttribute('aria-expanded', String(open))
+      panel.hidden = !open
+    }
+  }
+  for (const button of toggles) {
+    button.addEventListener('click', () => {
+      showPanel(button.getAttribute('aria-expanded') === 'true' ? null : button.getAttribute('aria-controls'))
+    })
+  }
+
+  for (const button of document.querySelectorAll('[data-copy]')) {
+    const label = button.textContent
+    const target = get(button.dataset.copy)
+    let timer
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(target.textContent)
+        button.textContent = '已复制'
+      } catch {
+        if (target === get('cmd')) showPanel('xd-command')
+        window.getSelection().selectAllChildren(target)
+        button.textContent = '已选中，请手动复制'
+      }
+      clearTimeout(timer)
+      timer = setTimeout(() => { button.textContent = label }, 2400)
+    })
+  }
+</script>
+</body>
+</html>
