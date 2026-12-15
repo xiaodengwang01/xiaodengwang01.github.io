@@ -21,9 +21,26 @@
             margin-top: clamp(1.5rem, 4vw, 3rem);
         }
 
-        @media (min-width: 760px) {
+        .project-detail-gallery video {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        @media (min-width: 560px) and (max-width: 959px) {
             .project-detail-gallery {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .project-detail-gallery video {
+                width: 75%;
+                margin-inline: auto;
+            }
+        }
+
+        @media (min-width: 960px) {
+            .project-detail-gallery {
+                grid-template-columns: repeat(3, minmax(0, 4fr)) minmax(0, 3fr);
             }
         }
     </style>
@@ -83,6 +100,13 @@
                                 width="1650" height="2200" loading="lazy" decoding="async">
                         </button>
                         <figcaption>机身在吊架支撑下直立</figcaption>
+                    </figure>
+                    <figure>
+                        <video controls playsinline preload="none" width="720" height="1280"
+                            poster="/image/portfolio/agibot/arm-motion.webp" aria-label="灵犀X2 在吊架上活动双臂">
+                            <source src="/image/portfolio/agibot/arm-motion.mp4" type="video/mp4">
+                        </video>
+                        <figcaption>双臂动作实拍</figcaption>
                     </figure>
                 </div>
             </article>
