@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="智元人形机器人开箱手记">
+    <title>智元人形机器人灵犀X2 | Xiaodengwang&#39;s Blog</title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/home.css?v=12">
+    <style>
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: var(--paper);
+        }
+
+        .project-detail h1 {
+            margin-top: clamp(1.5rem, 4vw, 3rem);
+        }
+
+        @media (min-width: 760px) {
+            .project-detail-gallery {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+    </style>
+    <script src="/js/script.js"></script>
+    <script src="/js/project-images.js?v=2" defer></script>
+</head>
+
+<body class="portfolio-page">
+    <script>
+        if (window.sessionStorage.theme === 'dark') {
+            document.body.classList.add('dark-theme');
+        }
+    </script>
+    <div class="wrapper">
+        <header>
+            <nav class="navbar">
+                <div class="container">
+                    <div class="navbar-header"><a href="/#portfolio">← 返回本科作品集</a></div>
+                    <div class="menu navbar-right">
+                        <input id="switch_default" type="checkbox" class="switch_default">
+                        <label for="switch_default" class="toggleBtn" aria-label="切换深色模式"></label>
+                    </div>
+                </div>
+            </nav>
+            <nav class="navbar-mobile" id="nav-mobile">
+                <div class="container">
+                    <div class="navbar-header">
+                        <div>
+                            <a href="/#portfolio">← 返回本科作品集</a>
+                            <a id="mobile-toggle-theme">·&nbsp;Light</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <main class="main">
+            <article class="post-wrap project-detail">
+                <h1>智元人形机器人灵犀X2</h1>
+                <div class="project-detail-gallery">
+                    <figure>
+                        <button class="project-image-button" type="button" aria-label="放大开箱照">
+                            <img src="/image/portfolio/agibot/2.webp" alt="灵犀X2双手交叠，黄色脚掌收在头部两侧"
+                                width="1650" height="2200" decoding="async">
+                        </button>
+                        <figcaption>灵犀X2 折叠收纳在运输箱内</figcaption>
+                    </figure>
+                    <figure>
+                        <button class="project-image-button" type="button" aria-label="放大平放照">
+                            <img src="/image/portfolio/agibot/3.webp" alt="机器人仰面平放在实验室地面上，双腿伸直，双臂在身侧展开"
+                                width="1650" height="2200" loading="lazy" decoding="async">
+                        </button>
+                        <figcaption>出箱后平放，四肢展开</figcaption>
+                    </figure>
+                    <figure>
+                        <button class="project-image-button" type="button" aria-label="放大直立照">
+                            <img src="/image/portfolio/agibot/1.webp" alt="机器人在黑色吊架内直立，双臂垂在身侧，双脚呈亮黄色"
+                                width="1650" height="2200" loading="lazy" decoding="async">
+                        </button>
+                        <figcaption>机身在吊架支撑下直立</figcaption>
+                    </figure>
+                </div>
+            </article>
+        </main>
+    </div>
+</body>
+
+</html>
