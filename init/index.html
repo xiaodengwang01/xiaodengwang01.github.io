@@ -82,6 +82,11 @@
     .restart code { user-select: all; font-size: 14px; }
     .restart button { min-height: 34px; padding: 4px 9px; font-size: 13px; }
     .endpoint { overflow-wrap: anywhere; font-weight: 500; color: var(--ink); }
+    details { margin-top: 12px; }
+    summary { cursor: pointer; color: var(--blue); }
+    dl { margin: 10px 0; }
+    dt { font-weight: 600; margin-top: 10px; }
+    dd { margin: 2px 0 0; color: var(--dim); }
     :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
     @media (max-width: 530px) {
       .tools > * { width: 100%; }
@@ -102,8 +107,8 @@
 <main>
   <h1>Linux AI 初始化</h1>
   <section>
-    <div class="row"><h2><span>01</span>首次安装 Codex CLI</h2><span class="quiet" id="xd-version">v0.177.4</span></div>
-    <p>用普通用户打开开发板<strong>终端</strong>，输入 <code>bash</code> 并回车。选好架构和来源，点「复制安装命令」。</p>
+    <div class="row"><h2><span>01</span>安装 Codex 或更新启动脚本</h2><span class="quiet" id="xd-version">v0.177.4</span></div>
+    <p>用普通用户打开开发板<strong>终端</strong>，输入 <code>bash</code> 并回车。选好架构和来源，点「复制安装命令」。启动检测需要 <code>curl</code>。</p>
     <noscript>请启用 JavaScript 以生成对应架构的安装命令。</noscript>
     <div class="row tools">
       <select aria-label="Linux 系统架构" id="xd-arch">
@@ -131,22 +136,54 @@
       <button data-copy="url">复制下载地址</button>
     </div>
     <div id="xd-command" hidden><pre id="xd-cmd"></pre></div>
-    <p>切回终端，按 <kbd>Ctrl + Shift + V</kbd> 或右键粘贴<strong>整段命令</strong>，再按回车。安装完成后会自动提示输入密钥。</p>
+    <p>切回终端，按 <kbd>Ctrl + Shift + V</kbd> 或右键粘贴<strong>整段命令</strong>，再按回车。安装后会自动运行启动脚本。</p>
+    <p class="quiet">用过旧版？重新执行一次安装命令即可更新检测功能。已安装的 Codex 会复用，原有配置会保留。</p>
   </section>
   <section>
-    <h2><span>02</span>输入密钥，开始对话</h2>
-    <p>密钥和请求会发往 <span class="endpoint">154-40-50-116.nip.io</span>。确认信任该接口后，看到「专用 Key（隐藏输入）」时粘贴它的专用 API Key。输入时屏幕不显示字符，按回车后会自动启动 Codex。</p>
+    <h2><span>02</span>输入密钥，自动检测</h2>
+    <p>密钥和请求会发往 <span class="endpoint">154-40-50-116.nip.io</span>。确认信任该接口后，看到「专用 Key（隐藏输入）」时粘贴它的专用 API Key。输入时屏幕不显示字符。</p>
+    <p>回车后，脚本会用这把 Key 访问模型列表，检查网络和接口权限，最多等 12 秒。通过后自动打开 Codex，失败时停在终端，显示原因和处理办法。日常检测不发对话。</p>
     <div class="line"><p>等 Codex 出现<strong>对话输入框</strong>，粘贴下方指令并按回车发送。</p><button data-copy="prompt">复制首条指令</button></div>
     <div class="copytext" id="xd-prompt">请用中文协助我配置这台 Linux 设备。先运行只读命令，检查系统版本、CPU 架构、桌面环境、可用空间和包管理器。简要汇报，再问我要安装什么。
 拿到软件名后，先检查是否已装、是否兼容，优先使用官方来源或可信国内镜像，只下载缺少的部分。需要管理员权限或更改系统配置时先说明并等我确认。不要擅自升级系统或驱动。安装后实际启动验证，告诉我结果和下次如何打开。</div>
   </section>
   <section>
     <h2><span>03</span>下次启动</h2>
-    <p>打开终端，粘贴下面这一行并按回车。启动脚本不保存密钥，每次按提示输入即可。</p>
+    <p>在终端执行下面这行，每次按提示输入密钥。脚本不保存密钥。直接运行 <code>codex</code> 会跳过这套检测和配置。</p>
     <div class="line restart"><code id="xd-restart">~/.local/bin/ai</code><button data-copy="restart">复制启动命令</button></div>
     <p><strong>临时调整</strong>　默认用 GPT-6.2 Sol 中档。运行 <code>~/.local/bin/ai high</code>，本次用高档。</p>
     <p><strong>修改默认档位</strong>　用文本编辑器打开 <code>~/.local/share/xd-sol/config.toml</code>，找到 <code>model_reasoning_effort = "medium"</code>，把引号里的值改成 <code>high</code> 或其他档位。保存后用上面那行启动命令重新打开 Codex。</p>
     <p class="quiet">从低到高依次为 <code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code>、<code>max</code>。</p>
+  </section>
+  <section>
+    <h2><span>04</span>检测通过，发消息却没反应？</h2>
+    <p>在终端运行下方命令，输入同一把 Key。它会单独向 <code>/v1/responses</code> 发送「只回复 OK」，检查是否收到完整的流式回复。最多等 45 秒，可能消耗少量额度，测完退出。</p>
+    <div class="line restart"><code id="xd-check">~/.local/bin/ai check</code><button data-copy="check">复制检测命令</button></div>
+    <details>
+      <summary>查看常见问题和解决办法</summary>
+      <dl>
+        <dt>没有检测提示，后台也没有记录</dt>
+        <dd>重新执行第 01 步更新脚本，再用第 03 步的命令启动。核对后台选中的密钥和时间范围。连接或鉴权失败可能没有用量记录。</dd>
+        <dt>找不到命令或提示已有其他脚本</dt>
+        <dd>请用同一个普通用户安装和启动。Debian / Ubuntu 缺少检测工具时可执行 <code>sudo apt install curl ca-certificates</code>。如果已有自定义 <code>~/.local/bin/ai</code>，先检查并备份，再决定是否改名。</dd>
+        <dt>域名解析失败，或连不上服务器</dt>
+        <dd>检查开发板是否联网。运行 <code>getent hosts 154-40-50-116.nip.io</code> 检查域名解析。能解析却连不上时，检查网关、代理和 443 端口，也可换手机热点对比。</dd>
+        <dt>证书验证失败或时间不准</dt>
+        <dd>用 <code>date -u</code> 核对当前 UTC 时间。使用 systemd 的系统可执行 <code>sudo timedatectl set-ntp true</code> 启用校时。时间正确时检查系统根证书和服务端证书，保留 HTTPS 验证。</dd>
+        <dt>跳转到登录页、代理错误或返回网页</dt>
+        <dd>先在开发板浏览器完成网络登录，核对终端的代理设置。不要在跳转页面输入 API Key。</dd>
+        <dt>401 / 403　密钥无效或权限不足</dt>
+        <dd>重新复制该接口专用的完整 Key，检查启用状态、分组、模型权限和 IP 限制。排查时只分享错误码，不要分享密钥。</dd>
+        <dt>402 / 429　额度或频率受限</dt>
+        <dd>查看余额、当日限额和并发数。停止重复请求，等限制解除后再试。</dd>
+        <dt>400 / 404 / 405 / 422　路径、模型或参数不兼容</dt>
+        <dd>核对服务商支持的模型名称和接口。日常检测用 <code>GET /v1/models</code>，单独测对话用 <code>POST /v1/responses</code>。两条路径的可用性可能不同。</dd>
+        <dt>模型列表里找不到当前模型</dt>
+        <dd>部分接口不列出所有模型。先运行上面的检测命令。如果服务端提示找不到模型，再核对配置文件中的 <code>model</code> 和密钥的模型权限。</dd>
+        <dt>超时、5xx 或流式回复中断</dt>
+        <dd>换网络重试。若模型列表正常、对话失败，请服务商按发生时间检查上游模型及流式转发。若两项都通过但 Codex 仍卡住，核对 CLI 版本和工具调用兼容性。</dd>
+      </dl>
+    </details>
   </section>
 </main>
 <script>
@@ -154,6 +191,9 @@
   const arch = get('arch')
   const source = get('source')
   const version = get('version').textContent.slice(1)
+  const api = 'https://154-40-50-116.nip.io/v1'
+  // 只升级与博客原版完全一致的启动脚本，保护用户的自定义内容。
+  const oldLauncherHash = '84a5ac69eb55ca4e78097cc6106345d688925db48ecca56b73b7f579761fa017'
 
   // 版本与校验值一起更新。镜像包使用 npm 发布的 SHA-512，单文件使用 GitHub 发布的 SHA-256。
   const packages = {
@@ -172,6 +212,119 @@
       sha256: '1f70e9620f311f9c40ff2463ae3f5b44227459464104af5af047ed1bc68af121'
     }
   }
+
+  const launcher = String.raw`#!/usr/bin/env bash
+set +x
+set -eu
+stop() { printf '检测失败 · %s\n' "$1" >&2; exit 1; }
+export CODEX_HOME="$HOME/.local/share/xd-sol"
+cfg="$CODEX_HOME/config.toml"
+api='${api}'
+bin="$HOME/.local/codex/bin/codex"
+if command -v codex >/dev/null; then bin=$(command -v codex); fi
+route=models
+limit=12
+if [ "$#" -gt 0 ]; then
+  [ "$#" -eq 1 ] || stop '请只指定一个思考档位或 check。'
+  case "$1" in
+    check) route=responses; limit=45 ;;
+    low|medium|high|xhigh|max) set -- -c "model_reasoning_effort=$1" ;;
+    *) stop '参数可选 low、medium、high、xhigh、max 或 check。' ;;
+  esac
+fi
+command -v curl >/dev/null || stop '缺少 curl。Debian / Ubuntu 可运行 sudo apt install curl ca-certificates。'
+[ -x "$bin" ] || stop '找不到 Codex，请用当前用户重新执行博客第 01 步。'
+[ -r "$cfg" ] && grep -Fxq 'base_url = "${api}"' "$cfg" &&
+  grep -Fxq 'env_key = "XD_SOL_API_KEY"' "$cfg" || stop "接口配置不匹配，请检查 $cfg 的 base_url 和 env_key。"
+model=$(sed -nE 's|^model[[:blank:]]*=[[:blank:]]*"([a-zA-Z0-9._/-]+)".*$|\1|p' "$cfg")
+[[ "$model" =~ ^[a-zA-Z0-9._/-]+$ ]] || stop "无法读取模型名称，请检查 $cfg 的 model。"
+
+if [ "$route" = responses ]; then
+  echo "将用 $model 发送一句「只回复 OK」，可能消耗少量额度。"
+fi
+unset XD_SOL_API_KEY
+IFS= read -r -s -p '154-40-50-116.nip.io 专用 Key（隐藏输入）> ' XD_SOL_API_KEY </dev/tty || stop '请在交互式终端输入密钥。'
+echo
+[[ "$XD_SOL_API_KEY" =~ ^[[:graph:]]+$ ]] || stop '密钥为空或含空白字符，请重新复制完整 Key。'
+
+probe() {
+  printf 'Authorization: Bearer %s\n' "$XD_SOL_API_KEY" |
+    curl -q -s --proto '=https' --connect-timeout 6 --max-time "$limit" \
+      -H @- -H 'x-openai-actor-authorization: local-image-extension' \
+      -w '\n%{http_code} %{time_appconnect} %{http_connect}' "$@" "$api/$route"
+}
+echo "正在检测 /v1/$route（最多 $limit 秒）…"
+rc=0
+if [ "$route" = responses ]; then
+  payload='{"model":"'"$model"'","input":[{"role":"user","content":[{"type":"input_text","text":"只回复 OK"}]}],"store":false,"stream":true}'
+  reply=$(probe -H 'Content-Type: application/json' -H 'Accept: text/event-stream' --data-binary "$payload") || rc=$?
+else
+  reply=$(probe) || rc=$?
+fi
+read -r http tls proxy <<< "$(tail -n 1 <<< "$reply")"
+[ "$proxy" != 407 ] || stop '代理需要认证（407），请核对终端代理设置。'
+case "$rc" in
+  0) ;;
+  5) stop '代理域名解析失败，请检查 HTTPS_PROXY 和 ALL_PROXY。' ;;
+  6) stop 'DNS 无法解析接口域名，请检查网络和 DNS，或换手机热点重试。' ;;
+  7) stop '连接失败，请检查网关、代理和服务器 443 端口。' ;;
+  28)
+    if [ "$http" != 000 ]; then
+      stop "已收到 HTTP $http 但传输超时，请检查网络和服务端转发。"
+    elif [[ "$tls" == *[1-9]* ]]; then
+      stop "HTTPS 已连接，但接口在 $limit 秒内没有响应，请稍后重试或联系服务商。"
+    fi
+    stop '建立连接超时，请检查 DNS、网络和代理，或换热点对比。' ;;
+  35|51|60|77) stop 'HTTPS 握手或证书验证失败。用 date -u 核对时间，再检查 ca-certificates 和服务器证书。' ;;
+  16|18|52|55|56|92) stop "传输中断（curl $rc），请换网络重试并检查代理和服务端。" ;;
+  *) stop "curl 错误 $rc，请检查 curl 版本和网络配置。" ;;
+esac
+case "$http" in
+  200) ;;
+  3??) stop "HTTP $http 接口发生跳转，已停止。请完成网络登录并核对接口地址。" ;;
+  400|422) stop "HTTP $http 请求被拒绝，请核对模型 $model 和接口参数。" ;;
+  401) stop 'HTTP 401 密钥未通过验证，请重新复制该接口的有效 Key。' ;;
+  402) stop 'HTTP 402 请检查账户余额和可用额度。' ;;
+  403) stop 'HTTP 403 无访问权限，请核对密钥分组、模型权限和 IP 限制。' ;;
+  404|405) stop "HTTP $http 请确认服务商支持 /v1/$route 和模型 $model。" ;;
+  407) stop 'HTTP 407 代理需要认证，请核对终端代理设置。' ;;
+  408|504) stop "HTTP $http 请求或网关超时，请稍后重试，持续超时请联系服务商。" ;;
+  429) stop 'HTTP 429 请求受限，请检查额度及并发数，稍后再试。' ;;
+  5??) stop "HTTP $http 服务端异常，请稍后重试或联系服务商。" ;;
+  *) stop "HTTP $http 响应异常，请核对 /v1/$route 和服务状态。" ;;
+esac
+# 有的网关把错误放在 HTTP 200 的正文或流式事件中。只显示已知原因。
+fault='"(code|type)"[[:space:]]*:[[:space:]]*'
+if [[ "$reply" =~ $fault'"invalid_api_key"' ]]; then
+  stop '密钥未通过验证，请重新复制该接口的有效 Key。'
+elif [[ "$reply" =~ $fault'"insufficient_quota"' ]]; then
+  stop '可用额度不足，请检查余额和当日限额。'
+elif [[ "$reply" =~ $fault'"rate_limit_exceeded"' ]]; then
+  stop '请求频率受限，请减少并发，稍后再试。'
+elif [[ "$reply" =~ $fault'"model_not_found"' ]]; then
+  stop "模型 $model 不可用，请检查配置中的 model 和分组权限。"
+fi
+if [ "$route" = responses ]; then
+  if grep -Eq '^data:.*"type"[[:space:]]*:[[:space:]]*"(error|response[.](failed|incomplete))"' <<< "$reply"; then
+    stop "服务端报告对话失败或未完成，请检查 $model 的权限、额度及上游状态。"
+  fi
+  grep -Eq '^data:.*"type"[[:space:]]*:[[:space:]]*"response[.]completed"' <<< "$reply" ||
+    stop '未收到流式结束事件，请检查代理和服务端的 Responses 流式转发。'
+  grep -E '^data:.*"type"[[:space:]]*:[[:space:]]*"(response[.]output_text[.](delta|done)|output_text)"' <<< "$reply" |
+    grep -Eq '"(delta|text)"[[:space:]]*:[[:space:]]*"[^"]+' ||
+    stop '对话已结束但没有文本，请向服务商核对模型输出和接口兼容性。'
+  echo "检测通过 · $model 已返回完整的流式文本。可运行 ~/.local/bin/ai 启动。"
+  exit 0
+fi
+list='"(data|models)"[[:space:]]*:[[:space:]]*\['
+[[ "$reply" =~ ^[[:space:]]*\{ && "$reply" =~ $list ]] ||
+  stop '接口返回的不是模型列表。请检查网络登录页和 /v1/models 返回格式。'
+if ! grep -Fq '"'"$model"'"' <<< "$reply"; then
+  echo "提示 · 列表中未找到 $model，可用 ~/.local/bin/ai check 验证实际调用权限。"
+fi
+echo '检测通过 · 已用该 Key 获取模型列表，正在启动 Codex…'
+export XD_SOL_API_KEY
+exec "$bin" "$@"`
 
   function renderCommand() {
     const { cpu, npmSize, zstSize, sha512, sha256 } = packages[arch.value]
@@ -213,8 +366,8 @@ network_access = true
 
 [model_providers.OpenAI]
 name = "OpenAI"
-base_url = "https://154-40-50-116.nip.io/v1"
-model_catalog_url = "https://154-40-50-116.nip.io/v1/models"
+base_url = "${api}"
+model_catalog_url = "${api}/models"
 wire_api = "responses"
 requires_openai_auth = false
 env_key = "XD_SOL_API_KEY"
@@ -226,27 +379,17 @@ image_generation = true
 goals = true
 SOL_CONFIG
 cat > "$tmp/ai" <<'SOL_LAUNCH'
-#!/usr/bin/env bash
-set -eu
-export CODEX_HOME="$HOME/.local/share/xd-sol"
-bin="$HOME/.local/codex/bin/codex"
-if command -v codex >/dev/null; then bin=$(command -v codex); fi
-if [ "$#" -gt 0 ]; then
-  case "$1" in
-    low|medium|high|xhigh|max) set -- -c "model_reasoning_effort=$1" ;;
-    *) echo '请选择 low、medium、high、xhigh 或 max'; exit 1 ;;
-  esac
-fi
-IFS= read -r -s -p '154-40-50-116.nip.io 专用 Key（隐藏输入）> ' XD_SOL_API_KEY </dev/tty
-echo
-[ -n "$XD_SOL_API_KEY" ] || { echo '未输入密钥，已停止'; exit 1; }
-export XD_SOL_API_KEY
-exec "$bin" "$@"
+${launcher}
 SOL_LAUNCH
-if [ -e "$start" ] && ! cmp -s "$tmp/ai" "$start"; then
-  echo "已有其他启动脚本，已停止保护 $start"; exit 1
+if [ -L "$start" ] || { [ -e "$start" ] && [ ! -f "$start" ]; }; then
+  echo "启动路径已被占用，请先检查 $start"; exit 1
 fi
-if [ -e "$dir/config.toml" ] && ! grep -Fxq 'base_url = "https://154-40-50-116.nip.io/v1"' "$dir/config.toml"; then
+if [ -f "$start" ] && ! cmp -s "$tmp/ai" "$start"; then
+  printf '%s  %s\\n' '${oldLauncherHash}' "$start" | sha256sum -c --status || {
+    echo "已有其他启动脚本，已保留。请先检查并备份 $start"; exit 1
+  }
+fi
+if [ -e "$dir/config.toml" ] && ! grep -Fxq 'base_url = "${api}"' "$dir/config.toml"; then
   echo "已有其他接口配置，已停止保护 $dir/config.toml"; exit 1
 fi
 if ! command -v codex >/dev/null && [ ! -x "$app/bin/codex" ]; then
@@ -275,7 +418,7 @@ if ! command -v codex >/dev/null && [ ! -x "$app/bin/codex" ]; then
   mv -Tn "$tmp/app" "$app"
 fi
 chmod 700 "$tmp/ai"
-mv -Tn "$tmp/ai" "$start"
+mv -T "$tmp/ai" "$start"
 mv -Tn "$tmp/config.toml" "$dir/config.toml"
 cd "$HOME"
 "$start"
